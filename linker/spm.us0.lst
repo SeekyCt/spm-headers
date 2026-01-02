@@ -894,7 +894,9 @@
 80291AB4:GXGetScissor
 80292EE0:MEMCreateExpHeapEx
 80292F90:MEMDestroyExpHeap
+80292890:MEMFindContainHeap
 80292FC0:MEMAllocFromExpHeapEx
+80293070:MEMFreeToExpHeap
 8029313C:MEMGetAllocatableSizeForExpHeapEx
 80293214:MEMGetSizeForMBlockExpHeap
 80295834:IOS_OpenAsync

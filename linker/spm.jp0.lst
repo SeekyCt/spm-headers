@@ -569,7 +569,9 @@
 80291648:GXSetProjection
 80291738:GXLoadPosMtxImm
 802917E0:GXSetCurrentMtx
+80292840:MEMFindContainHeap
 80292F70:MEMAllocFromExpHeapEx
+80293020:MEMFreeToExpHeap
 802930EC:MEMGetAllocatableSizeForExpHeapEx
 802931C4:MEMGetSizeForMBlockExpHeap
 802957E4:IOS_OpenAsync

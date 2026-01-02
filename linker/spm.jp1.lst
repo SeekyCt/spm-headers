@@ -341,7 +341,9 @@
 80291E44:GXSetProjection
 80291F34:GXLoadPosMtxImm
 80291FDC:GXSetCurrentMtx
+8029303c:MEMFindContainHeap
 8029376C:MEMAllocFromExpHeapEx
+8029381c:MEMFreeToExpHeap
 802938E8:MEMGetAllocatableSizeForExpHeapEx
 802939C0:MEMGetSizeForMBlockExpHeap
 80295E98:IOS_Open
