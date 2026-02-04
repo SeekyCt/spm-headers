@@ -34,21 +34,28 @@ enum IntplMode
 
 typedef f32 (IntplUserFunc)(s32, s32, f32, f32);
 
+/*
+    The '_NM' variant takes no message
+    The variants suffixed '_' take a line number argument (this is still present in mods for
+    copy-paste compatability, but ignored). Decomp should not assert without line number overrides.
+*/
 #ifdef DECOMP
 
-#define SPM_ASSERT_NM(line, condition) \
-    do \
-    { \
-        if ((condition) == false) __assert(__FILE__, line, #condition); \
-    } while (0)
+#define SPM_ASSERT_LINE_SHIFT 0
 
-#define SPM_ASSERT(line, condition, ...) \
-    do \
-    { \
-        if ((condition) == false) __assert2(__FILE__, line, #condition, __VA_ARGS__); \
-    } while (0)
+#define SPM_ASSERT_NM_(line, condition) \
+    if ((condition) == false) __assert(__FILE__, line+SPM_ASSERT_LINE_SHIFT, #condition);
+
+#define SPM_ASSERT_(line, condition, ...) \
+    if ((condition) == false) __assert2(__FILE__, line+SPM_ASSERT_LINE_SHIFT, #condition, __VA_ARGS__);
 
 #else
+
+#define SPM_ASSERT_NM_(line, condition) \
+    if (!(condition)) spm::system::__assert(__FILE__, __LINE__, #condition)
+
+#define SPM_ASSERT_(line, condition, ...) \
+    if (!(condition)) spm::system::__assert2(__FILE__, __LINE__, #condition, __VA_ARGS__)
 
 #define SPM_ASSERT_NM(condition) \
     if (!(condition)) spm::system::__assert(__FILE__, __LINE__, #condition)
