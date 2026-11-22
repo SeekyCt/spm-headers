@@ -3,8 +3,10 @@ Simple tool to check rel addresses aren't listed as absolute
 """
 
 from dataclasses import dataclass
-import re
-from sys import argv
+from sys import argv, exit
+from typing import TypeAlias
+
+Symbol: TypeAlias = "DolSymbol | RelSymbol"
 
 
 @dataclass
@@ -13,6 +15,17 @@ class DolSymbol:
 
     addr: int
     name: str
+
+    def __lt__(self, other: object) -> bool:
+        if isinstance(other, DolSymbol):
+            return self.addr < other.addr
+        elif isinstance(other, RelSymbol):
+            return True
+        else:
+            return NotImplemented
+
+    def __str__(self) -> str:
+        return hex(self.addr)
 
 
 @dataclass
@@ -24,8 +37,22 @@ class RelSymbol:
     offset: int
     name: str
 
+    def _tuple(self) -> tuple[int, int, int]:
+        return (self.module_id, self.section_id, self.offset)
 
-def load_lst(filename: str) -> tuple[list[DolSymbol], list[RelSymbol]]:
+    def __lt__(self, other: object) -> bool:
+        if isinstance(other, DolSymbol):
+            return False
+        elif isinstance(other, RelSymbol):
+            return self._tuple() < other._tuple()
+        else:
+            return NotImplemented
+
+    def __str__(self) -> str:
+        return f"({self.module_id}, {self.section_id}, {self.offset:x})"
+
+
+def load_lst(filename: str) -> list[Symbol]:
     """Parses an LST symbol map"""
 
     # Load LST
@@ -33,8 +60,7 @@ def load_lst(filename: str) -> tuple[list[DolSymbol], list[RelSymbol]]:
         lines = f.readlines()
 
     # Parse lines
-    dol_symbols = []
-    rel_symbols = []
+    symbols: list[Symbol] = []
     for i, line in enumerate(lines):
         # Ignore comments and whitespace
         line = line.strip()
@@ -50,7 +76,7 @@ def load_lst(filename: str) -> tuple[list[DolSymbol], list[RelSymbol]]:
             comma_parts = [s.strip() for s in other.split(',')]
             if len(comma_parts) == 1:
                 addr, = comma_parts
-                dol_symbols.append(
+                symbols.append(
                     DolSymbol(
                         int(addr, 16),
                         name
@@ -58,7 +84,7 @@ def load_lst(filename: str) -> tuple[list[DolSymbol], list[RelSymbol]]:
                 )
             else:
                 module_id, section_id, offset = comma_parts
-                rel_symbols.append(
+                symbols.append(
                     RelSymbol(
                         int(module_id, 0),
                         int(section_id, 0),
@@ -67,27 +93,52 @@ def load_lst(filename: str) -> tuple[list[DolSymbol], list[RelSymbol]]:
                     )
                 )
                 # ignore rel symbols
-        except Exception as e:
-            raise Exception(f"Error on line {i+1}: {e}")
+        except Exception as e:  # noqa: BLE001
+            raise Exception(f"Error on line {i+1}: {e}")  # noqa: TRY002
 
-    return dol_symbols, rel_symbols
+    return symbols
 
 
-def find_absolute_rel_syms(path: str) -> list[DolSymbol]:
-    dol_syms, _ = load_lst(path)
+def check_absolute_rel_syms(symbols: list[Symbol]) -> bool:
+    rel_errors: list[DolSymbol] = []
+    for sym in symbols:
+        if isinstance(sym, DolSymbol) and sym.addr > 0x80c0_0000:
+            rel_errors.append(sym)
 
-    ret = []
-    for sym in dol_syms:
-        if sym.addr > 0x80c0_0000:
-            ret.append(sym)
+    for sym in rel_errors:
+        print(
+            f"Absolute address used for rel symbol {sym.name} ({sym.addr:x})"
+        )
 
-    return ret
+    return len(rel_errors) > 0
+
+
+def check_order_errors(symbols: list[Symbol]) -> bool:
+    if len(symbols) == 0:
+        return False
+
+    order_errors: list[tuple[Symbol, Symbol]] = []
+    last = symbols[0]
+    for sym in symbols[1:]:
+        if sym < last:
+            order_errors.append((last, sym))
+        last = sym
+
+    for (last, sym) in order_errors:
+        print(f"Unsorted symbols {last} {sym}")
+
+    return len(order_errors) > 0
 
 
 if __name__ == "__main__":
-    errors = find_absolute_rel_syms(argv[1])
-    if len(errors) > 0:
+    fail = False
+
+    symbols = load_lst(argv[1])
+
+    fail = check_absolute_rel_syms(symbols) or fail
+
+    fail = check_order_errors(symbols) or fail
+
+    if fail:
         print("Invalid lst", argv[1])
-        for sym in errors:
-            print(f"Absolute address used for rel symbol {sym.name} ({sym.addr:x})")
         exit(1)
