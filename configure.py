@@ -166,7 +166,7 @@ n.rule(
 
 n.rule(
     "validate_lst",
-    ALLOW_CHAIN + "$validate_lst $in && touch $out"
+    ALLOW_CHAIN + "$validate_lst check $in && touch $out"
 )
 
 ##########
