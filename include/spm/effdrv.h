@@ -78,10 +78,37 @@ enum EffTargetType {
     TARGET_GUIDE
 };
 
-typedef struct
-{
-/* 0x00 */ s32 type; // EffTargetType
-/* 0x04 */ u8 unknown_0x04[0x1c - 0x04];
+typedef struct {
+/* 0x000 */ s32 type;
+/* 0x004 */ s32 fairyId;
+/* 0x008 */ u8 unknown_0x8[0x1c - 0x8];
+} EffTarget_Fairy;
+SIZE_ASSERT(EffTarget_Fairy, 0x1c)
+
+typedef struct {
+/* 0x000 */ s32 type;
+/* 0x000 */ u8 unknown_0x4[0x1c - 0x4];
+} EffTarget_Guide;
+SIZE_ASSERT(EffTarget_Guide, 0x1c)
+
+typedef struct {
+/* 0x000 */ s32 type;
+/* 0x004 */ Vec3 pos;
+/* 0x010 */ Vec3 offset;
+} EffTarget_Coord;
+SIZE_ASSERT(EffTarget_Coord, 0x1c)
+
+typedef struct {
+/* 0x000 */ s32 type;
+/* 0x004 */ int npcId;
+/* 0x008 */ NPCEntry * npcEntry;
+/* 0x00C */ u8 unknown_0xc[0x1c - 0xc];
+} EffTarget_NPC;
+SIZE_ASSERT(EffTarget_NPC, 0x1c)
+
+typedef struct {
+/* 0x000 */ s32 type;
+/* 0x004 */ u8 unknown_0x4[0x1c - 0x4];
 } EffTarget_Mario;
 SIZE_ASSERT(EffTarget_Mario, 0x1c)
 
