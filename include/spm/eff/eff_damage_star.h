@@ -1,16 +1,14 @@
+#pragma once
+
 #include <common.h>
 #include <spm/effdrv.h>
 #include <wii/mtx.h>
 #include <wii/gx.h>
 
-CPP_WRAPPER(spm::happy_flower)
+CPP_WRAPPER(spm::eff_damage_star)
 
 USING(spm::effdrv::EffEntry)
 
-// ...
-
-EffEntry * effHappyFlower(s32 variant);
-
-// ...
+EffEntry * effDamageStarEntry(f32 x, f32 y, f32 z, s32 variant, s32 damage);
 
 CPP_WRAPPER_END()
