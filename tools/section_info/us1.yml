@@ -40,6 +40,12 @@
   - offset: 0x0
     address: 0x80000000
     length: 0x3200
+  - offset: 0x0
+    address: 0xcc000000
+    length: 0x8004
+  - offset: 0x0
+    address: 0xcd000000
+    length: 0x8000
 - name: relF.rel
   module_id: 1
   sections:

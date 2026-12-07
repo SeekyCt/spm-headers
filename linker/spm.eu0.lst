@@ -6,6 +6,10 @@
 800030cc:lastRel
 // more
 
+/* Broadway Hardware Registers */
+
+0xcc008000:WGPIPE
+
 /* Dol */
 
 

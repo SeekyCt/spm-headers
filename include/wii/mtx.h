@@ -30,7 +30,8 @@ typedef struct
     s32 x, y, z;
 } Vec3i;
 
-typedef f32 Mtx34[3][4];
+typedef f32 Mtx[3][4];
+typedef Mtx Mtx34;
 typedef f32 Mtx44[4][4];
 
 void PSMTXIdentity(Mtx34 dest);

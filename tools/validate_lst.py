@@ -37,7 +37,7 @@ class DolSymbol:
         if isinstance(other, DolSymbol):
             return self.addr < other.addr
         elif isinstance(other, RelSymbol):
-            return True
+            return self.addr <= 0x817f_ffff
         else:
             return NotImplemented
 
@@ -62,7 +62,7 @@ class RelSymbol:
 
     def __lt__(self, other: object) -> bool:
         if isinstance(other, DolSymbol):
-            return False
+            return other.addr > 0x817f_ffff
         elif isinstance(other, RelSymbol):
             return self._tuple() < other._tuple()
         else:
@@ -191,7 +191,7 @@ class SectionInfo:
 def check_absolute_rel_syms(symbols: Iterable[Symbol]) -> bool:
     rel_errors: list[DolSymbol] = []
     for sym in symbols:
-        if isinstance(sym, DolSymbol) and sym.addr > 0x80c0_0000:
+        if isinstance(sym, DolSymbol) and 0x80c0_0000 < sym.addr < 0x817f_ffff:
             rel_errors.append(sym)
 
     for sym in rel_errors:
