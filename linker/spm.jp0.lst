@@ -185,7 +185,7 @@
 800EDE80:evt_mapobj_flag4_onoff
 800EE058:evt_mapobj_get_position
 800EE3F0:evt_mapdisp_onoff
-800EF318:evt_mario_flag8_onoff
+800EF318:evt_mario_disp_flag_onoff
 800EF484:evt_mario_key_on
 800EF4A8:evt_mario_key_off
 800EF760:evt_mario_get_character
@@ -198,7 +198,7 @@
 800EFECC:evt_mario_face_coords
 800F02C4:evt_mario_pos_change
 800F0BB0:evt_mario_jump_to
-800F0FF4:func_800f119c
+800F0FF4:evt_mario_jump_to2
 800F17AC:evt_mario_set_pose
 800F1818:evt_mario_wait_anim
 800F1818:evt_mario_wait_anim
