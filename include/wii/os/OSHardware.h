@@ -9,8 +9,8 @@ USING(wii::os::OSContext)
 
 #define DI_DMA_MMADDR 5
 
-FIXED_ADDR(volatile u32, DI_HW_REGS[], 0xcd006000);
+extern volatile u32 FIXED_ADDR(DI_HW_REGS[], 0xcd006000);
 
-FIXED_ADDR(volatile OSContext *, OS_CURRENT_FPU_CONTEXT, 0x800000d8);
+extern volatile OSContext * FIXED_ADDR(OS_CURRENT_FPU_CONTEXT, 0x800000d8);
 
 CPP_WRAPPER_END()

@@ -35,6 +35,6 @@ CPP_WRAPPER(wii::dsp)
 #define DSP_REG_0x38 28
 #define DSP_AI_DMA_BYTES_LEFT 29
 
-FIXED_ADDR(volatile u16, DSP_HW_REGS[], 0xCC005000);
+extern volatile u16 FIXED_ADDR(DSP_HW_REGS[], 0xCC005000);
 
 CPP_WRAPPER_END()

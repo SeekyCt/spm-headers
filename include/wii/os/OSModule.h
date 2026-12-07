@@ -72,8 +72,8 @@ typedef struct _RelHeader
 } RelHeader;
 SIZE_ASSERT(RelHeader, 0x4c)
 
-FIXED_ADDR(RelHeader *, firstRel, 0x800030c8);
-FIXED_ADDR(RelHeader *, lastRel, 0x800030cc);
+extern RelHeader * FIXED_ADDR(firstRel, 0x800030c8);
+extern RelHeader * FIXED_ADDR(lastRel, 0x800030cc);
 
 UNKNOWN_FUNCTION(OSNotifyLink)
 UNKNOWN_FUNCTION(OSNotifyUnlink)

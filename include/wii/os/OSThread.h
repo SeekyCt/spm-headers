@@ -46,8 +46,8 @@ typedef struct _OSThread
 } OSThread;
 SIZE_ASSERT(OSThread, 0x318)
 
-FIXED_ADDR(OSThread *, OS_CURRENT_THREAD, 0x800000e4);
-FIXED_ADDR(OSThreadQueue, OS_THREAD_QUEUE, 0x800000dc);
+extern OSThread * FIXED_ADDR(OS_CURRENT_THREAD, 0x800000e4e);
+extern OSThreadQueue FIXED_ADDR(OS_THREAD_QUEUE, 0x800000dc);
 
 typedef void * (ThreadFunc)(void *);
 

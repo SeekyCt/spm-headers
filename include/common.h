@@ -95,11 +95,11 @@
 
 // For GCC these have to be defined in the linker script
 #if (defined __MWERKS__) && !(defined M2C) && !(defined __INTELLISENSE__)
-    #define FIXED_ADDR(type, name, addr) \
-        type name : addr
+    #define FIXED_ADDR(name, addr) \
+        name : addr
 #else
-    #define FIXED_ADDR(type, name, addr) \
-        extern type name
+    #define FIXED_ADDR(name, addr) \
+        name
 #endif
 
 #if !(defined __INTELLISENSE__) && !(defined M2C)
