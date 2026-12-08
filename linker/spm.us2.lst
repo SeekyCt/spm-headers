@@ -918,9 +918,9 @@
 80292518:GXSetScissor
 80292580:GXGetScissor
 80292580:GXGetScissor
+8029335c:MEMFindContainHeap
 802939AC:MEMCreateExpHeapEx
 80293A5C:MEMDestroyExpHeap
-8029335c:MEMFindContainHeap
 80293A8C:MEMAllocFromExpHeapEx
 80293b3c:MEMFreeToExpHeap
 80293C08:MEMGetAllocatableSizeForExpHeapEx

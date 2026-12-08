@@ -892,9 +892,9 @@
 80291A1C:GXSetZScaleOffset
 80291A4C:GXSetScissor
 80291AB4:GXGetScissor
+80292890:MEMFindContainHeap
 80292EE0:MEMCreateExpHeapEx
 80292F90:MEMDestroyExpHeap
-80292890:MEMFindContainHeap
 80292FC0:MEMAllocFromExpHeapEx
 80293070:MEMFreeToExpHeap
 8029313C:MEMGetAllocatableSizeForExpHeapEx
