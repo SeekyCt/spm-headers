@@ -76,6 +76,9 @@ ItemWork * itemGetWork();
 void itemInit();
 void itemReInit();
 
+/*
+    Disp callback for items using an animposeid
+*/
 UNKNOWN_FUNCTION(func_80077724)
 
 /*
