@@ -40,125 +40,145 @@ USING(wii::mtx::Vec3)
 
 #define ITEM_NAME_MAX 12
 
-enum ItemFlag
+enum FLAG_ENUM ItemFlag
 {
-/* 0x00 */ ITEM_FLAG_ACTIVE, /* Slot used  */
-/* 0x01 */ ITEM_FLAG_UNCOLLECTABLE,
-/* 0x02 */ ITEM_FLAG_DISPLAY_ANIMPOSE_COLLECTED, /* Changes animpose camid to backdrop when pouch item collected */
-/* 0x03 */ ITEM_FLAG_COLLECT,
-/* 0x04 */ ITEM_FLAG_BLK_STAY_STILL, /* Will not move & only spin after spawning from a block (e.g. Happy Flower) */
-/* 0x05 */ ITEM_FLAG_SPAWNED_2D, /* Movement tends toward X axis (Not meaningful for some action types) */
-/* 0x06 */ ITEM_FLAG_SPAWNED_3D, /* ^ but Z axis */
-/* 0x07 */ ITEM_FLAG_BACKGROUND,
-/* 0x08 */ ITEM_FLAG_FLICKER,
-/* 0x09 */ ITEM_FLAG_PERISHABLE, /* Can perish based on item->perishTime */
-/* 0x0A */ ITEM_FLAG_LOW_PRIO, /* Can be despawned to free itementry space if there's an overflow */
-/* 0x0B */ ITEM_FLAG_INVISIBLE,
-/* 0x0C */ ITEM_FLAG_SPIN,
-/* 0x0D */ ITEM_FLAG_ASCENDING_FROM_BLK,
-/* 0x0E */ ITEM_FLAG_HAPPY_COIN,
-/* 0x0F */ ITEM_FLAG_NO_XP_GAIN,
-/* 0x10 */ ITEM_FLAG_BLK_REVERSE_MOVE_DIR, /* Never assigned, trig flag */
-/* 0x11 */ ITEM_FLAG_LEAP_UNCOLLECTABLE, /* Clears when a leaping pouchitem bounces on a floor or ceiling */
-/* 0x12 */ ITEM_FLAG_CAUGHT, /* Caught by Thoreau */
-/* 0x13 */ ITEM_FLAG_DISABLE_CATCH, /* Prevents an item from being grabbed by Thoreau */
-/* 0x14 */ ITEM_FLAG_DISABLE_3D,
-/* 0x15 */ ITEM_FLAG_DISABLE_2D,
-/* 0x16 */ ITEM_FLAG_HIT_WATER_SURFACE, /* Slows down falling speed */
-/* 0x17 */ ITEM_FLAG_FREEZE, /* Stops animating entirely, becomes uncollectable */
-/* 0x18 */ ITEM_FLAG_DISABLE_SHADOW,
-/* 0x19 */ ITEM_FLAG_PAUSE_PHYSICS, /* Can still animate, but physics will not update */
-/* 0x1A */ ITEM_FLAG_SHOP_DISPLAY, /* Disables catch, collection, and searching */
-/* 0x1B */ ITEM_FLAG_SEARCH_HIGHLIGHT, /* Controls red pulse effect when an item is highlighted with Tippi */
-/* 0x1C */ ITEM_FLAG_GRAV_DOWN,
-/* 0x1D */ ITEM_FLAG_GRAV_UP,
-/* 0x1E */ ITEM_FLAG_GRAV_LEFT,
-/* 0x1F */ ITEM_FLAG_GRAV_RIGHT
+    ITEM_FLAG_ACTIVE = (1 << 0), /* Slot used  */
+    ITEM_FLAG_UNCOLLECTABLE = (1 << 1),
+    ITEM_FLAG_DISPLAY_ANIMPOSE_COLLECTED = (1 << 2), /* Changes animpose camid to backdrop when pouch item collected */
+    ITEM_FLAG_COLLECT = (1 << 3),
+    ITEM_FLAG_BLK_STAY_STILL = (1 << 4), /* Will not move & only spin after spawning from a block (e.g. Happy Flower) */
+    ITEM_FLAG_SPAWNED_2D = (1 << 5), /* Movement tends toward X axis (Not meaningful for some action types) */
+    ITEM_FLAG_SPAWNED_3D = (1 << 6), /* ^ but Z axis */
+    ITEM_FLAG_BACKGROUND = (1 << 7),
+    ITEM_FLAG_FLICKER = (1 << 8),
+    ITEM_FLAG_PERISHABLE = (1 << 9), /* Can perish based on item->perishTime */
+    ITEM_FLAG_LOW_PRIO = (1 << 10), /* Can be despawned to free itementry space if there's an overflow */
+    ITEM_FLAG_INVISIBLE = (1 << 11),
+    ITEM_FLAG_SPIN = (1 << 12),
+    ITEM_FLAG_ASCENDING_FROM_BLK = (1 << 13),
+    ITEM_FLAG_HAPPY_COIN = (1 << 14),
+    ITEM_FLAG_NO_XP_GAIN = (1 << 15),
+    ITEM_FLAG_BLK_REVERSE_MOVE_DIR = (1 << 16), /* Never assigned, trig flag */
+    ITEM_FLAG_LEAP_UNCOLLECTABLE = (1 << 17), /* Clears when a leaping pouchitem bounces on a floor or ceiling */
+    ITEM_FLAG_CAUGHT = (1 << 18), /* Caught by Thoreau */
+    ITEM_FLAG_DISABLE_CATCH = (1 << 19), /* Prevents an item from being grabbed by Thoreau */
+    ITEM_FLAG_DISABLE_3D = (1 << 20),
+    ITEM_FLAG_DISABLE_2D = (1 << 21),
+    ITEM_FLAG_HIT_WATER_SURFACE = (1 << 22), /* Slows down falling speed */
+    ITEM_FLAG_FREEZE = (1 << 23), /* Stops animating entirely, becomes uncollectable */
+    ITEM_FLAG_DISABLE_SHADOW = (1 << 24),
+    ITEM_FLAG_PAUSE_PHYSICS = (1 << 25), /* Can still animate, but physics will not update */
+    ITEM_FLAG_SHOP_DISPLAY = (1 << 26), /* Disables catch, collection, and searching */
+    ITEM_FLAG_SEARCH_HIGHLIGHT = (1 << 27), /* Controls red pulse effect when an item is highlighted with Tippi */
+    ITEM_FLAG_GRAV_DOWN = (1 << 28),
+    ITEM_FLAG_GRAV_UP = (1 << 29),
+    ITEM_FLAG_GRAV_LEFT = (1 << 30),
+    ITEM_FLAG_GRAV_RIGHT = (1 << 31)
 };
 
 enum ItemAction
 {
-/* 0x0 */ ITEM_ACTION_NULL,
-/* 0x1 */ ITEM_ACTION_FALL,
-/* 0x2 */ ITEM_ACTION_BLK_COIN_LEAP,
-/* 0x3 */ ITEM_ACTION_BLK_ITEM_MOVE,
-/* 0x4 */ ITEM_ACTION_MEGA_STAR_LEAP,
-/* 0x5 */ ITEM_ACTION_ITEM_LEAP,
-/* 0x6 */ ITEM_ACTION_GOLD_BAR_TOSS,
-/* 0x7 */ ITEM_ACTION_DELETE,
-/* 0x8 */ ITEM_ACTION_POUCH_ITEM_GET,
-/* 0x9 */ ITEM_ACTION_ITEM_GET,
-/* 0xA */ ITEM_ACTION_CAUGHT,
-/* 0xB */ ITEM_ACTION_DROP_FROM_CATCH,
-/* 0xC */ ITEM_ACTION_SPACE_ITEM_TOSS
+    ITEM_ACTION_NULL,
+    ITEM_ACTION_FALL,
+    ITEM_ACTION_BLK_COIN_LEAP,
+    ITEM_ACTION_BLK_ITEM_MOVE,
+    ITEM_ACTION_MEGA_STAR_LEAP,
+    ITEM_ACTION_ITEM_LEAP,
+    ITEM_ACTION_GOLD_BAR_TOSS,
+    ITEM_ACTION_DELETE,
+    ITEM_ACTION_POUCH_ITEM_GET,
+    ITEM_ACTION_ITEM_GET,
+    ITEM_ACTION_CAUGHT,
+    ITEM_ACTION_DROP_FROM_CATCH,
+    ITEM_ACTION_SPACE_ITEM_TOSS
 };
 
 typedef struct
 {
-/* 0x00 */ u32 flags; // bitflags, see ItemFlag enum
-/* 0x04 */ char name[ITEM_NAME_MAX];
-/* 0x10 */ s16 type;
-/* 0x12 */ s16 behaviour;
-/* 0x14 */ Vec3 position;
-/* 0x20 */ f32 scale;
-/* 0x24 */ IconEntry * icon;
-/* 0x28 */ s32 animPoseId;
-/* 0x2C */ EvtVar switchNumber;
-/* 0x30 */ EvtScriptCode * pickupScript;
-/* 0x34 */ s16 action; // see ItemAction enum
-/* 0x36 */ s16 actionState;
-/* 0x38 */ f32 spawnBlkYPos;
-/* 0x3C */ f32 moveAngle;
-/* 0x40 */ f32 moveAngle2;
-/* 0x44 */ Vec2 moveSpeed;
-/* 0x4C */ f32 moveSpeedBounceDecay;
-/* 0x50 */ u64 time_0x50;
-/* 0x58 */ u64 time_0x58;
-/* 0x60 */ u64 time_0x60;
-/* 0x68 */ u64 time_0x68;
-/* 0x70 */ u64 perishTimer;
-/* 0x78 */ Unk unknown_0x78;
-/* 0x7C */ u32 flagsBackup;
-/* 0x80 */ s32 coinSwId;
-/* 0x84 */ u8 numLeapSfxPlayed;
+    /** [0x00] 
+        See ItemFlag enum */
+    u32 flags;
+    char name[ITEM_NAME_MAX]; ///< [0x04]
+    s16 type; ///< [0x10]
+    s16 behaviour; ///< [0x12]
+    Vec3 position; ///< [0x14]
+    f32 scale; ///< [0x20]
+    IconEntry * icon; ///< [0x24]
+    s32 animPoseId; ///< [0x28]
+    EvtVar switchNumber; ///< [0x2C]
+    EvtScriptCode * pickupScript; ///< [0x30]
+    /** [0x34] 
+        See ItemAction enum */
+    s16 action;
+    s16 actionState; ///< [0x36]
+    f32 spawnBlkYPos; ///< [0x38]
+    f32 moveAngle; ///< [0x3C]
+    f32 moveAngle2; ///< [0x40]
+    Vec2 moveSpeed; ///< [0x44]
+    f32 moveSpeedBounceDecay; ///< [0x4C]
+    u64 time_0x50; ///< [0x50]
+    u64 time_0x58; ///< [0x58]
+    u64 time_0x60; ///< [0x60]
+    u64 time_0x68; ///< [0x68]
+    u64 perishTimer; ///< [0x70]
+    Unk32 unknown_0x78; ///< [0x78]
+    u32 flagsBackup; ///< [0x7C]
+    s32 coinSwId; ///< [0x80]
+    u8 numLeapSfxPlayed; ///< [0x84]
 } ItemEntry;
 SIZE_ASSERT(ItemEntry, 0x88)
 
 typedef struct
 {
-/* 0x00 */ bool active;
-/* 0x01 */ bool isBigCoin;
-/* 0x02 */ u8 pad_0x02[2];
-/* 0x04 */ Vec3 position;
-/* 0x10 */ f32 fallSpeed;
-/* 0x14 */ EffEntry * eff; // sparkle effect
-/* 0x18 */ ItemEntry * item; // the coin itself
+    bool active; ///< [0x00]
+    bool isBigCoin; ///< [0x01]
+    u8 pad_0x02[2]; ///< [0x02]
+    Vec3 position; ///< [0x04]
+    f32 fallSpeed; ///< [0x10]
+    /** [0x14] 
+        Sparkle effect */
+    EffEntry * eff;
+    /** [0x18] 
+        Ptr to the coin itself */
+    ItemEntry * item;
 } HappyCoinEntry;
 SIZE_ASSERT(HappyCoinEntry, 0x1c)
 
 typedef struct
 {
-/* 0x00 */ bool active;
-/* 0x01 */ u8 pad_0x01[3];
-/* 0x04 */ SmartAllocation * entries; // data is HappyCoinEntry * entries[num]
-/* 0x08 */ s32 num;
-/* 0x0C */ s32 flowerAnimPoseId; // animpose id for the happy flower element on a happy coin
-/* 0x10 */ u64 time;
+    bool active; ///< [0x00]
+    u8 pad_0x01[3]; ///< [0x01]
+    /** [0x04] 
+        Data is HappyCoinEntry * entries[num] */
+    SmartAllocation * entries;
+    s32 num; ///< [0x08]
+    /** [0x0C] 
+        AnimPose ID for the happy flower element overlaid onto Happy Coins */
+    s32 flowerAnimPoseId;
+    u64 time; ///< [0x10]
 } CoinRainWork;
 SIZE_ASSERT(CoinRainWork, 0x18)
 
 typedef struct
 {
-/* 0x00 */ s32 num; // 0x100
-/* 0x04 */ ItemEntry * entries; // array of num
-/* 0x08 */ EffEntry * itemGetEff;
-/* 0x0C */ WinmgrSelect * invFullSelect;
-/* 0x10 */ s32 winmgrEntryId; // multipurpose
-/* 0x14 */ u8 unknown_0x14[0x20 - 0x14]; // all unused vars?
-/* 0x20 */ char marioPrevPoseName[64]; // updated when an item is collected, but never actually used
-/* 0x60 */ s32 msgBoxPausewinId;
-/* 0x64 */ s32 tutorialMsgWindowId;
-/* 0x68 */ CoinRainWork coinRain;
+    /** [0x00] 
+        0x100 */
+    s32 num;
+    /** [0x04] 
+        Array of num */
+    ItemEntry * entries;
+    EffEntry * itemGetEff; ///< [0x08]
+    WinmgrSelect * invFullSelect; ///< [0x0C]
+    s32 winmgrEntryId; ///< [0x10]
+    /** [0x14] 
+        All unused vars? */
+    u8 unknown_0x14[0x20 - 0x14];
+    /** [0x20] 
+        Updated when an item is collected, but never actually used */
+    char marioPrevPoseName[64];
+    s32 msgBoxPausewinId; ///< [0x60]
+    s32 tutorialMsgWindowId; ///< [0x64]
+    CoinRainWork coinRain; ///< [0x68]
 } ItemWork;
 SIZE_ASSERT(ItemWork, 0x80)
 
@@ -344,9 +364,9 @@ void itemActivateHappyCoin(s32 entryId, HappyCoinEntry * entry);
 void itemCoinRainInit();
 
 /*
-    Disables coin rain
+    Ends coin rain
 */
-void itemDisableCoinRain();
+void itemCoinRainEnd();
 
 /*
     Disp callback for the flower element on a Happy Coin
