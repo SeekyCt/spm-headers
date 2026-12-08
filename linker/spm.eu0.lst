@@ -274,7 +274,7 @@
 800793e4:itemNameToPtr
 8007a758:itemCollectPouchItem
 8007bccc:itemTypeNameToId
-8007d8b4:itemCheckForId
+8007d8b4:itemCheckForType
 // more
 
 // item_data.c
