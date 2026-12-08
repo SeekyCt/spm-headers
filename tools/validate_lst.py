@@ -246,7 +246,7 @@ def main_check(path: str, section_info: Path):
         exit(1)
 
 
-def main_format(path: str, in_place: bool):
+def main_format(path: str, in_place: bool, strip_comments: bool):
     symbols, post_comments = load_lst(path)
 
     with (
@@ -254,10 +254,11 @@ def main_format(path: str, in_place: bool):
         else nullcontext(stdout)
     ) as out:
         for symbol in sorted(symbols):
-            if symbol.pre_comments:
+            if not strip_comments and symbol.pre_comments:
                 print('\n'.join(symbol.pre_comments), file=out)
             print(symbol.text, file=out)
-        print('\n'.join(post_comments), file=out)
+        if not strip_comments:
+            print('\n'.join(post_comments), file=out)
 
 
 if __name__ == "__main__":
@@ -273,6 +274,7 @@ if __name__ == "__main__":
     sp_format = subparsers.add_parser('format')
     sp_format.add_argument('path')
     sp_format.add_argument('-i', '--in-place', action='store_true')
+    sp_format.add_argument('-c', '--strip-comments', action='store_true')
 
     args = parser.parse_args()
 
@@ -280,4 +282,4 @@ if __name__ == "__main__":
         case 'check':
             main_check(args.path, args.by_sections)
         case 'format':
-            main_format(args.path, args.in_place)
+            main_format(args.path, args.in_place, args.strip_comments)
