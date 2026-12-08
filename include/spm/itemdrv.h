@@ -40,7 +40,7 @@ USING(wii::mtx::Vec3)
 
 #define ITEM_NAME_MAX 12
 
-enum ItemFlag : u32
+enum ItemFlag
 {
 /* 0x00 */ ITEM_FLAG_ACTIVE, /* Slot used  */
 /* 0x01 */ ITEM_FLAG_UNCOLLECTABLE,
@@ -76,7 +76,7 @@ enum ItemFlag : u32
 /* 0x1F */ ITEM_FLAG_GRAV_RIGHT
 };
 
-enum ItemAction : u16
+enum ItemAction
 {
 /* 0x0 */ ITEM_ACTION_NULL,
 /* 0x1 */ ITEM_ACTION_FALL,
