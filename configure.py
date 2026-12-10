@@ -106,11 +106,16 @@ n.variable("decomp_source", os.path.join("$builddir", "decomp.c"))
 n.variable(
     "decomp_cxxflags",
     ' '.join([
+        "-nodefaults",
+        "-nosyspath",
+        "-proc gekko",
+        "-align powerpc",
+        "-enum int",
         "-lang c++",
+        "-RTTI off",
         "-W all",
         "-W err",
         "-fp fmadd",
-        "-Cpp_exceptions off",
         "-O4",
         "-use_lmw_stmw on",
         "-str pool",
