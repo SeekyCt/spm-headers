@@ -41,8 +41,8 @@ class DolSymbol:
         else:
             return NotImplemented
 
-    def __str__(self) -> str:
-        return hex(self.addr)
+    def __repr__(self) -> str:
+        return f"{self.addr:x}"
 
 
 @dataclass
@@ -126,6 +126,74 @@ def load_lst(filename: str) -> tuple[list[Symbol], list[str]]:
             raise Exception(f"Error on line {i+1}: {e}")  # noqa: TRY002
 
     return symbols, comments
+
+@dataclass
+class SymbolGroup:
+    symbols: list[Symbol]
+
+@dataclass
+class CommentGroup:
+    comments: list[str]
+
+
+def load_lst_grouped(filename: str) -> list[SymbolGroup | CommentGroup]:
+    """Parses an LST symbol map, split by comments"""
+
+    # Load LST
+    with open(filename) as f:
+        lines = f.readlines()
+
+    # Parse lines
+    symbols: list[SymbolGroup | CommentGroup] = []
+    for i, line in enumerate(lines):
+        line_raw = line.rstrip("\r\n")
+
+        line = line.strip()
+        if line.startswith("/") or len(line) == 0:
+            if len(symbols) == 0 or isinstance(symbols[-1], SymbolGroup):
+                # print(f"Line '{line_raw}' splitting", symbols[-1])
+                symbols.append(CommentGroup([]))
+            # else:
+                # print(f"Line '{line_raw}' not splitting", symbols[-1])
+            cast(CommentGroup, symbols[-1]).comments.append(line_raw)
+            continue
+
+        # Try parse
+        try:
+            if len(symbols) == 0 or isinstance(symbols[-1], CommentGroup):
+                symbols.append(SymbolGroup([]))
+
+            # Dol - addr:name
+            # Rel - moduleId,sectionId,offset:name
+            colon_parts = [s.strip() for s in line.split(":")]
+            other, name = colon_parts
+            comma_parts = [s.strip() for s in other.split(',')]
+            if len(comma_parts) == 1:
+                addr, = comma_parts
+                cast(SymbolGroup, symbols[-1]).symbols.append(
+                    DolSymbol(
+                        int(addr, 16),
+                        name,
+                        line_raw,
+                        []
+                    )
+                )
+            else:
+                module_id, section_id, offset = comma_parts
+                cast(SymbolGroup, symbols[-1]).symbols.append(
+                    RelSymbol(
+                        int(module_id, 0),
+                        int(section_id, 0),
+                        int(offset, 16),
+                        name,
+                        line_raw,
+                        []
+                    )
+                )
+        except Exception as e:  # noqa: BLE001
+            raise Exception(f"Error on line {i+1}: {e}")  # noqa: TRY002
+
+    return symbols
 
 
 class RelSectionDesc(TypedDict):
@@ -261,10 +329,26 @@ def main_format(path: str, in_place: bool, strip_comments: bool):
             print('\n'.join(post_comments), file=out)
 
 
+def main_grouped_format(path: str, in_place: bool):
+    symbols = load_lst_grouped(path)
+
+    with (
+        Path(path).open('w') if in_place
+        else nullcontext(stdout)
+    ) as out:
+        for group in symbols:
+            match group:
+                case SymbolGroup(symbol_group):
+                    for symbol in sorted(symbol_group):
+                        print(symbol.text, file=out)
+                case CommentGroup(comment_group):
+                    print('\n'.join(comment_group), file=out)
+
+
 if __name__ == "__main__":
     parser = ArgumentParser()
 
-    Command = Literal['check', 'format']
+    Command = Literal['check', 'format', 'grouped-format']
     subparsers = parser.add_subparsers(dest="command", required=True)
 
     sp_check = subparsers.add_parser('check')
@@ -276,6 +360,10 @@ if __name__ == "__main__":
     sp_format.add_argument('-i', '--in-place', action='store_true')
     sp_format.add_argument('-c', '--strip-comments', action='store_true')
 
+    sp_grouped_format = subparsers.add_parser('grouped-format')
+    sp_grouped_format.add_argument('path')
+    sp_grouped_format.add_argument('-i', '--in-place', action='store_true')
+
     args = parser.parse_args()
 
     match cast(Command, args.command):
@@ -283,3 +371,5 @@ if __name__ == "__main__":
             main_check(args.path, args.by_sections)
         case 'format':
             main_format(args.path, args.in_place, args.strip_comments)
+        case 'grouped-format':
+            main_grouped_format(args.path, args.in_place)
