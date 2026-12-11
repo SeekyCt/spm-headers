@@ -8,7 +8,7 @@
 
 /* Broadway Hardware Registers */
 
-0xcc008000:WGPIPE
+cc008000:WGPIPE
 
 /* Dol */
 

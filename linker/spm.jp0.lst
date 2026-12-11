@@ -776,4 +776,4 @@
 1,6,920:rpgdrv_wp
 1,6,b48:dan_wp
 
-0xcc008000:WGPIPE
+cc008000:WGPIPE
