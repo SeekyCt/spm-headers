@@ -2,4 +2,4 @@
 
 #include <common.h>
 
-#define RAND_MAX 0x7ffe
+#define RAND_MAX 0x7fff

@@ -133,8 +133,10 @@ void movePos(f32 distance, f32 angle, f32 * x, f32 * z);
 DECOMP_STATIC(void fsort(char ** table, size_t size))
 void qqsort(char * list, size_t nel, size_t size, void * compare);
 
+#define SYSTEM_RAND_MAX 0x7fff
+
 /*
-    Gets a random number 0 <= x <= RAND_MAX
+    Gets a random number 0 <= x <= SYSTEM_RAND_MAX
 */
 s32 rand();
 
