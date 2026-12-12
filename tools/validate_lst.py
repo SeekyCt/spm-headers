@@ -316,18 +316,35 @@ def check_hex_casing(symbols: list[Symbol]):
     return fail
 
 
+def check_trailing_whitespace(symbols: list[Symbol], post_comments: list[str]):
+    def any_trailing(l: Sequence[str]):
+        return any(len(s) > 0 and s[-1].isspace() for s in l)
+
+    fail = False
+    for symbol in symbols:
+        if any_trailing((symbol.text, *symbol.pre_comments)):
+            print(f"Found trailing whitespace near {symbol.name}")
+
+    if any_trailing(post_comments):
+        print("Found trailing whitespace near end of file")
+
+    return fail
+
+
 def main_check(path: str, section_info: Path):
     fail = False
 
     sections = SectionInfo.load(section_info)
 
-    symbols, _post_comments = load_lst(path)
+    symbols, post_comments = load_lst(path)
 
     fail = check_absolute_rel_syms(symbols) or fail
 
     fail = check_order_errors(symbols, sections) or fail
 
     fail = check_hex_casing(symbols) or fail
+
+    fail = check_trailing_whitespace(symbols, post_comments) or fail
 
     if fail:
         print("Invalid lst", path)
