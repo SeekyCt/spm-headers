@@ -306,6 +306,16 @@ def check_order_errors(symbols: Sequence[Symbol], sections: SectionInfo | None) 
     return len(order_errors) > 0
 
 
+def check_hex_casing(symbols: list[Symbol]):
+    fail = False
+    for symbol in symbols:
+        if not all(p.isnumeric() or p.islower() for p in symbol.comma_parts):
+            print(f"Uppercase hex found in {symbol.name}")
+            fail = True
+
+    return fail
+
+
 def main_check(path: str, section_info: Path):
     fail = False
 
@@ -317,6 +327,8 @@ def main_check(path: str, section_info: Path):
 
     fail = check_order_errors(symbols, sections) or fail
 
+    fail = check_hex_casing(symbols) or fail
+
     if fail:
         print("Invalid lst", path)
         exit(1)
@@ -324,6 +336,14 @@ def main_check(path: str, section_info: Path):
 
 def strip_join_lines(text: Sequence[str]) -> str:
     return '\n'.join(line.rstrip() for line in text)
+
+
+def clean_symbol_text(symbol: Symbol) -> str:
+    match symbol:
+        case DolSymbol(addr=addr, name=name):
+            return f"{addr:x}:{name}"
+        case RelSymbol(module_id=module_id, section_id=section_id, offset=offset, name=name):
+            return f"{module_id},{section_id},{offset:x}:{name}"
 
 
 def main_format(path: str, in_place: bool, strip_comments: bool):
@@ -336,7 +356,7 @@ def main_format(path: str, in_place: bool, strip_comments: bool):
         for symbol in sorted(symbols):
             if not strip_comments and symbol.pre_comments:
                 print(strip_join_lines(symbol.pre_comments), file=out)
-            print(symbol.text.rstrip(), file=out)
+            print(clean_symbol_text(symbol), file=out)
         if not strip_comments and post_comments:
             print(strip_join_lines(post_comments), file=out)
 
@@ -352,7 +372,7 @@ def main_grouped_format(path: str, in_place: bool):
             match group:
                 case SymbolGroup(symbol_group):
                     for symbol in sorted(symbol_group):
-                        print(symbol.text.rstrip(), file=out)
+                        print(clean_symbol_text(symbol), file=out)
                 case CommentGroup(comment_group):
                     print(strip_join_lines(comment_group), file=out)
 

@@ -283,7 +283,7 @@ cc008000:WGPIPE
 800777a8:itemCollectEffect
 80077c48:itemPausePhysics
 80077c90:itemUnpausePhysics
-80077CD8:itemMain
+80077cd8:itemMain
 80078b3c:itemEntry
 80079338:itemDelete
 800793e4:itemNameToPtr
@@ -386,7 +386,7 @@ cc008000:WGPIPE
 8040aaa8:whacka_onhit_evt
 8040ad78:whacka_move_evt
 8040b1f0:void_env_sound_setup_evt
-8040E598:evt_cutscene_pure_heart
+8040e598:evt_cutscene_pure_heart
 8040f1a0:evt_dimen_handle_mapchanges
 8040f3e8:evt_dimen_handle_rifts
 8040f6d8:evt_dimen_handle_cutscenes
@@ -413,7 +413,7 @@ cc008000:WGPIPE
 800c7944:effKemuriTestEntry
 
 // eff_nice.c
-800CC01C:effNiceEntry
+800cc01c:effNiceEntry
 800cc1a0:effMainFunc
 
 800cd554:func_800cd554
@@ -552,7 +552,7 @@ cc008000:WGPIPE
 // evt_eff.c
 800e57bc:evt_eff
 800e6148:evt_eff_softdelete
-800E6250:evt_eff_fukidashi
+800e6250:evt_eff_fukidashi
 // more
 
 // evt_env.c
@@ -567,7 +567,7 @@ cc008000:WGPIPE
 800e7100:evt_fade_end_wait
 800e715c:evt_fade_set_center_pos
 800e71dc:evt_fade_callfade
-800E720C:evt_set_transition
+800e720c:evt_set_transition
 800e7268:evt_fade_set_transition_lengths
 // more
 
@@ -686,7 +686,7 @@ cc008000:WGPIPE
 800f119c:evt_mario_jump_to2
 800f1954:evt_mario_set_pose
 800f19c0:evt_mario_wait_anim
-800F19C0:evt_mario_wait_anim
+800f19c0:evt_mario_wait_anim
 800f1a4c:func_800f1a4c
 800f2450:evt_mario_fairy_reset
 800f25b0:evt_set_gravity
@@ -784,7 +784,7 @@ cc008000:WGPIPE
 80102d3c:evt_npc_get_max_hp
 80102dfc:evt_npc_set_hp
 80102e68:evt_npc_delete
-80102EB8:evt_npc_stats_set_up
+80102eb8:evt_npc_stats_set_up
 80102f5c:evt_npc_entry
 80103054:evt_npc_add_flip_part
 80103108:evt_npc_set_anim
@@ -825,7 +825,7 @@ cc008000:WGPIPE
 801084fc:npc_dimeen_l_box_deal_damage
 801086fc:evt_npc_get_active_count
 80108d98:evt_npc_set_part_attack_power
-801093E0:evt_npc_wait_axis_movement_unit_end
+801093e0:evt_npc_wait_axis_movement_unit_end
 80109548:evt_npc_set_thoreau_override
 80109900:marioLuigiNpcDispCb
 80109a00:peachNpcDispCb
@@ -865,7 +865,7 @@ cc008000:WGPIPE
 8010c964:evt_pouch_add_coins
 8010c994:evt_pouch_add_item
 8010c9c4:evt_pouch_check_have_item
-8010CA18:evt_pouch_remove_item
+8010ca18:evt_pouch_remove_item
 8010cb60:evt_pouch_set_pixl_selected
 8010cc74:evt_pouch_check_free_use_item
 8010cd88:evt_pouch_get_level
@@ -876,7 +876,7 @@ cc008000:WGPIPE
 // evt_seq.c
 8010d028:evt_seq_set_seq
 8010d0a0:evt_seq_wait
-8010D0F0:evt_seq_mapchange
+8010d0f0:evt_seq_mapchange
 // more
 
 // evt_shop.c
@@ -884,7 +884,7 @@ cc008000:WGPIPE
 8010e8bc:evt_shop_merlee_charm_eff
 80111378:evt_shop_build_flimm_pit_item_tables
 80111d1c:evt_shop_set_defs
-804220D0:saffronCookingScript
+804220d0:saffronCookingScript
 // more
 
 // mot_swim.c
@@ -1006,9 +1006,9 @@ cc008000:WGPIPE
 8014e6d0:pouchRemoveItemIdx
 8014eb68:pouchRemoveShopItem
 8014ef98:pouchGetCharInfo
-8014F018:pouchMakeCharNotSelectable
+8014f018:pouchMakeCharNotSelectable
 8014f080:pouchGetPixlInfo
-8014F154:pouchMakePixlNotSelectable
+8014f154:pouchMakePixlNotSelectable
 8014f31c:pouchGetCurPixl
 8014f408:pouchSetPixlSelected
 8014f7c8:pouchGetCardCount
@@ -1382,8 +1382,8 @@ cc008000:WGPIPE
 80457140:dimen_unk_fight_script_1
 80457190:dimen_unk_fight_script_2
 80459028:dimen_unk_fight_script_3
-8045B9E0:superDimentioHeadDefenses
-8045B9F8:superDimentioBodyDefenses
+8045b9e0:superDimentioHeadDefenses
+8045b9f8:superDimentioBodyDefenses
 // more
 
 8047db80:lakitu_onspawn_child
@@ -1767,8 +1767,8 @@ cc008000:WGPIPE
 8029540c:MEMFindContainHeap
 // more
 // mem_expHeap.c
-80295A5C:MEMCreateExpHeapEx
-80295B0C:MEMDestroyExpHeap
+80295a5c:MEMCreateExpHeapEx
+80295b0c:MEMDestroyExpHeap
 80295b3c:MEMAllocFromExpHeapEx
 80295bec:MEMFreeToExpHeap
 80295cb8:MEMGetAllocatableSizeForExpHeapEx
@@ -1909,7 +1909,7 @@ cc008000:WGPIPE
 // text
 1,1,2700c:func_80c6c908
 1,1,27050:rpgHandleMenu
-1,1,273D0:func_80c6cccc
+1,1,273d0:func_80c6cccc
 1,1,27590:rpg_screen_draw
 1,1,27c88:evt_rpg_npctribe_handle
 1,1,27f80:evt_rpg_change_menu_flag
