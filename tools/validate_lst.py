@@ -21,6 +21,7 @@ except ImportError:
 
 
 Symbol: TypeAlias = "DolSymbol | RelSymbol"
+Location: TypeAlias = int | tuple[int, int, int]
 
 
 class DolSymbol:
@@ -49,8 +50,17 @@ class DolSymbol:
         else:
             return NotImplemented
 
+    def __eq__(self, other: object) -> bool:
+        if isinstance(other, DolSymbol):
+            return (self.addr, self.name) == (other.addr, other.name)
+        else:
+            return False
+
     def __repr__(self) -> str:
         return f"{self.addr:x}"
+    
+    def get_location(self) -> Location:
+        return self.addr
 
 
 class RelSymbol:
@@ -87,8 +97,17 @@ class RelSymbol:
         else:
             return NotImplemented
 
+    def __eq__(self, other: object) -> bool:
+        if isinstance(other, DolSymbol):
+            return (self._tuple(), self.name) == (self._tuple(), other.name)
+        else:
+            return False
+
     def __str__(self) -> str:
-        return f"({self.module_id}, {self.section_id}, {self.offset:x})"
+        return f"{self.module_id},{self.section_id},{self.offset:x}"
+    
+    def get_location(self) -> Location:
+        return self._tuple()
 
 
 def load_lst(filename: str) -> tuple[list[Symbol], list[str]]:
@@ -306,7 +325,7 @@ def check_order_errors(symbols: Sequence[Symbol], sections: SectionInfo | None) 
     return len(order_errors) > 0
 
 
-def check_hex_casing(symbols: list[Symbol]):
+def check_hex_casing(symbols: list[Symbol]) -> bool:
     fail = False
     for symbol in symbols:
         if not all(p.isnumeric() or p.islower() for p in symbol.comma_parts):
@@ -316,7 +335,7 @@ def check_hex_casing(symbols: list[Symbol]):
     return fail
 
 
-def check_trailing_whitespace(symbols: list[Symbol], post_comments: list[str]):
+def check_trailing_whitespace(symbols: list[Symbol], post_comments: list[str]) -> bool:
     def any_trailing(l: Sequence[str]):
         return any(len(s) > 0 and s[-1].isspace() for s in l)
 
@@ -327,6 +346,26 @@ def check_trailing_whitespace(symbols: list[Symbol], post_comments: list[str]):
 
     if any_trailing(post_comments):
         print("Found trailing whitespace near end of file")
+
+    return fail
+
+
+def check_duplicate_symbols(symbols: list[Symbol]) -> bool:
+    fail = False
+    names: set[str] = set()
+    for symbol in symbols:
+        if symbol.name in names:
+            print(f"Multiple definitions of name {symbol.name}")
+            fail = True
+        names.add(symbol.name)
+
+    locations: set[Location] = set()
+    for symbol in symbols:
+        location = symbol.get_location()
+        if location in locations:
+            print(f"Multiple definitions at {symbol}")
+            fail = True
+        locations.add(location)
 
     return fail
 
@@ -346,6 +385,8 @@ def main_check(path: str, section_info: Path):
 
     fail = check_trailing_whitespace(symbols, post_comments) or fail
 
+    fail = check_duplicate_symbols(symbols) or fail
+
     if fail:
         print("Invalid lst", path)
         exit(1)
@@ -363,14 +404,35 @@ def clean_symbol_text(symbol: Symbol) -> str:
             return f"{module_id},{section_id},{offset:x}:{name}"
 
 
+def remove_identical(symbols: list[Symbol], post_comments: list[str]) -> tuple[list[Symbol], list[str]]:
+    if len(symbols) == 0:
+        return symbols, post_comments
+
+    prev = symbols[0]
+    ret: list[Symbol] = [prev]
+    popped_comments: list[str] = []
+    for symbol in symbols[1:]:
+        popped_comments.extend(symbol.pre_comments)
+        if prev != symbol:
+            symbol.pre_comments = popped_comments
+            popped_comments = []
+            ret.append(symbol)
+
+        prev = symbol
+
+    return ret, post_comments
+
+
 def main_format(path: str, in_place: bool, strip_comments: bool):
     symbols, post_comments = load_lst(path)
+    symbols.sort()
+    symbols, post_comments = remove_identical(symbols, post_comments)
 
     with (
         Path(path).open('w') if in_place
         else nullcontext(stdout)
     ) as out:
-        for symbol in sorted(symbols):
+        for symbol in symbols:
             if not strip_comments and symbol.pre_comments:
                 print(strip_join_lines(symbol.pre_comments), file=out)
             print(clean_symbol_text(symbol), file=out)
@@ -378,8 +440,26 @@ def main_format(path: str, in_place: bool, strip_comments: bool):
             print(strip_join_lines(post_comments), file=out)
 
 
+def remove_identical_alt(symbols: list[SymbolGroup | CommentGroup]):
+    known: set[tuple[Location, str]] = set()
+    for group in symbols:
+        match group:
+            case SymbolGroup(symbol_group):
+                new_group: list[Symbol] = []
+                for symbol in symbol_group:
+                    tag = (symbol.get_location(), symbol.name)
+                    if tag not in known:
+                        new_group.append(symbol)
+                        known.add(tag)
+                group.symbols = new_group
+
+            case CommentGroup():
+                pass
+
+
 def main_grouped_format(path: str, in_place: bool):
     symbols = load_lst_grouped(path)
+    remove_identical_alt(symbols)
 
     with (
         Path(path).open('w') if in_place

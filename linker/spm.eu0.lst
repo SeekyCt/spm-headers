@@ -396,7 +396,6 @@ cc008000:WGPIPE
 
 // eff_damage_star.c
 800bc828:effDamageStarEntry
-800bc828:damageEffect
 
 // eff_pansy_kirakira.c
 800c015c:effPansyKirakiraEntry
@@ -423,7 +422,6 @@ cc008000:WGPIPE
 800d218c:evt_snd_bgmon_f_d
 800d21f8:evt_snd_bgmoff
 800d2224:evt_snd_bgmoff_f_d
-800d2294:evt_snd_player_fadeout
 800d2294:evt_snd_player_fadeout
 800d22d8:evt_snd_player_fadein
 800d23cc:evt_snd_bgm_set_vol
@@ -686,7 +684,6 @@ cc008000:WGPIPE
 800f119c:evt_mario_jump_to2
 800f1954:evt_mario_set_pose
 800f19c0:evt_mario_wait_anim
-800f19c0:evt_mario_wait_anim
 800f1a4c:func_800f1a4c
 800f2450:evt_mario_fairy_reset
 800f25b0:evt_set_gravity
@@ -702,7 +699,6 @@ cc008000:WGPIPE
 800f358c:evt_mobj_entry
 800f3608:evt_mobj_delete
 800f3638:evt_mobj_exec_cancel
-800f36b0:evt_mobj_hit_onoff
 800f36b0:evt_mobj_hit_onoff
 800f379c:evt_mobj_get_joint_names
 800f380c:evt_mobj_flag_onoff
@@ -732,7 +728,6 @@ cc008000:WGPIPE
 800f8030:mobj_blk_switch
 800f8214:mobj_blk_throwable
 800f821c:mobj_blk_colour
-800f8408:mobj_blk_gravity
 800f8408:mobj_blk_gravity
 800f8a08:mobj_blk_bleck_switch
 800f8be8:evt_mobj_blk
@@ -769,7 +764,6 @@ cc008000:WGPIPE
 800fe92c:func_800fe92c
 800fee80:evt_npc_get_scale
 800fef30:evt_npc_set_scale
-800fef30:evt_npc_set_scale
 800ff470:evt_npc_set_color
 800ff5a4:evt_npc_set_part_color
 800ff6f4:evt_npc_set_all_part_color
@@ -780,7 +774,6 @@ cc008000:WGPIPE
 80102574:evt_npc_glide_to
 80102bf8:evt_npc_restart_evt_id
 80102c7c:evt_npc_get_hp
-80102d3c:evt_npc_get_max_hp
 80102d3c:evt_npc_get_max_hp
 80102dfc:evt_npc_set_hp
 80102e68:evt_npc_delete
@@ -814,7 +807,6 @@ cc008000:WGPIPE
 80106390:evt_read_setup_file
 80106724:evt_npc_entry_from_template
 80106db4:evt_npc_spawn_sammer_guy
-801072a4:func_801072a4
 801072a4:func_801072a4
 80107540:evt_npc_id_to_name
 80107bcc:evt_npc_set_camid
@@ -912,7 +904,6 @@ cc008000:WGPIPE
 80122bf4:marioKeyOff
 80122c2c:marioKeyOn
 801243a8:marioMain
-801243a8:marioMain
 801266e4:marioChgPose
 80126940:marioChgPaper
 80126aac:marioPaperOn
@@ -965,7 +956,6 @@ cc008000:WGPIPE
 80145398:marioJump
 80145a44:marioFall
 80146570:marioEndMotIfJump
-80146570:marioCheck2HeldFor2
 80146f0c:func_80146f0c
 80147570:marioChangeCharacter
 80147604:_marioChangeCharacter
@@ -982,12 +972,9 @@ cc008000:WGPIPE
 8014c088:pouchGetPtr
 8014cd90:pouchMain
 8014d1bc:pouchSetLevel
-8014d1bc:pouchSetLevel
 8014d1f0:pouchGetLevel
 8014d200:pouchGetNextLevelXp
 8014d394:pouchSetAttack
-8014d394:pouchSetAttack
-8014d3c8:pouchGetAttack
 8014d3c8:pouchGetAttack
 8014d3d8:pouchAddAttack
 8014d414:pouchSetHp
@@ -1011,7 +998,6 @@ cc008000:WGPIPE
 8014f154:pouchMakePixlNotSelectable
 8014f31c:pouchGetCurPixl
 8014f408:pouchSetPixlSelected
-8014f7c8:pouchGetCardCount
 8014f7c8:pouchGetCardCount
 8014f978:pouchSetEnemiesDefeated
 8014fa20:pouchCountUseItems
@@ -1822,7 +1808,6 @@ cc008000:WGPIPE
 // tpl.c
 802e30ec:TPLBind
 802e3200:TPLGet
-802e3200:TPLGet
 802e3220:TPLGetGXTexObjFromPalette
 // more
 
@@ -1875,10 +1860,6 @@ cc008000:WGPIPE
 // ta4_01.c
 // data
 1,5,88f7c:ta4_01_lock_open_evt
-
-// ta4_02.c
-// data
-1,5,896f8:ta4_02_chest_open_evt
 
 // ta4_02.c
 // data

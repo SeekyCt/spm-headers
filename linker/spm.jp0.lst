@@ -127,7 +127,6 @@
 800de764:evtGetValue
 800deb88:evtSetValue
 800def88:evtGetFloat
-800def88:evtGetFloat
 800df3cc:evtSetFloat
 800dfb78:evt_ac_entry
 800dfbd0:evt_ac_return_results
@@ -141,10 +140,7 @@
 800e1378:evtDoorGetActiveDoorDesc
 800e13a8:evt_door_wait_flag
 800e27d8:evt_door_set_door_descs
-800e27d8:evt_door_set_door_descs
 800e3750:evt_door_set_dokan_descs
-800e3750:evt_door_set_dokan_descs
-800e42e0:evt_door_set_map_door_descs
 800e42e0:evt_door_set_map_door_descs
 800e44d0:evt_door_enable_disable_map_door_desc
 800e4790:evt_door_set_event
@@ -201,7 +197,6 @@
 800f0ff4:evt_mario_jump_to2
 800f17ac:evt_mario_set_pose
 800f1818:evt_mario_wait_anim
-800f1818:evt_mario_wait_anim
 800f18a4:func_800f1a4c
 800f21a0:evt_mario_fairy_reset
 800f2300:evt_set_gravity
@@ -248,7 +243,6 @@
 80102fd8:evt_npc_animflag_onoff
 801033dc:evt_npc_get_unitwork
 801034c8:evt_npc_set_unitwork
-801034c8:evt_npc_set_unitwork
 80103cb4:func_80104694
 8010400c:func_801049ec
 8010405c:func_80104a3c
@@ -260,7 +254,6 @@
 80104d28:evt_npc_flip_to
 80104d88:evt_npc_flip
 80104f44:evt_npc_get_axis_movement_unit
-80104ff0:func_801059d0
 80104ff0:evt_npc_set_axis_movement_unit
 801059b0:evt_read_setup_file
 80105d44:evt_npc_entry_from_template
@@ -279,7 +272,6 @@
 80108f20:marioLuigiNpcDispCb
 80109340:oChunksNpcDispCb
 801093c0:evt_npc_set_disp_callback
-80109a38:evt_npc_wait_for
 80109a38:evt_npc_wait_for
 80109f30:evt_npc_teleport_effect
 8010b4a0:evt_npc_tribe_agb_async
@@ -480,7 +472,6 @@
 8023509c:wpadGetButtonsHeldRepeat
 80235f70:spsndExit
 80238a9c:spsndSFXOn
-80238a9c:spsndSFXOn
 8023a2e8:spsndBGMOn
 8023a2f4:spsndBGMOff_f_d
 8023ab64:spsndCheckBgmPlaying
@@ -496,7 +487,6 @@
 802580f0:memcmp
 8025a698:vsprintf
 8025a718:snprintf
-8025a7f0:sprintf
 8025a7f0:sprintf
 8025bedc:sscanf
 8025c054:strcpy
@@ -537,7 +527,6 @@
 80275378:OSResumeThread
 80275610:OSSuspendThread
 80275984:OSGetTime
-80277884:PSMTXIdentity
 80277884:PSMTXIdentity
 80277dc8:PSMTXTrans
 80277dfc:PSMTXTransApply
@@ -623,7 +612,6 @@
 803f0e88:superDimentioHeadDefenses
 803f0ea0:superDimentioBodyDefenses
 80478188:evt_memcard_save
-80478188:evt_memcard_save
 8047ca70:__OSUnhandledException_msg1
 8047cb1c:__OSUnhandledException_msg2
 8047cb80:__OSUnhandledException_msg3
@@ -632,7 +620,6 @@
 804a3d28:marioStatusApplyStatuses
 804a4660:seqWork
 804ca1d0:Ecb
-805422f0:icondrv_wp
 805422f0:icondrv_wp
 80542340:evt_door_wp
 805423f0:seq_load_sub_wp
@@ -671,7 +658,6 @@
 1,1,2c814:evt_rpg_calc_mario_damage
 1,1,2c8a0:evt_rpg_mario_take_damage
 1,1,2c938:evt_rpg_point_calculation
-1,1,2c998:evt_rpg_char_death_check
 1,1,2c998:evt_rpg_enemy_death_check
 1,1,2c9f8:evt_rpg_effect_check
 1,1,2ca30:evt_rpg_status_remove

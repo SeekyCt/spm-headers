@@ -78,10 +78,7 @@
 800db638:evtDoorGetActiveDoorDesc
 800db668:evt_door_wait_flag
 800dca98:evt_door_set_door_descs
-800dca98:evt_door_set_door_descs
 800dda10:evt_door_set_dokan_descs
-800dda10:evt_door_set_dokan_descs
-800de5a0:evt_door_set_map_door_descs
 800de5a0:evt_door_set_map_door_descs
 800de790:evt_door_enable_disable_map_door_desc
 800e1588:evt_fade_end_wait
@@ -264,7 +261,6 @@
 8025eccc:vsprintf
 8025ed4c:snprintf
 8025ee24:sprintf
-8025ee24:sprintf
 80260510:sscanf
 80260688:strcpy
 80260748:strncpy
@@ -300,7 +296,6 @@
 80278824:OSShutdownSystem
 8027a9a4:OSSuspendThread
 8027ad18:OSGetTime
-8027e1bc:PSMTXIdentity
 8027e1bc:PSMTXIdentity
 8027e700:PSMTXTrans
 8027e734:PSMTXTransApply

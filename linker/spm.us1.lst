@@ -131,7 +131,6 @@
 800d2f20:evt_snd_sfxon_3d_player_character
 800d31bc:evt_snd_sfxoff
 800d3278:evt_snd_get_last_sfx_id
-800d393c:func_800d36f4
 800d393c:evt_snd_set_sfx_reverb_mode
 800d3a20:evt_sub_intpl_msec_init
 800d3ac0:evt_sub_intpl_msec_get_value
@@ -142,7 +141,6 @@
 800d49bc:evt_sub_get_entername
 800d4f78:evt_sub_hud_configure
 800d502c:func_800d4de4
-800d76e8:func_800d74a0
 800d76e8:evt_sub_display_room_name
 800d7b78:evt_sub_item_select_menu
 800d8688:evt_sub_keypad
@@ -172,11 +170,8 @@
 800e1398:evtDoorGetActiveDoorDesc
 800e13c8:evt_door_wait_flag
 800e27f8:evt_door_set_door_descs
-800e27f8:evt_door_set_door_descs
-800e3770:evt_door_set_dokan_descs
 800e3770:evt_door_set_dokan_descs
 800e39ec:evt_door_enable_disable_dokan_desc
-800e4300:evt_door_set_map_door_descs
 800e4300:evt_door_set_map_door_descs
 800e44f0:evt_door_enable_disable_map_door_desc
 800e4990:evt_door_handle_spawn
@@ -254,21 +249,17 @@
 800ff24c:evt_npc_walk_to
 800ffd70:evt_npc_arc_to
 80101bb4:evt_npc_glide_to
-80102238:func_80102bf8
 80102238:evt_npc_restart_evt_id
 8010237c:evt_npc_get_max_hp
 801024a8:evt_npc_delete
 8010259c:evt_npc_entry
-80102694:func_80103054
 80102694:evt_npc_add_flip_part
 80102748:evt_npc_set_anim
-80102a50:func_80103410
 80102a50:evt_npc_wait_anim_end
 80102ccc:evt_npc_flag8_onoff
 80102ff8:evt_npc_animflag_onoff
 801033fc:evt_npc_get_unitwork
 801034e8:evt_npc_set_unitwork
-80103cd4:func_80104694
 80103cd4:evt_npc_set_move_mode
 80103d34:evt_npc_get_damage_type
 801042d4:evt_npc_set_property
@@ -279,13 +270,10 @@
 80104d48:evt_npc_flip_to
 80104da8:evt_npc_flip
 80104f64:evt_npc_get_axis_movement_unit
-80105010:func_801059d0
 80105010:evt_npc_set_axis_movement_unit
 80105d64:evt_npc_entry_from_template
 80107278:func_80107c38
-8010733c:func_80107cfc
 8010733c:evt_npc_freeze_all
-80107360:func_80107d20
 80107360:evt_npc_unfreeze_all
 801077d4:func_80108194
 801083d8:evt_npc_set_part_attack_power
@@ -338,7 +326,6 @@
 801425b8:marioJumpNpc
 80142930:marioChgMot
 80142938:marioChgMotSub
-80143e5c:func_80144908
 80143e5c:marioCalcFramesToTerminalVel
 80144110:marioSetJumpParaDirect
 801448ec:marioJump
@@ -386,13 +373,11 @@
 8017a35c:_unload
 8017a7d4:seq_titleExit
 8017affc:getDanMapName
-8017affc:getDanMapName
 8017b2dc:seqInit_SPMARIO
 8017b31c:seqMain
 8017b424:seqSetSeq
 8017b434:seqGetSeq
 8017c1f4:seq_gameInit
-8017c55c:seq_load_sub_loadMain
 8017c55c:seq_load_sub_loadMain
 8017dc30:windowRenderMain
 801805b8:levelUpWindowMain
@@ -521,7 +506,6 @@
 801d7ba0:func_801d8d94
 801d8894:func_801d9a88
 801e27f8:npcDropItem
-801e4750:npc_dimen_determine_move_pos
 801f5220:func_801f6514
 801f6f2c:func_801f8220
 801f7fa0:func_801f9294
@@ -556,7 +540,6 @@
 80236688:spsndExit
 80238908:__spsndSFXOn
 802391e0:spsndSFXOn
-802391e0:spsndSFXOn
 802391f8:spsndSFXOnVol
 80239388:spsndSFXOn_3D
 80239390:spsndSFXOff
@@ -584,7 +567,6 @@
 80258844:memcmp
 8025adec:vsprintf
 8025ae6c:snprintf
-8025af44:sprintf
 8025af44:sprintf
 8025c630:sscanf
 8025c7a8:strcpy
@@ -628,7 +610,6 @@
 80273e84:OSShutdownSystem
 80275eac:OSSuspendThread
 80276220:OSGetTime
-80278120:PSMTXIdentity
 80278120:PSMTXIdentity
 80278180:PSMTXConcat
 8027840c:PSMTXRotRad
@@ -714,7 +695,6 @@
 803cc528:whacka_anim_defs
 803d1f10:keypadKeysJP
 803d1f40:keypadKeys
-803d46d0:evt_door_dan_dokan
 803d46d0:evt_door_enter_dokan_down_evt
 803d636c:evt_door_enter_dokan_left_same_map_evt
 803d69d8:evt_door_enter_dokan_right_same_map_evt
@@ -760,7 +740,6 @@
 8056c8a0:evt_door_wp
 8056c928:seq_mapchange_wp
 8056c950:seq_load_sub_wp
-8056c950:seq_load_sub_wp
 8056c970:pausewin_pluswinWp
 8056c980:hud_wp
 8056c990:sptexture_wp
@@ -771,7 +750,6 @@
 8056ca20:relmgr_wp
 8056ca24:relDecompName
 8056ca28:relCompName
-8056ca30:nandmgr_wp
 8056ca30:nandmgr_wp
 8056ca38:homebuttondrv_wp
 8056ca40:search_wp
