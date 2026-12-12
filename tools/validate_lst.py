@@ -23,7 +23,6 @@ except ImportError:
 Symbol: TypeAlias = "DolSymbol | RelSymbol"
 
 
-@dataclass
 class DolSymbol:
     """Container for a symbol in a dol file"""
 
@@ -31,7 +30,16 @@ class DolSymbol:
     name: str
 
     text: str
+    comma_parts: list[str]
     pre_comments: Sequence[str]
+
+    def __init__(self, name: str, comma_parts: list[str], text_raw: str, pre_comments: list[str]):
+        self.addr = int(comma_parts[0], 16)
+        self.name = name
+
+        self.text = text_raw
+        self.comma_parts = comma_parts
+        self.pre_comments = pre_comments
 
     def __lt__(self, other: object) -> bool:
         if isinstance(other, DolSymbol):
@@ -45,7 +53,6 @@ class DolSymbol:
         return f"{self.addr:x}"
 
 
-@dataclass
 class RelSymbol:
     """Container for a symbol in a rel file"""
 
@@ -55,7 +62,19 @@ class RelSymbol:
     name: str
 
     text: str
+    comma_parts: list[str]
     pre_comments: Sequence[str]
+
+    def __init__(self, name: str, comma_parts: list[str], text_raw: str, pre_comments: list[str]):
+        module_id, section_id, offset = comma_parts
+        self.module_id = int(module_id, 0)
+        self.section_id = int(section_id, 0)
+        self.offset = int(offset, 16)
+        self.name = name
+
+        self.text = text_raw
+        self.comma_parts = comma_parts
+        self.pre_comments = pre_comments
 
     def _tuple(self) -> tuple[int, int, int]:
         return (self.module_id, self.section_id, self.offset)
@@ -99,24 +118,20 @@ def load_lst(filename: str) -> tuple[list[Symbol], list[str]]:
             other, name = colon_parts
             comma_parts = [s.strip() for s in other.split(',')]
             if len(comma_parts) == 1:
-                addr, = comma_parts
                 symbols.append(
                     DolSymbol(
-                        int(addr, 16),
                         name,
+                        comma_parts,
                         line_raw,
                         comments
                     )
                 )
                 comments = []
             else:
-                module_id, section_id, offset = comma_parts
                 symbols.append(
                     RelSymbol(
-                        int(module_id, 0),
-                        int(section_id, 0),
-                        int(offset, 16),
                         name,
+                        comma_parts,
                         line_raw,
                         comments
                     )
@@ -151,10 +166,7 @@ def load_lst_grouped(filename: str) -> list[SymbolGroup | CommentGroup]:
         line = line.strip()
         if line.startswith("/") or len(line) == 0:
             if len(symbols) == 0 or isinstance(symbols[-1], SymbolGroup):
-                # print(f"Line '{line_raw}' splitting", symbols[-1])
                 symbols.append(CommentGroup([]))
-            # else:
-                # print(f"Line '{line_raw}' not splitting", symbols[-1])
             cast(CommentGroup, symbols[-1]).comments.append(line_raw)
             continue
 
@@ -169,23 +181,19 @@ def load_lst_grouped(filename: str) -> list[SymbolGroup | CommentGroup]:
             other, name = colon_parts
             comma_parts = [s.strip() for s in other.split(',')]
             if len(comma_parts) == 1:
-                addr, = comma_parts
                 cast(SymbolGroup, symbols[-1]).symbols.append(
                     DolSymbol(
-                        int(addr, 16),
                         name,
+                        comma_parts,
                         line_raw,
                         []
                     )
                 )
             else:
-                module_id, section_id, offset = comma_parts
                 cast(SymbolGroup, symbols[-1]).symbols.append(
                     RelSymbol(
-                        int(module_id, 0),
-                        int(section_id, 0),
-                        int(offset, 16),
                         name,
+                        comma_parts,
                         line_raw,
                         []
                     )
@@ -217,7 +225,7 @@ class SectionInfo:
 
     def find(self, symbol: Symbol) -> RelSectionDesc | None:
         match symbol:
-            case DolSymbol(addr):
+            case DolSymbol(addr=addr):
                 if 0 not in self.modules:
                     return None
 
@@ -228,7 +236,7 @@ class SectionInfo:
 
                 return None
 
-            case RelSymbol(module_id, section_id):
+            case RelSymbol(module_id=module_id, section_id=section_id):
                 module = self.modules.get(module_id)
                 if module is None:
                     return None
@@ -314,6 +322,10 @@ def main_check(path: str, section_info: Path):
         exit(1)
 
 
+def strip_join_lines(text: Sequence[str]) -> str:
+    return '\n'.join(line.rstrip() for line in text)
+
+
 def main_format(path: str, in_place: bool, strip_comments: bool):
     symbols, post_comments = load_lst(path)
 
@@ -323,10 +335,10 @@ def main_format(path: str, in_place: bool, strip_comments: bool):
     ) as out:
         for symbol in sorted(symbols):
             if not strip_comments and symbol.pre_comments:
-                print('\n'.join(symbol.pre_comments), file=out)
-            print(symbol.text, file=out)
+                print(strip_join_lines(symbol.pre_comments), file=out)
+            print(symbol.text.rstrip(), file=out)
         if not strip_comments and post_comments:
-            print('\n'.join(post_comments), file=out)
+            print(strip_join_lines(post_comments), file=out)
 
 
 def main_grouped_format(path: str, in_place: bool):
@@ -340,9 +352,9 @@ def main_grouped_format(path: str, in_place: bool):
             match group:
                 case SymbolGroup(symbol_group):
                     for symbol in sorted(symbol_group):
-                        print(symbol.text, file=out)
+                        print(symbol.text.rstrip(), file=out)
                 case CommentGroup(comment_group):
-                    print('\n'.join(comment_group), file=out)
+                    print(strip_join_lines(comment_group), file=out)
 
 
 if __name__ == "__main__":
