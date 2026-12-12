@@ -70,8 +70,7 @@ typedef struct
     PouchCharOrPixlInfo pixls[POUCH_FAIRY_ITEM_MAX]; ///< [0x0C4]
     s32 shopPoints; ///< [0x104]
 /* 0x108 */ u32 shopPointRewardsCollected; // bit mask, index 1 << i
-/* 0x10C */ u8 catchCards[256]; // value is the amount currently owned, index is item id
-                                // minus the first card item id (282)
+/* 0x10C */ u8 catchCards[256]; // value is the amount currently owned, index is item id minus the first card item id (282)
     u8 unknown_0x20c[0x30c - 0x20c]; ///< [0x20C]
 
             // where x is the item id minus the first treasure map item id (234):
@@ -79,12 +78,10 @@ typedef struct
 /* 0x314 */ u32 foundMaps[2]; // maps with rewards claimed, index [x / 32] & 1 << (x % 32)
 
             // where x is the item id minus the first cooked item id (120):
-/* 0x31C */ u32 knownRecipes[3]; // flags indicating if a recipe was ever cooked/collected,
-                                 // index [x / 32] & 1 << (x % 32)
+/* 0x31C */ u32 knownRecipes[3]; // flags indicating if a recipe was ever cooked/collected, index [x / 32] & 1 << (x % 32)
 
             // where x is the item id minus the first card item id (282):
-/* 0x328 */ u32 knownCards[8]; // flags indicating if a card was ever collected,
-                               // index [x / 32] & 1 << (x % 32)
+/* 0x328 */ u32 knownCards[8]; // flags indicating if a card was ever collected, index [x / 32] & 1 << (x % 32)
 
 /* 0x348 */ s32 charmsRemaining; // Merlee charms remaining from current purchase
 /* 0x34C */ s32 killsBeforeNextCharm; // kills before the next Merlee charm triggers

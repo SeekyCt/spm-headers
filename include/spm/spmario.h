@@ -58,8 +58,7 @@ typedef struct
     u8 lsw[1024]; ///< [0x0D84]
     SwCoinEntry coinEntries[32]; ///< [0x1184]
     u8 unknown_0x1a84[0x1b00 - 0x1a84]; ///< [0x1A84]
-/* 0x1B00 */ bool disableRumble[4]; // overrides to force off wpadmgr's enableRumble,
-                                    // index controller id
+/* 0x1B00 */ bool disableRumble[4]; // overrides to force off wpadmgr's enableRumble, index controller id
     u8 unknown_0x1b04[0x1b08 - 0x1b04]; ///< [0x1B04]
 } SpmarioGlobals;
 SIZE_ASSERT(SpmarioGlobals, 0x1b08)

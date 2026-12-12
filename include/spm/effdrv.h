@@ -39,8 +39,7 @@ typedef struct _EffEntry
 {
 /* 0x00 */ u16 flags; // EFF_FLAG defines
 /* 0x02 */ u16 type; // 0 or 1, groups entries for limits
-/* 0x04 */ s32 releaseType; // 0 or 1, groups entries for freeing
-                            // (1 means 'in battle', unused TTYD leftover)
+/* 0x04 */ s32 releaseType; // 0 or 1, groups entries for freeing (1 means 'in battle', unused TTYD leftover)
     s32 count; ///< [0x08]
     void * userWork; ///< [0x0C]
     EffFunc * mainFunc; ///< [0x10]

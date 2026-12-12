@@ -344,8 +344,7 @@ typedef struct
 /* 0x002C */ u16 motionId; // see enum above
 /* 0x002E */ u16 prevMotionId; // see enum above
     u8 unknown_0x30[0x34 - 0x30]; ///< [0x0030]
-    // freeze the player when > 0 (for cutscenes, talking, etc)
-    u8 ctrl; ///< [0x0034]
+    u8 ctrl; ///< [0x0034] freeze the player when > 0 (for cutscenes, talking, etc)
     u8 keyOff; ///< [0x0035]
     u8 unknown_0x36[0x38 - 0x36]; ///< [0x0036]
 /* 0x0038 */ s8 character; // see enum above

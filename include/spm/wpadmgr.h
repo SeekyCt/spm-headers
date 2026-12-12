@@ -31,8 +31,7 @@ typedef struct
     u32 unknown_0x34[4]; ///< [0x0034]
 /* 0x0044 */ bool enableRumble[4]; // index controller id, controller vibrates when true
 /* 0x0048 */ bool rumblePrev[4]; // rumble enable flags from previous frame
-/* 0x004C */ Vec2 pointingPos[4]; // wii remote pointer positions
-    // controller input states, major index controller id, minor index age (latest is 0)
+/* 0x004C */ Vec2 pointingPos[4]; // wii remote pointer positions controller input states, major index controller id, minor index age (latest is 0)
     KPADStatus statuses[4][WPAD_STATUS_COUNT]; ///< [0x006C]
 /* 0x216C */ s32 kpadReadRet[4]; // last return from KPADRead for each controller
     KPADStatus pastStatuses[4][60]; ///< [0x217C]

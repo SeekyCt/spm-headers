@@ -46,8 +46,8 @@ SIZE_ASSERT(AcEntry, 0x40)
 
 typedef struct
 {
-/* 0x0 */ s32 num; // 4
-/* 0x4 */ AcEntry * entries; // array of num length
+    s32 num; ///< [0x0] 4
+    AcEntry * entries; ///< [0x4] array of num length
 } AcWork;
 SIZE_ASSERT(AcWork, 0x8)
 

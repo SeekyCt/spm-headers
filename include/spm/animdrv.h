@@ -137,8 +137,8 @@ SIZE_ASSERT(AnimGroup, 0x10)
 typedef struct
 {
     u32 flag; ///< [0x000]
-/* 0x004 */ s32 paperPoseFlag; // typeFlags
-/* 0x008 */ Unk paperPoseSharedCnt; // refCount
+    s32 paperPoseFlag; ///< [0x004] typeFlags
+    Unk paperPoseSharedCnt; ///< [0x008] refCount
     s32 releaseType; ///< [0x00C]
     s32 animGroupId; ///< [0x010]
     Unk curAnimIndex; ///< [0x014]

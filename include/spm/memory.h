@@ -119,16 +119,13 @@ DECOMP_STATIC(MemWork * memory_wp)
 
 typedef struct _SmartAllocation
 {
-/* 0x00 */ void * data; // space on the smart heap for the user to put their data,
-                        // may change during lifetime
+/* 0x00 */ void * data; // space on the smart heap for the user to put their data, may change during lifetime
 /* 0x04 */ size_t size; // size of the space for data on the smart heap
-/* 0x08 */ struct _FileEntry * fileEntry; // set if this allocation is being used for a file,
-                                          // gives special behaviour
+/* 0x08 */ struct _FileEntry * fileEntry; // set if this allocation is being used for a file, gives special behaviour
 /* 0x0C */ u16 flag; // 1 for in use, 0 otherwise
 /* 0x0E */ u8 type; // used to group for de-allocation
 /* 0x0F */ u8 unknown_0xf; // padding?
-/* 0x10 */ size_t spaceAfter; // space after the data before the next allocated data
-                              // (or the end of the heap)
+/* 0x10 */ size_t spaceAfter; // space after the data before the next allocated data (or the end of the heap)
 /* 0x14 */ struct _SmartAllocation * next; // next item in the allocated or free linked list
 /* 0x18 */ struct _SmartAllocation * prev; // previous item in the allocated or free linked list
 } SmartAllocation;

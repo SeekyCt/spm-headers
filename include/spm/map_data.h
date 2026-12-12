@@ -17,10 +17,8 @@ typedef struct
 {
     const char * name; ///< [0x00]
     const char * filename; ///< [0x04]
-/* 0x08 */ const char * fallbackDoorName; // door name used if entered with a null name,
-                                          // ignored if this is null
-/* 0x0C */ Vec3 fallbackSpawnPos; // position to use when entered with a null door name
-                                  // and fallbackDoorName isn't set
+/* 0x08 */ const char * fallbackDoorName; // door name used if entered with a null name, ignored if this is null
+/* 0x0C */ Vec3 fallbackSpawnPos; // position to use when entered with a null door name and fallbackDoorName isn't set
 /* 0x18 */ EvtScriptCode * initScript; // In rel, linked by prolog function
 } MapData;
 SIZE_ASSERT(MapData, 0x1c)

@@ -49,13 +49,11 @@ typedef struct _EvtEntry
 {
 /* 0x000 */ OSTime lifetime; // Time this script has been running & not paused
 /* 0x008 */ u8 flags; // Bit flags, see defines above
-/* 0x009 */ u8 curDataLength; // Number of pieces of data (4 bytes each) belonging to the
-                              // current instruction
+/* 0x009 */ u8 curDataLength; // Number of pieces of data (4 bytes each) belonging to the current instruction
 /* 0x00A */ u8 curOpcode; // Opcode of the current instruction
 /* 0x00B */ u8 priority; // Priority for script to run (higher value -> earlier)
 /* 0x00C */ u8 type; // Type mask for stopping/starting
-/* 0x00D */ s8 blocked; // Keep re-exucuting the current instruction if true
-                        // (decomp doesn't match as bool)
+/* 0x00D */ s8 blocked; // Keep re-exucuting the current instruction if true (decomp doesn't match as bool)
 /* 0x00E */ s8 doWhileDepth; // Number of do-while loops the current instruction is nested into
 /* 0x00F */ s8 switchDepth; // Number of switches the current instruction is nested into
 /* 0x010 */ EvtScriptCode * pCurInstruction; // Current instruction being executed
@@ -63,16 +61,14 @@ typedef struct _EvtEntry
 /* 0x018 */ s8 labelIds[MAX_EVT_JMPTBL]; // Each correspond to an address in the jump table
 /* 0x028 */ EvtScriptCode * jumptable[MAX_EVT_JMPTBL]; // Addresses for each label
 /* 0x068 */ struct _EvtEntry * parent; // Script that started this one as a child
-/* 0x06C */ struct _EvtEntry * childEntry; // Script started by this one, pausing this until it's
-                                           // finished
-/* 0x070 */ struct _EvtEntry * brotherEntry; // Script started by this one which will be stopped if
-                                             // this one is
-    union ///< [0x074]
+/* 0x06C */ struct _EvtEntry * childEntry; // Script started by this one, pausing this until it's finished
+/* 0x070 */ struct _EvtEntry * brotherEntry; // Script started by this one which will be stopped if this one is
+    union
             {
                 s32 tempS[8];
                 u32 tempU[8];
                 f32 tempF[8];
-            }; // Temp values with meanings varying by instruction / user func
+            }; ///< [0x074] Temp values with meanings varying by instruction / user func
 /* 0x094 */ UserFunc * userFunc; // Function set & called by the user_func opcode
 /* 0x098 */ s32 lw[16]; // Local Work variables
 /* 0x0D8 */ u32 lf[3]; // Local Flag variables
@@ -80,11 +76,11 @@ typedef struct _EvtEntry
 /* 0x104 */ s32 doWhileCounters[8]; // Counters for active while loops
 /* 0x124 */ s8 switchStates[8]; // Sates of active switch statements
 /* 0x12C */ s32 switchValues[8]; // Values passed into active switch statements
-    union ///< [0x14C]
+    union 
             {
                 s32 * readAddr;
                 f32 * readfAddr;
-            }; // Current addr for read/readf instructions
+            }; ///< [0x14C] Current addr for read/readf instructions
 /* 0x150 */ s32 * uw; // User Work variables pointer
 /* 0x154 */ u32 * uf; // User Flag variables pointer
 /* 0x158 */ s32 id; // Script id

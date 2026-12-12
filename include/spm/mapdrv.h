@@ -60,8 +60,7 @@ typedef struct _MapFileJoint
     u8 unknown_0x54[0x58 - 0x54]; ///< [0x54]
     MapFileJointDrawMode * drawMode; ///< [0x58]
     s32 partTableCount; ///< [0x5C]
-    // Actually a VLA, length is partTableCount
-    MapFileJointPart partTable[1]; ///< [0x60]
+    MapFileJointPart partTable[1]; ///< [0x60] Actually a VLA, length is partTableCount
 } MapFileJoint;
 SIZE_ASSERT(MapFileJoint, 0x68)
 
