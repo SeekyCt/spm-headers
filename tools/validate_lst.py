@@ -325,7 +325,7 @@ def main_format(path: str, in_place: bool, strip_comments: bool):
             if not strip_comments and symbol.pre_comments:
                 print('\n'.join(symbol.pre_comments), file=out)
             print(symbol.text, file=out)
-        if not strip_comments:
+        if not strip_comments and post_comments:
             print('\n'.join(post_comments), file=out)
 
 
