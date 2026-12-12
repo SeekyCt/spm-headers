@@ -12,37 +12,37 @@ struct _OSThread;
 
 typedef struct
 {
-/* 0x0 */ struct _OSThread * next;
-/* 0x4 */ struct _OSThread * prev;
+    struct _OSThread * next; ///< [0x0]
+    struct _OSThread * prev; ///< [0x4]
 } OSThreadLink;
 SIZE_ASSERT(OSThreadLink, 0x8)
 
 typedef struct
 {
-/* 0x0 */ struct _OSThread * head;
-/* 0x4 */ struct _OSThread * tail;
+    struct _OSThread * head; ///< [0x0]
+    struct _OSThread * tail; ///< [0x4]
 } OSThreadQueue;
 SIZE_ASSERT(OSThreadQueue, 0x8)
 
 typedef struct _OSThread
 {
-/* 0x000 */ OSContext context;
-/* 0x2C8 */ u16 state;
-/* 0x2CA */ u16 attr;
-/* 0x2CC */ s32 suspend;
-/* 0x2D0 */ s32 priority;
-/* 0x2D4 */ s32 base;
-/* 0x2D8 */ void * val;
-/* 0x2DC */ OSThreadQueue * queue;
-/* 0x2E0 */ OSThreadLink link;
-/* 0x2E8 */ OSThreadQueue queueJoin;
-/* 0x2F0 */ struct _OSMutex * mutex;
-/* 0x2F4 */ u8 unknown_0x2f4[0x2fc - 0x2f4];
-/* 0x2FC */ OSThreadLink linkActive;
-/* 0x304 */ u8 * stackBase;
-/* 0x308 */ u32 * stackEnd;
-/* 0x30C */ s32 error;
-/* 0x310 */ void * specific[2];
+    OSContext context; ///< [0x000]
+    u16 state; ///< [0x2C8]
+    u16 attr; ///< [0x2CA]
+    s32 suspend; ///< [0x2CC]
+    s32 priority; ///< [0x2D0]
+    s32 base; ///< [0x2D4]
+    void * val; ///< [0x2D8]
+    OSThreadQueue * queue; ///< [0x2DC]
+    OSThreadLink link; ///< [0x2E0]
+    OSThreadQueue queueJoin; ///< [0x2E8]
+    struct _OSMutex * mutex; ///< [0x2F0]
+    u8 unknown_0x2f4[0x2fc - 0x2f4]; ///< [0x2F4]
+    OSThreadLink linkActive; ///< [0x2FC]
+    u8 * stackBase; ///< [0x304]
+    u32 * stackEnd; ///< [0x308]
+    s32 error; ///< [0x30C]
+    void * specific[2]; ///< [0x310]
 } OSThread;
 SIZE_ASSERT(OSThread, 0x318)
 

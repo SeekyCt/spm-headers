@@ -59,11 +59,11 @@ typedef struct {
 SIZE_ASSERT(BgmPlayer, 0x28)
 
 typedef struct {
-/* 0x00 */ u8 unknown_0x00[0x60 - 0x00];
-/* 0x60 */ s16 bgmCount;
-/* 0x62 */ s16 sfxCount;
-/* 0x64 */ s16 envCount;
-/* 0x66 */ u8 unknown_0x66[0x70 - 0x66];
+    u8 unknown_0x00[0x60 - 0x00]; ///< [0x00]
+    s16 bgmCount; ///< [0x60]
+    s16 sfxCount; ///< [0x62]
+    s16 envCount; ///< [0x64]
+    u8 unknown_0x66[0x70 - 0x66]; ///< [0x66]
 } SpsndWork;
 SIZE_ASSERT(SpsndWork, 0x70)
 

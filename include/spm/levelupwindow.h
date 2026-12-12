@@ -16,13 +16,13 @@ USING(spm::dispdrv::DispCallback)
 typedef struct
 {
 /* 0x00 */ u8 unknown_0x0[0x4 - 0x0]; // Likely unused u16s
-/* 0x04 */ EffEntry * eff;
-/* 0x08 */ s32 state;
-/* 0x0C */ s32 pausewinId;
-/* 0x10 */ s32 maxHpIncrease;
-/* 0x14 */ s32 attackIncrease;
-/* 0x18 */ s32 backdropAlpha;
-/* 0x1C */ s32 sfxId;
+    EffEntry * eff; ///< [0x04]
+    s32 state; ///< [0x08]
+    s32 pausewinId; ///< [0x0C]
+    s32 maxHpIncrease; ///< [0x10]
+    s32 attackIncrease; ///< [0x14]
+    s32 backdropAlpha; ///< [0x18]
+    s32 sfxId; ///< [0x1C]
 } LevelUpWindowWork;
 SIZE_ASSERT(LevelUpWindowWork, 0x20)
 

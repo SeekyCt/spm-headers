@@ -25,27 +25,27 @@ USING(wii::tpl::TPLHeader)
 
 enum FileType
 {
-/* 0x0 */ FILETYPE_GENERIC, // No relocations
-/* 0x1 */ FILETYPE_1,
-/* 0x2 */ FILETYPE_2,
-/* 0x3 */ FILETYPE_3,
-/* 0x4 */ FILETYPE_TPL, // not used for bg tpls?
-/* 0x5 */ FILETYPE_ANIMPOSE, // a/%s (no dash)
-/* 0x6 */ FILETYPE_6,
-/* 0x7 */ FILETYPE_7,
-/* 0x8 */ FILETYPE_8,
-/* 0x9 */ FILETYPE_9,
-/* 0xA */ FILETYPE_10,
-/* 0xB */ FILETYPE_EFFDAT, // eff/%s/%s.dat, eff/%seffdata.dat
-/* 0xC */ FILETYPE_12
+    FILETYPE_GENERIC, // No relocations
+    FILETYPE_1,
+    FILETYPE_2,
+    FILETYPE_3,
+    FILETYPE_TPL, // not used for bg tpls?
+    FILETYPE_ANIMPOSE, // a/%s (no dash)
+    FILETYPE_6,
+    FILETYPE_7,
+    FILETYPE_8,
+    FILETYPE_9,
+    FILETYPE_10,
+    FILETYPE_EFFDAT, // eff/%s/%s.dat, eff/%seffdata.dat
+    FILETYPE_12
 };
 
 enum FileState
 {
-/* 0x0 */ FILE_EMPTY,
-/* 0x1 */ FILE_ALLOC_CALLED,
-/* 0x2 */ FILE_WAITING_GARBAGE,
-/* 0x3 */ FILE_ASYNC_CALLED
+    FILE_EMPTY,
+    FILE_ALLOC_CALLED,
+    FILE_WAITING_GARBAGE,
+    FILE_ASYNC_CALLED
 };
 
 struct _FileEntry;
@@ -53,17 +53,17 @@ typedef void (FilemgrCallback)(struct _FileEntry * entry);
 
 typedef struct _FileEntry
 {
-/* 0x00 */ u8 state;
-/* 0x01 */ s8 fileType;
-/* 0x02 */ s16 touchCnt;
-/* 0x04 */ u8 unknown_0x4[0x20 - 0x4];
+    u8 state; ///< [0x00]
+    s8 fileType; ///< [0x01]
+    s16 touchCnt; ///< [0x02]
+    u8 unknown_0x4[0x20 - 0x4]; ///< [0x04]
 /* 0x20 */ char path[64]; // size is uncertain
-/* 0x60 */ u8 unknown_0x60[0xa0 - 0x60];
-/* 0xA0 */ u32 length;
+    u8 unknown_0x60[0xa0 - 0x60]; ///< [0x60]
+    u32 length; ///< [0xA0]
 /* 0xA4 */ struct _SmartAllocation * sp; // smart pointer to file data
 /* 0xA8 */ struct _FileEntry * next; // next entry in free or allocated list
-/* 0xAC */ FilemgrCallback * readDoneCb;
-/* 0xB0 */ DVDEntry * dvdEntry;
+    FilemgrCallback * readDoneCb; ///< [0xAC]
+    DVDEntry * dvdEntry; ///< [0xB0]
 } FileEntry;
 SIZE_ASSERT(FileEntry, 0xb4)
 

@@ -10,10 +10,10 @@ USING(spm::evtmgr::EvtScriptCode)
 
 enum DokanScriptNum
 {
-/* 0x0 */ IN_DOWN,
-/* 0x1 */ IN_UP,
-/* 0x2 */ IN_LEFT,
-/* 0x3 */ IN_RIGHT
+    IN_DOWN,
+    IN_UP,
+    IN_LEFT,
+    IN_RIGHT
 };
 
 typedef struct
@@ -45,28 +45,28 @@ SIZE_ASSERT(DoorDesc, 0x58)
 
 typedef struct
 {
-/* 0x00 */ u32 flags;
-/* 0x04 */ const char * name_l;
-/* 0x08 */ const char * name_r;
-/* 0x0C */ const char * hitName2d;
-/* 0x10 */ const char * hitName3d;
-/* 0x14 */ const char * destMapName;
+    u32 flags; ///< [0x00]
+    const char * name_l; ///< [0x04]
+    const char * name_r; ///< [0x08]
+    const char * hitName2d; ///< [0x0C]
+    const char * hitName3d; ///< [0x10]
+    const char * destMapName; ///< [0x14]
 /* 0x18 */ const char * destDoorName; // loading zone; door, pipe, etc.
-/* 0x1C */ u32 doorSfxIdx;
+    u32 doorSfxIdx; ///< [0x1C]
 } MapDoorDesc;
 SIZE_ASSERT(MapDoorDesc, 0x20)
 
 typedef struct
 {
 /* 0x00 */ s32 scriptNumber; // DokanScriptNum
-/* 0x04 */ u16 flags;
-/* 0x06 */ u16 _pad_6;
-/* 0x08 */ const char * name;
-/* 0x0C */ const char * mapName;
-/* 0x10 */ const char * hitName2d;
-/* 0x14 */ const char * hitName3d;
-/* 0x19 */ const char * destMapName;
-/* 0x1C */ const char * destDoorName;
+    u16 flags; ///< [0x04]
+    u16 _pad_6; ///< [0x06]
+    const char * name; ///< [0x08]
+    const char * mapName; ///< [0x0C]
+    const char * hitName2d; ///< [0x10]
+    const char * hitName3d; ///< [0x14]
+    const char * destMapName; ///< [0x19]
+    const char * destDoorName; ///< [0x1C]
 } DokanDesc;
 SIZE_ASSERT(DokanDesc, 0x20)
 
@@ -74,24 +74,24 @@ SIZE_ASSERT(DokanDesc, 0x20)
 
 typedef struct
 {
-/* 0x000 */ u16 flags;
-/* 0x002 */ u8 unknown_0x002[0x004 - 0x002];
-/* 0x004 */ DoorDesc * doorDescs;
-/* 0x008 */ s32 door_desc_num;
-/* 0x00C */ s32 doorCaseIds[96];
-/* 0x18C */ u8 unknown_0x18c[0x2d8 - 0x18c];
-/* 0x2D8 */ DoorDesc * activeDoorDesc;
-/* 0x2DC */ DokanDesc * dokanDescs;
-/* 0x2E0 */ s32 dokan_desc_num;
-/* 0x2E4 */ s32 dokan2dCaseIds[16];
-/* 0x324 */ s32 dokan3dCaseIds[16];
+    u16 flags; ///< [0x000]
+    u8 unknown_0x002[0x004 - 0x002]; ///< [0x002]
+    DoorDesc * doorDescs; ///< [0x004]
+    s32 door_desc_num; ///< [0x008]
+    s32 doorCaseIds[96]; ///< [0x00C]
+    u8 unknown_0x18c[0x2d8 - 0x18c]; ///< [0x18C]
+    DoorDesc * activeDoorDesc; ///< [0x2D8]
+    DokanDesc * dokanDescs; ///< [0x2DC]
+    s32 dokan_desc_num; ///< [0x2E0]
+    s32 dokan2dCaseIds[16]; ///< [0x2E4]
+    s32 dokan3dCaseIds[16]; ///< [0x324]
 /* 0x364 */ u32 dokanDescUnkBitmask; // some kind of bitmask, purpose unknown
-/* 0x368 */ Unk unknown_0x368;
-/* 0x36C */ MapDoorDesc * mapDoorDescs;
-/* 0x370 */ s32 map_door_desc_num;
-/* 0x374 */ u8 unknown_0x374[0x47c - 0x374];
-/* 0x47C */ s32 mapDoor2dCaseIds[32];
-/* 0x4FC */ s32 mapDoor3dCaseIds[32];
+    Unk unknown_0x368; ///< [0x368]
+    MapDoorDesc * mapDoorDescs; ///< [0x36C]
+    s32 map_door_desc_num; ///< [0x370]
+    u8 unknown_0x374[0x47c - 0x374]; ///< [0x374]
+    s32 mapDoor2dCaseIds[32]; ///< [0x47C]
+    s32 mapDoor3dCaseIds[32]; ///< [0x4FC]
 } EvtDoorWork;
 SIZE_ASSERT(EvtDoorWork, 0x57c)
 

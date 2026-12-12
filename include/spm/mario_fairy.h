@@ -8,8 +8,8 @@ CPP_WRAPPER(spm::mario_fairy)
 
 typedef struct
 {
-/* 0x0 */ u32 itemId;
-/* 0x4 */ void * useFunc;
+    u32 itemId; ///< [0x0]
+    void * useFunc; ///< [0x4]
 } FairyUseFuncDef;
 SIZE_ASSERT(FairyUseFuncDef, 0x8)
 

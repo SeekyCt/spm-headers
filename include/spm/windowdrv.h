@@ -23,14 +23,14 @@ typedef void (WindowFunc)(struct _WindowEntry * entry);
 
 typedef struct _WindowEntry
 {
-/* 0x00 */ u16 state;
+    u16 state; ///< [0x00]
     /*
         1 active
         Others unknown
     */
-/* 0x02 */ u16 flags;
-/* 0x04 */ u16 priority;
-/* 0x06 */ u8 unknown_0x6[0x8 - 0x6];
+    u16 flags; ///< [0x02]
+    u16 priority; ///< [0x04]
+    u8 unknown_0x6[0x8 - 0x6]; ///< [0x06]
     /*
         0 - normal
         1 - small (used for crowds shouting)
@@ -49,17 +49,17 @@ typedef struct _WindowEntry
         14 - invisible with alternate icon (using in Francis dating)
         15 - alternate selection (used in Francis dating)
     */
-/* 0x08 */ s32 type;
-/* 0x0C */ Vec2 pos;
-/* 0x14 */ Vec2 scale;
-/* 0x1C */ u8 unknown_0x1c[0x20 - 0x1c];
-/* 0x20 */ s64 lastUpdateTime;
+    s32 type; ///< [0x08]
+    Vec2 pos; ///< [0x0C]
+    Vec2 scale; ///< [0x14]
+    u8 unknown_0x1c[0x20 - 0x1c]; ///< [0x1C]
+    s64 lastUpdateTime; ///< [0x20]
 /* 0x28 */ SmartAllocation * speakerSp; // smart pointer to MsgSpeaker
-/* 0x2C */ u8 unknown_0x2c[0x30 - 0x2c];
-/* 0x30 */ Vec3 speakerPos;
-/* 0x3C */ WindowFunc * mainFunc;
-/* 0x40 */ WindowFunc * deleteFunc;
-/* 0x44 */ u8 unknown_0x44[0x48 - 0x44];
+    u8 unknown_0x2c[0x30 - 0x2c]; ///< [0x2C]
+    Vec3 speakerPos; ///< [0x30]
+    WindowFunc * mainFunc; ///< [0x3C]
+    WindowFunc * deleteFunc; ///< [0x40]
+    u8 unknown_0x44[0x48 - 0x44]; ///< [0x44]
 } WindowEntry;
 SIZE_ASSERT(WindowEntry, 0x48)
 

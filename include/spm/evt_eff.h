@@ -8,9 +8,9 @@ CPP_WRAPPER(spm::evt_eff)
 // Doesn't belong in here (should be in eff_spm_explosion.h), but fine for now
 enum EffSpmExplosionType
 {
-/* 0x0 */ SPM_EXPLOSION_BOMB,
-/* 0x1 */ SPM_EXPLOSION_KITTY_LASER,
-/* 0x2 */ SPM_EXPLOSION_NINJOE_BOMB
+    SPM_EXPLOSION_BOMB,
+    SPM_EXPLOSION_KITTY_LASER,
+    SPM_EXPLOSION_NINJOE_BOMB
 };
 
 /*

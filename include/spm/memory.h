@@ -50,53 +50,53 @@ USING(wii::mem::MEMHeapHandle)
 enum Heap
 {
 #if MEMORY_C_VERSION >= 2
-/* 0x0 */ HEAP_MAIN,               // MEM1
-/* 0x1 */ HEAP_MAP,                // MEM1
-/* 0x2 */ HEAP_MEM1_UNUSED,        // MEM1
-/* 0x3 */ HEAP_EXT,                // MEM2
-/* 0x4 */ HEAP_EFFECT,             // MEM2
-/* 0x5 */ HEAP_WPAD,               // MEM2
-/* 0x6 */ HEAP_SOUND,              // MEM2
-/* 0x7 */ HEAP_SMART,              // MEM2
+    HEAP_MAIN,               // MEM1
+    HEAP_MAP,                // MEM1
+    HEAP_MEM1_UNUSED,        // MEM1
+    HEAP_EXT,                // MEM2
+    HEAP_EFFECT,             // MEM2
+    HEAP_WPAD,               // MEM2
+    HEAP_SOUND,              // MEM2
+    HEAP_SMART,              // MEM2
 #if MEMORY_C_VERSION >= 3
-/* 0x8 */ HEAP_FONT,               // MEM2
+    HEAP_FONT,               // MEM2
 #endif
 /* 0x8 / 0x9 */ HEAP_MEM2_UNUSED   // MEM2
 #else // == 1
-/* 0x0 */ HEAP_MAIN,               // MEM1
-/* 0x1 */ HEAP_MAP,                // MEM1
-/* 0x2 */ HEAP_EXT,                // MEM1
-/* 0x3 */ HEAP_EFFECT,             // MEM1
-/* 0x4 */ HEAP_MEM1_UNUSED,        // MEM1
-/* 0x5 */ HEAP_WPAD,               // MEM2
-/* 0x6 */ HEAP_SOUND,              // MEM2
-/* 0x7 */ HEAP_SMART,              // MEM2
-/* 0x8 */ HEAP_MEM2_UNUSED         // MEM2
+    HEAP_MAIN,               // MEM1
+    HEAP_MAP,                // MEM1
+    HEAP_EXT,                // MEM1
+    HEAP_EFFECT,             // MEM1
+    HEAP_MEM1_UNUSED,        // MEM1
+    HEAP_WPAD,               // MEM2
+    HEAP_SOUND,              // MEM2
+    HEAP_SMART,              // MEM2
+    HEAP_MEM2_UNUSED         // MEM2
 #endif
 };
 
 enum HeapSizeType
 {
-/* 0x0 */ HEAPSIZE_PERCENT_REMAINING,
-/* 0x1 */ HEAPSIZE_ABSOLUTE_KB
+    HEAPSIZE_PERCENT_REMAINING,
+    HEAPSIZE_ABSOLUTE_KB
 };
 
 enum SmartAllocType
 {
-/* 0x0 */ SMART_TYPE_0,
-/* 0x1 */ SMART_TYPE_1,
-/* 0x2 */ SMART_TYPE_2,
-/* 0x3 */ SMART_TYPE_3,
+    SMART_TYPE_0,
+    SMART_TYPE_1,
+    SMART_TYPE_2,
+    SMART_TYPE_3,
 
     // On smartFree, demotes to type 3 instead of freeing
     // For smartAutoFree, is freed when type 3 is freed
-/* 0x4 */ SMART_TYPE_4
+    SMART_TYPE_4
 };
 
 typedef struct
 {
 /* 0x0 */ s32 type; // see enum above
-/* 0x4 */ s32 size;
+    s32 size; ///< [0x4]
 } HeapSize;
 SIZE_ASSERT(HeapSize, 0x8)
 
@@ -137,7 +137,7 @@ SIZE_ASSERT(SmartAllocation, 0x1c)
 typedef struct
 {
 /* 0x0000 */ void * heapStart; // pointer to the block of allocated memory to work with
-/* 0x0004 */ SmartAllocation allocations[SMART_ALLOCATION_MAX];
+    SmartAllocation allocations[SMART_ALLOCATION_MAX]; ///< [0x0004]
 /* 0xE004 */ size_t heapStartSpace; // free space at the beginning of the heap
 /* 0xE008 */ SmartAllocation * allocatedStart; // first item in the allocated linked list
 /* 0xE00C */ SmartAllocation * allocatedEnd; // last item in the allocated linked list

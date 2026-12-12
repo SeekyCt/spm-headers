@@ -40,16 +40,16 @@ enum CaseType
 
 typedef struct
 {
-/* 0x00 */ u16 flags;
-/* 0x02 */ u8 unknown_0x2[0x4 - 0x2];
+    u16 flags; ///< [0x00]
+    u8 unknown_0x2[0x4 - 0x2]; ///< [0x02]
     // Touching a HitObj with either name triggers the script
-/* 0x04 */ const char * name;
-/* 0x08 */ const char * name2;
-/* 0x0C */ u8 unknown_0xc[0x10 - 0xc];
+    const char * name; ///< [0x04]
+    const char * name2; ///< [0x08]
+    u8 unknown_0xc[0x10 - 0xc]; ///< [0x0C]
 /* 0x10 */ s32 lw[16]; // copied into script's LW on run
-/* 0x50 */ u8 unknown_0x50[0x54 - 0x50];
-/* 0x54 */ EvtScriptCode * script;
-/* 0x58 */ s32 scriptPriority;
+    u8 unknown_0x50[0x54 - 0x50]; ///< [0x50]
+    EvtScriptCode * script; ///< [0x54]
+    s32 scriptPriority; ///< [0x58]
 } CaseEntDef;
 SIZE_ASSERT(CaseEntDef, 0x5c)
 
@@ -61,24 +61,24 @@ SIZE_ASSERT(CaseEntDef, 0x5c)
 typedef struct
 {
 /* 0x00 */ u16 flags; // CASE_FLAG defines
-/* 0x02 */ u8 unknown_0x2[0x4 - 0x2];
+    u8 unknown_0x2[0x4 - 0x2]; ///< [0x02]
 /* 0x04 */ s32 type; // controls the action & type of HitObj required
-/* 0x08 */ char name[64];
-/* 0x48 */ char name2[64];
-/* 0x88 */ s32 id;
+    char name[64]; ///< [0x08]
+    char name2[64]; ///< [0x48]
+    s32 id; ///< [0x88]
 /* 0x8C */ u32 def_0xc; // 0xc-f from CaseEntDef
-/* 0x90 */ s32 lw[16];
-/* 0xD0 */ s32 evtId;
-/* 0xD4 */ EvtScriptCode * script;
-/* 0xD8 */ s32 scriptPriority;
+    s32 lw[16]; ///< [0x90]
+    s32 evtId; ///< [0xD0]
+    EvtScriptCode * script; ///< [0xD4]
+    s32 scriptPriority; ///< [0xD8]
 } CaseEntry;
 SIZE_ASSERT(CaseEntry, 0xdc)
 
 typedef struct
 {
-/* 0x0 */ s32 n;
+    s32 n; ///< [0x0]
 /* 0x4 */ CaseEntry * entries; // array of n length
-/* 0x8 */ u8 unknown_0x8[0x10 - 0x8];
+    u8 unknown_0x8[0x10 - 0x8]; ///< [0x8]
 } CaseWork;
 SIZE_ASSERT(CaseWork, 0x10)
 

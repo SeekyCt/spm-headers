@@ -7,16 +7,16 @@ CPP_WRAPPER(nw4r::snd)
  enum OffsetType { OFFSET_TYPE_TICK, OFFSET_TYPE_MILLISEC };
 
 typedef struct { /* Size is uncertain */
-/* 0x000 */ int field0_0x0;
-/* 0x004 */ u8 unknown_0x04[0xc8 - 0x04];
-/* 0x0C8 */ u8 loopCounter;
-/* 0x0C9 */ u8 unknown_0xc9[0xe4 - 0xc9];
-/* 0x0E4 */ s32 bufferCheck2;
-/* 0x0E8 */ s32 progress;
-/* 0x0EC */ u8 unknown_0xec[0xf0 - 0xec];
-/* 0x0F0 */ s32 bufferCheck1;
-/* 0x0F4 */ s32 progressLoop;
-/* 0x0F8 */ u8 unknown_0xf8[0x11c - 0xf8];
+    int field0_0x0; ///< [0x000]
+    u8 unknown_0x04[0xc8 - 0x04]; ///< [0x004]
+    u8 loopCounter; ///< [0x0C8]
+    u8 unknown_0xc9[0xe4 - 0xc9]; ///< [0x0C9]
+    s32 bufferCheck2; ///< [0x0E4]
+    s32 progress; ///< [0x0E8]
+    u8 unknown_0xec[0xf0 - 0xec]; ///< [0x0EC]
+    s32 bufferCheck1; ///< [0x0F0]
+    s32 progressLoop; ///< [0x0F4]
+    u8 unknown_0xf8[0x11c - 0xf8]; ///< [0x0F8]
 } BasicPlayer;
 SIZE_ASSERT(BasicPlayer, 0x11c)
 

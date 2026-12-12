@@ -14,9 +14,9 @@ USING(spm::evtmgr::EvtScriptCode)
 
 typedef struct
 {
-/* 0x0 */ s32 itemId;
-/* 0x4 */ EvtScriptCode * useScript;
-/* 0x8 */ const char * useMsgName;
+    s32 itemId; ///< [0x0]
+    EvtScriptCode * useScript; ///< [0x4]
+    const char * useMsgName; ///< [0x8]
 } ItemEventData;
 SIZE_ASSERT(ItemEventData, 0xc)
 
@@ -24,22 +24,22 @@ extern ItemEventData itemEventDataTable[ITEM_EVENT_DATA_COUNT];
 
 typedef struct
 {
-/* 0x0 */ int npcId;
-/* 0x4 */ u8 unknown_0x4[0xb - 0x4];
+    int npcId; ///< [0x0]
+    u8 unknown_0x4[0xb - 0x4]; ///< [0x4]
 } ItemEventNpcRef;
 SIZE_ASSERT(ItemEventNpcRef, 0xc)
 
 typedef struct
 {
-/* 0x0 */ ItemEventNpcRef ItemNpcRef[1];
-/* 0xc */ u8 unknown_0xc[0x13f - 0xc];
+    ItemEventNpcRef ItemNpcRef[1]; ///< [0x0]
+    u8 unknown_0xc[0x13f - 0xc]; ///< [0xc]
 } ItemEvtWork2;
 SIZE_ASSERT(ItemEvtWork2, 0x140)
 
 typedef struct
 {
-/* 0x0 */ ItemEvtWork2 * wp;
-/* 0x4 */ u8 unknown_0x4[0x20 - 0x4];
+    ItemEvtWork2 * wp; ///< [0x0]
+    u8 unknown_0x4[0x20 - 0x4]; ///< [0x4]
 } ItemEventWork;
 SIZE_ASSERT(ItemEventWork, 0x20)
 

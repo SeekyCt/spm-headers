@@ -26,27 +26,27 @@ typedef const char * (MarioAnimChangeHandler)(const char * newAnimName);
 
 enum PlayerCharacter
 {
-/* 0x0 */ PLAYER_MARIO,
-/* 0x1 */ PLAYER_PEACH,
-/* 0x2 */ PLAYER_BOWSER,
-/* 0x3 */ PLAYER_LUIGI
+    PLAYER_MARIO,
+    PLAYER_PEACH,
+    PLAYER_BOWSER,
+    PLAYER_LUIGI
 };
 
 typedef struct
 {
-/* 0x00 */ f32 jumpFallPhase;
-/* 0x04 */ f32 maxJumpFallPhase;
-/* 0x08 */ f32 speedY;
-/* 0x0C */ f32 initJumpSpeed;
-/* 0x10 */ f32 jumpAccel;
-/* 0x14 */ f32 param_3;
-/* 0x18 */ f32 param_4;
-/* 0x1C */ f32 nextSpeedY;
-/* 0x20 */ f32 nextJumpAccel;
-/* 0x24 */ f32 nextParam_3;
-/* 0x28 */ f32 nextParam_4;
-/* 0x2C */ f32 terminalVelocity;
-/* 0x30 */ f32 jumpFallYDifference;
+    f32 jumpFallPhase; ///< [0x00]
+    f32 maxJumpFallPhase; ///< [0x04]
+    f32 speedY; ///< [0x08]
+    f32 initJumpSpeed; ///< [0x0C]
+    f32 jumpAccel; ///< [0x10]
+    f32 param_3; ///< [0x14]
+    f32 param_4; ///< [0x18]
+    f32 nextSpeedY; ///< [0x1C]
+    f32 nextJumpAccel; ///< [0x20]
+    f32 nextParam_3; ///< [0x24]
+    f32 nextParam_4; ///< [0x28]
+    f32 terminalVelocity; ///< [0x2C]
+    f32 jumpFallYDifference; ///< [0x30]
 } MarioJumpFallPara;
 SIZE_ASSERT(MarioJumpFallPara, 0x34)
 
@@ -73,15 +73,15 @@ typedef struct _MarioFairy
         0x1 active
         Others unknown
     */
-/* 0x00 */ u16 flags;
-/* 0x02 */ u8 id;
+    u16 flags; ///< [0x00]
+    u8 id; ///< [0x02]
 /* 0x03 */ u8 slotId; // index in MarioWork's array this is stored at
-/* 0x04 */ void * data;
-/* 0x08 */ MarioFairyFlagDeleteFunc * flagDeleteFunc;
-/* 0x0C */ MarioFairyDeleteFunc * deleteFunc;
-/* 0x10 */ MarioFairyMainFunc * mainFunc;
-/* 0x14 */ struct _MarioFairy * next;
-/* 0x18 */ struct _MarioFairy * prev;
+    void * data; ///< [0x04]
+    MarioFairyFlagDeleteFunc * flagDeleteFunc; ///< [0x08]
+    MarioFairyDeleteFunc * deleteFunc; ///< [0x0C]
+    MarioFairyMainFunc * mainFunc; ///< [0x10]
+    struct _MarioFairy * next; ///< [0x14]
+    struct _MarioFairy * prev; ///< [0x18]
 } MarioFairy;
 SIZE_ASSERT(MarioFairy, 0x1c)
 
@@ -112,25 +112,25 @@ typedef struct _MarioStatus
         0x1 active
         Others unknown
     */
-/* 0x00 */ u32 flags;
+    u32 flags; ///< [0x00]
 /* 0x04 */ u32 type; // same values as MarioWork.statusFlags
 /* 0x08 */ f32 timer; // time remaining, counts down to 0 in increments of marioSpeedScale
-/* 0x0C */ void * userWork;
-/* 0x10 */ MarioStatusMainFunc * mainFunc;
-/* 0x14 */ MarioStatusDeleteFunc * deleteFunc;
-/* 0x18 */ MarioStatusMapChangeFunc * mapChangeFunc;
-/* 0x1C */ struct _MarioStatus * prev;
-/* 0x20 */ struct _MarioStatus * next;
+    void * userWork; ///< [0x0C]
+    MarioStatusMainFunc * mainFunc; ///< [0x10]
+    MarioStatusDeleteFunc * deleteFunc; ///< [0x14]
+    MarioStatusMapChangeFunc * mapChangeFunc; ///< [0x18]
+    struct _MarioStatus * prev; ///< [0x1C]
+    struct _MarioStatus * next; ///< [0x20]
 } MarioStatus;
 SIZE_ASSERT(MarioStatus, 0x24)
 
 enum MarioGravityType
 {
-/* 0x0 */ MARIO_GRAVITY_DOWN,
-/* 0x1 */ MARIO_GRAVITY_UP,
-/* 0x2 */ MARIO_GRAVITY_LEFT,
-/* 0x3 */ MARIO_GRAVITY_RIGHT,
-/* 0x4 */ MARIO_GRAVITY_MAX
+    MARIO_GRAVITY_DOWN,
+    MARIO_GRAVITY_UP,
+    MARIO_GRAVITY_LEFT,
+    MARIO_GRAVITY_RIGHT,
+    MARIO_GRAVITY_MAX
 };
 
 /*
@@ -143,8 +143,8 @@ typedef void (MarioAcrobatCallback)(s32 command);
 
 typedef struct
 {
-/* 0x0 */ f32 min;
-/* 0x4 */ f32 max;
+    f32 min; ///< [0x0]
+    f32 max; ///< [0x4]
 } MarioPaneBoundary;
 SIZE_ASSERT(MarioPaneBoundary, 0x8)
 
@@ -290,22 +290,22 @@ typedef struct
         0x2 ctrl off
         Others unknown
     */
-/* 0x0000 */ u32 flags;
+    u32 flags; ///< [0x0000]
     /*
         More general flags, see defines above
     */
-/* 0x0004 */ u32 miscFlags;
+    u32 miscFlags; ///< [0x0004]
     /*
         Disp flags, see defines above
     */
-/* 0x0008 */ u32 dispFlags;
+    u32 dispFlags; ///< [0x0008]
     /*
         Trig flags
         0x40000000 blocks clear_hitobj_ride
         0x1000 pose changed
         0x1 motion id changed
     */
-/* 0x000C */ u32 trigFlags;
+    u32 trigFlags; ///< [0x000C]
     /*
         Status flags
         0x8000 ghost shroom
@@ -326,7 +326,7 @@ typedef struct
         0x1 poison
         Others unused
     */
-/* 0x0010 */ u32 statusFlags;
+    u32 statusFlags; ///< [0x0010]
     /*
         Effect flags
         0x8 slow flower trail
@@ -334,69 +334,69 @@ typedef struct
         0x2 stylish trail
         Others unknown
     */
-/* 0x0014 */ u8 effectFlags;
-/* 0x0015 */ u8 unknown_0x15[0x1c - 0x15];
+    u8 effectFlags; ///< [0x0014]
+    u8 unknown_0x15[0x1c - 0x15]; ///< [0x0015]
 /* 0x001C */ const char * curPoseName; // current animation name
-/* 0x0020 */ const char * paperPoseName;
+    const char * paperPoseName; ///< [0x0020]
 /* 0x0024 */ s16 poseTime; // time in current animation
-/* 0x0026 */ u8 unknown_0x26[0x28 - 0x26];
-/* 0x0028 */ MarioAnimChangeHandler * animChangeHandler;
+    u8 unknown_0x26[0x28 - 0x26]; ///< [0x0026]
+    MarioAnimChangeHandler * animChangeHandler; ///< [0x0028]
 /* 0x002C */ u16 motionId; // see enum above
 /* 0x002E */ u16 prevMotionId; // see enum above
-/* 0x0030 */ u8 unknown_0x30[0x34 - 0x30];
+    u8 unknown_0x30[0x34 - 0x30]; ///< [0x0030]
     // freeze the player when > 0 (for cutscenes, talking, etc)
-/* 0x0034 */ u8 ctrl;
-/* 0x0035 */ u8 keyOff;
-/* 0x0036 */ u8 unknown_0x36[0x38 - 0x36];
+    u8 ctrl; ///< [0x0034]
+    u8 keyOff; ///< [0x0035]
+    u8 unknown_0x36[0x38 - 0x36]; ///< [0x0036]
 /* 0x0038 */ s8 character; // see enum above
-/* 0x0039 */ u8 unknown_0x39[0x3b - 0x39];
-/* 0x003B */ u8 wallTimer;
+    u8 unknown_0x39[0x3b - 0x39]; ///< [0x0039]
+    u8 wallTimer; ///< [0x003B]
 /* 0x003C */ s32 subMotionId; // values vary by motion id
-/* 0x0040 */ u8 unknown_0x40[0x44 - 0x40];
-/* 0x0044 */ f32 motTime;
-/* 0x0048 */ f32 invincibilityTimer;
-/* 0x004C */ u8 unknown_0x4c[0x50 - 0x4c];
+    u8 unknown_0x40[0x44 - 0x40]; ///< [0x0040]
+    f32 motTime; ///< [0x0044]
+    f32 invincibilityTimer; ///< [0x0048]
+    u8 unknown_0x4c[0x50 - 0x4c]; ///< [0x004C]
 /* 0x0050 */ f32 airTimer; // time in air
 /* 0x0054 */ f32 jumpPeakAirTime; // value of airTimer when reaching top of jump
-/* 0x0058 */ u8 unknown_0x58[0x5c - 0x58];
-/* 0x005C */ Vec3 position;
-/* 0x0068 */ u8 unknown_0x68[0x8c - 0x68];
-/* 0x008C */ Vec3 modelTranslation;
-/* 0x0098 */ u8 unknown_0x98[0xa4 - 0x98];
-/* 0x00A4 */ Vec3 pivotPoint;
-/* 0x00B0 */ Vec3 axisRotation;
-/* 0x00BC */ Vec3 scale;
-/* 0x00C8 */ u8 unknown_0xc8[0xf8 - 0xc8];
+    u8 unknown_0x58[0x5c - 0x58]; ///< [0x0058]
+    Vec3 position; ///< [0x005C]
+    u8 unknown_0x68[0x8c - 0x68]; ///< [0x0068]
+    Vec3 modelTranslation; ///< [0x008C]
+    u8 unknown_0x98[0xa4 - 0x98]; ///< [0x0098]
+    Vec3 pivotPoint; ///< [0x00A4]
+    Vec3 axisRotation; ///< [0x00B0]
+    Vec3 scale; ///< [0x00BC]
+    u8 unknown_0xc8[0xf8 - 0xc8]; ///< [0x00C8]
 /* 0x00F8 */ Vec3 lastJumpStartEndPos; // last position before a jump state occurs & upon landing, updates in mot_stay and jump init
 /* 0x0104 */ Vec3 lastFallPeakPos; // last position before beginning to fall
-/* 0x0110 */ u8 unknown_0x104[0x120 - 0x110];
-/* 0x0120 */ s32 camId;
-/* 0x0124 */ u8 unknown_0x124[0x128 - 0x124];
-/* 0x0128 */ Vec3i framebufferPos;
-/* 0x0134 */ u8 unknown_0x134[0x148 - 0x134];
+    u8 unknown_0x104[0x120 - 0x110]; ///< [0x0110]
+    s32 camId; ///< [0x0120]
+    u8 unknown_0x124[0x128 - 0x124]; ///< [0x0124]
+    Vec3i framebufferPos; ///< [0x0128]
+    u8 unknown_0x134[0x148 - 0x134]; ///< [0x0134]
 /* 0x0148 */ f32 xzSpeed; // current horizontal speed
 /* 0x014C */ f32 walkSpeed; // base walk speed
 /* 0x0150 */ f32 dashSpeed; // base dash speed
-/* 0x0154 */ f32 unknown_0x154;
+    f32 unknown_0x154; ///< [0x0154]
 /* 0x0158 */ f32 swimSpeed; // base swim speed
-/* 0x015C */ f32 unknown_0x15C;
+    f32 unknown_0x15C; ///< [0x015C]
 /* 0x0160 */ f32 lastGroundSpeed; // xzSpeed when last on ground
-/* 0x0164 */ u8 unknown_0x164[0x168 - 0x164];
-/* 0x0168 */ f32 stickLateralMagnitude;
-/* 0x016C */ u8 unknown_0x16c[0x174 - 0x16c];
+    u8 unknown_0x164[0x168 - 0x164]; ///< [0x0164]
+    f32 stickLateralMagnitude; ///< [0x0168]
+    u8 unknown_0x16c[0x174 - 0x16c]; ///< [0x016C]
 /* 0x0174 */ f32 directionWorld; // degrees
 /* 0x0178 */ f32 directionView; // degrees
-/* 0x017C */ u8 unknown_0x17c[0x180 - 0x17c];
+    u8 unknown_0x17c[0x180 - 0x17c]; ///< [0x017C]
 /* 0x0180 */ f32 dispDirectionCurrent; // rotation of the player's model about y axis, degrees
 /* 0x0184 */ f32 dispDirectionTarget; // dispDirectionCurrent transitions to this target value
-/* 0x0188 */ u8 unknown_0x188[0x194 - 0x188];
-/* 0x0194 */ f32 hitboxWidth;
-/* 0x0198 */ f32 hitboxHeight;
-/* 0x019C */ f32 baseHitboxWidth;
-/* 0x01A0 */ f32 baseHitboxHeight;
-/* 0x01A4 */ u8 unknown_0x1a4[0x1b4 - 0x1a4];
-/* 0x01B4 */ f32 targetMovingAngle;
-/* 0x01B8 */ u8 unknown_0x1b8[0x1bc - 0x1b8];
+    u8 unknown_0x188[0x194 - 0x188]; ///< [0x0188]
+    f32 hitboxWidth; ///< [0x0194]
+    f32 hitboxHeight; ///< [0x0198]
+    f32 baseHitboxWidth; ///< [0x019C]
+    f32 baseHitboxHeight; ///< [0x01A0]
+    u8 unknown_0x1a4[0x1b4 - 0x1a4]; ///< [0x01A4]
+    f32 targetMovingAngle; ///< [0x01B4]
+    u8 unknown_0x1b8[0x1bc - 0x1b8]; ///< [0x01B8]
 /* 0x01BC */ HitObj * hitObjBalloon; // Wall touching & interactable
 /* 0x01C0 */ HitObj * hitObjInteract; // Wall touching
 /* 0x01C4 */ HitObj * hitObjRide; // Floor standing on
@@ -418,8 +418,8 @@ typedef struct
         1 is Bowser fire interact
         Others unknown
     */
-/* 0x01FC */ HitObj * hitObjs2[3];
-/* 0x0208 */ u8 unknown_0x208[0x24c - 0x208];
+    HitObj * hitObjs2[3]; ///< [0x01FC]
+    u8 unknown_0x208[0x24c - 0x208]; ///< [0x0208]
     /*
         0 is main model
         1 is back model (Mario only)
@@ -427,38 +427,38 @@ typedef struct
         7 is slim flip model
         Others unknown
     */
-/* 0x024C */ s32 animPoseIds[8];
-/* 0x026C */ u8 unknown_0x26c[0x30c - 0x26c];
-/* 0x030C */ u16 buttonsHeld;
-/* 0x030E */ u16 buttonsPressed;
-/* 0x0310 */ u16 buttonsHeldRepeat;
-/* 0x0312 */ u16 buttonsReleased;
-/* 0x0314 */ u8 unknown_0x314[0x316 - 0x314];
-/* 0x0316 */ u8 pseudoJoystickX;
-/* 0x0317 */ u8 pseudoJoystickY;
-/* 0x0318 */ u8 unknown_0x318[0x31c - 0x318];
+    s32 animPoseIds[8]; ///< [0x024C]
+    u8 unknown_0x26c[0x30c - 0x26c]; ///< [0x026C]
+    u16 buttonsHeld; ///< [0x030C]
+    u16 buttonsPressed; ///< [0x030E]
+    u16 buttonsHeldRepeat; ///< [0x0310]
+    u16 buttonsReleased; ///< [0x0312]
+    u8 unknown_0x314[0x316 - 0x314]; ///< [0x0314]
+    u8 pseudoJoystickX; ///< [0x0316]
+    u8 pseudoJoystickY; ///< [0x0317]
+    u8 unknown_0x318[0x31c - 0x318]; ///< [0x0318]
     /*
         Frames 1/2 has been held
         -1 if not held
         Caps at 100
     */
-/* 0x031E */ s16 held1Time;
-/* 0x0320 */ s16 held2Time;
-/* 0x0322 */ u8 unknown_0x322[0x348 - 0x322];
-/* 0x0348 */ s32 sfxIds[4];
-/* 0x0358 */ u8 unknown_0x358[0x368 - 0x358];
+    s16 held1Time; ///< [0x031E]
+    s16 held2Time; ///< [0x0320]
+    u8 unknown_0x322[0x348 - 0x322]; ///< [0x0322]
+    s32 sfxIds[4]; ///< [0x0348]
+    u8 unknown_0x358[0x368 - 0x358]; ///< [0x0358]
     /*
         Variables used by many motion ID functions
         None of them have specific data types or use cases
         Known as "MultiVal" in TTYD
     */
-/* 0x0368 */ union
+    union ///< [0x0368]
              {
                  u32 motTempU[7];
                  s32 motTempS[7];
                  f32 motTempF[7];
              };
-/* 0x0384 */ u8 unknown_0x384[0x3a4 - 0x384];
+    u8 unknown_0x384[0x3a4 - 0x384]; ///< [0x0384]
     /*
         Info on entity caught with Thoreau
         catchType indicates the type of caught
@@ -467,77 +467,77 @@ typedef struct
         2 Fairy
         3 MOBJ
     */
-/* 0x03A4 */ union
+    union ///< [0x03A4]
              {
                  NPCEntry * npc;
                  FairyEntry * fairy;
                  MobjEntry * mobj;
              } caught;
-/* 0x03A8 */ s32 catchType;
-/* 0x03AC */ u8 unknown_0x3ac[0x3c4 - 0x3ac];
-/* 0x03C4 */ f32 unknown_0x3c4;
-/* 0x03C8 */ f32 unknown_0x3c8;
-/* 0x03AC */ u8 unknown_0x3cc[0x3d0 - 0x3cc];
-/* 0x03D0 */ f32 xzSpeedFactor;
-/* 0x03D4 */ s32 cam3dRelated;
-/* 0x03D8 */ Vec3 respawnPosition;
-/* 0x03E4 */ u8 unknown_0x3e4[0x3ec - 0x3e4];
-/* 0x03EC */ HitObj * hitObjRideArray[24];
+    s32 catchType; ///< [0x03A8]
+    u8 unknown_0x3ac[0x3c4 - 0x3ac]; ///< [0x03AC]
+    f32 unknown_0x3c4; ///< [0x03C4]
+    f32 unknown_0x3c8; ///< [0x03C8]
+    u8 unknown_0x3cc[0x3d0 - 0x3cc]; ///< [0x03AC]
+    f32 xzSpeedFactor; ///< [0x03D0]
+    s32 cam3dRelated; ///< [0x03D4]
+    Vec3 respawnPosition; ///< [0x03D8]
+    u8 unknown_0x3e4[0x3ec - 0x3e4]; ///< [0x03E4]
+    HitObj * hitObjRideArray[24]; ///< [0x03EC]
 /* 0x044C */ s32 numHitObjRideArray; // number of pointers in the array above
-/* 0x0450 */ u8 unknown_0x450[0x694 - 0x450];
-/* 0x0694 */ HitObj * hitObjInteractArray[50];
+    u8 unknown_0x450[0x694 - 0x450]; ///< [0x0450]
+    HitObj * hitObjInteractArray[50]; ///< [0x0694]
 /* 0x075C */ s32 numHitObjInteractArray; // number of pointers in the array above
-/* 0x0760 */ u8 unknown_0x760[0x9b8 - 0x760];
-/* 0x09B8 */ HitObj * hitObjHeadArray[20];
+    u8 unknown_0x760[0x9b8 - 0x760]; ///< [0x0760]
+    HitObj * hitObjHeadArray[20]; ///< [0x09B8]
 /* 0x0A08 */ s32 numHitObjHeadArray; // number of pointers in the array above
-/* 0x0A0C */ u8 unknown_0xa0c[0xafc - 0xa0c];
-/* 0x0AFC */ HitObj * hitObjHammerWallArray[16];
-/* 0x0B3C */ HitObj * hitObjHammerWallArray2[16];
-/* 0x0B7C */ s32 numHitObjHammerWallArray;
-/* 0x0B80 */ u8 unknown_0xb80[0xcd8 - 0xb80];
-/* 0x0CD8 */ MarioJumpFallPara jumpFallPara;
-/* 0x0D0C */ u8 unknown_0xd0c[0xd58 - 0xd0c];
-/* 0x05D8 */ MarioFairy fairy[10];
-/* 0x0E70 */ MarioFairy * firstFairy;
-/* 0x0E74 */ MarioFairy * lastFairy;
-/* 0x0E78 */ u8 unknown_0xe78[0xe80 - 0xe78];
-/* 0x0E80 */ MarioStatus statusTbl[32];
-/* 0x1300 */ MarioStatus * firstStatus;
-/* 0x1304 */ MarioStatus * lastStatus;
-/* 0x1308 */ u8 unknown_0x1308[0x133c - 0x1308];
-/* 0x133C */ s32 jumpCombo;
-/* 0x1340 */ s32 jumpComboScore;
-/* 0x1344 */ u8 unknown_0x1344[0x1360 - 0x1344];
+    u8 unknown_0xa0c[0xafc - 0xa0c]; ///< [0x0A0C]
+    HitObj * hitObjHammerWallArray[16]; ///< [0x0AFC]
+    HitObj * hitObjHammerWallArray2[16]; ///< [0x0B3C]
+    s32 numHitObjHammerWallArray; ///< [0x0B7C]
+    u8 unknown_0xb80[0xcd8 - 0xb80]; ///< [0x0B80]
+    MarioJumpFallPara jumpFallPara; ///< [0x0CD8]
+    u8 unknown_0xd0c[0xd58 - 0xd0c]; ///< [0x0D0C]
+    MarioFairy fairy[10]; ///< [0x05D8]
+    MarioFairy * firstFairy; ///< [0x0E70]
+    MarioFairy * lastFairy; ///< [0x0E74]
+    u8 unknown_0xe78[0xe80 - 0xe78]; ///< [0x0E78]
+    MarioStatus statusTbl[32]; ///< [0x0E80]
+    MarioStatus * firstStatus; ///< [0x1300]
+    MarioStatus * lastStatus; ///< [0x1304]
+    u8 unknown_0x1308[0x133c - 0x1308]; ///< [0x1308]
+    s32 jumpCombo; ///< [0x133C]
+    s32 jumpComboScore; ///< [0x1340]
+    u8 unknown_0x1344[0x1360 - 0x1344]; ///< [0x1344]
 /* 0x1360 */ s32 gravityType; // see enum above
     // Unit vectors for each direction under current gravity
 /* 0x1364 */ Vec3 gravUnitRight; // positive x normally
 /* 0x1370 */ Vec3 gravUnitUp; // positive y normally
 /* 0x137C */ Vec3 gravUnitForward; // positive z normally
-/* 0x1388 */ u8 unknown_0x1388[0x1480 - 0x1388];
-/* 0x1480 */ s32 nextCharacter;
-/* 0x1484 */ s32 prevPixl;
-/* 0x1488 */ s32 curPixl;
-/* 0x148C */ u8 unknown_0x148c[0x1498 - 0x148c];
-/* 0x1498 */ u16 acrobatFlags;
-/* 0x149A */ u8 unknown_0x149a[0x149c - 0x149a];
-/* 0x149C */ f32 stylishLevel;
-/* 0x14A0 */ s32 curStylishXp;
-/* 0x14A4 */ s32 lastStylishXp;
-/* 0x14A8 */ s32 stylishSfxId;
-/* 0x14AC */ s32 stylishCombo;
-/* 0x14B0 */ u8 unknown_0x14b0[0x14b4 - 0x14b0];
+    u8 unknown_0x1388[0x1480 - 0x1388]; ///< [0x1388]
+    s32 nextCharacter; ///< [0x1480]
+    s32 prevPixl; ///< [0x1484]
+    s32 curPixl; ///< [0x1488]
+    u8 unknown_0x148c[0x1498 - 0x148c]; ///< [0x148C]
+    u16 acrobatFlags; ///< [0x1498]
+    u8 unknown_0x149a[0x149c - 0x149a]; ///< [0x149A]
+    f32 stylishLevel; ///< [0x149C]
+    s32 curStylishXp; ///< [0x14A0]
+    s32 lastStylishXp; ///< [0x14A4]
+    s32 stylishSfxId; ///< [0x14A8]
+    s32 stylishCombo; ///< [0x14AC]
+    u8 unknown_0x14b0[0x14b4 - 0x14b0]; ///< [0x14B0]
 /* 0x14B4 */ f32 posLockTimer; // freezes the player in place for the stylish spin animation
-/* 0x14B8 */ u8 unknown_0x14b8[0x14c0 - 0x14b8];
-/* 0x14C0 */ u32 acrobatJoystickFlags;
-/* 0x14C4 */ u8 unknown_0x14c4[0x14dc - 0x14c4];
-/* 0x14DC */ MarioAcrobatCallback * acrobatCb;
-/* 0x14E0 */ s32 acrobatStage;
-/* 0x14E4 */ u8 unknown_0x14e4[0x1550 - 0x14e4];
+    u8 unknown_0x14b8[0x14c0 - 0x14b8]; ///< [0x14B8]
+    u32 acrobatJoystickFlags; ///< [0x14C0]
+    u8 unknown_0x14c4[0x14dc - 0x14c4]; ///< [0x14C4]
+    MarioAcrobatCallback * acrobatCb; ///< [0x14DC]
+    s32 acrobatStage; ///< [0x14E0]
+    u8 unknown_0x14e4[0x1550 - 0x14e4]; ///< [0x14E4]
 /* 0x1550 */ s32 pane; // row of the map on z-axis the player is in, -1 if no panes
 /* 0x1554 */ MarioPaneBoundary * paneBoundaries; // null if no panes
-/* 0x1558 */ MarioPaneChangeFunc * paneChangeFunc;
-/* 0x155C */ Vec3 facingTarget;
-/* 0x1568 */ u8 unknown_0x1568[0x156c - 0x1568];
+    MarioPaneChangeFunc * paneChangeFunc; ///< [0x1558]
+    Vec3 facingTarget; ///< [0x155C]
+    u8 unknown_0x1568[0x156c - 0x1568]; ///< [0x1568]
 } MarioWork;
 SIZE_ASSERT(MarioWork, 0x156c)
 
@@ -545,11 +545,11 @@ DECOMP_STATIC(MarioWork mario_work)
 
 typedef struct
 {
-/* 0x00 */ f32 hitboxWidth;
-/* 0x04 */ f32 hitboxHeight;
-/* 0x08 */ f32 walkSpeed;
-/* 0x0C */ f32 dashSpeed;
-/* 0x10 */ u8 unknown_0x10[0x14 - 0x10];
+    f32 hitboxWidth; ///< [0x00]
+    f32 hitboxHeight; ///< [0x04]
+    f32 walkSpeed; ///< [0x08]
+    f32 dashSpeed; ///< [0x0C]
+    u8 unknown_0x10[0x14 - 0x10]; ///< [0x10]
 } CharacterProperties;
 SIZE_ASSERT(CharacterProperties, 0x14)
 
@@ -563,8 +563,8 @@ typedef void (MarioMotFunc)(MarioWork * mp);
 
 typedef struct
 {
-/* 0x0 */ MarioMotFunc * mainFunc;
-/* 0x4 */ MarioMotFunc * deleteFunc;
+    MarioMotFunc * mainFunc; ///< [0x0]
+    MarioMotFunc * deleteFunc; ///< [0x4]
 } MarioMotFuncs;
 SIZE_ASSERT(MarioMotFuncs, 0x8)
 

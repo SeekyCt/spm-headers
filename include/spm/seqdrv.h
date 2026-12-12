@@ -15,12 +15,12 @@ USING(spm::seqdef::SeqFunc)
 
 enum SeqdrvSeq
 {
-/* 0x0 */ SEQ_LOGO,
-/* 0x1 */ SEQ_TITLE,
-/* 0x2 */ SEQ_GAME,
-/* 0x3 */ SEQ_MAPCHANGE,
-/* 0x4 */ SEQ_GAMEOVER,
-/* 0x5 */ SEQ_LOAD
+    SEQ_LOGO,
+    SEQ_TITLE,
+    SEQ_GAME,
+    SEQ_MAPCHANGE,
+    SEQ_GAMEOVER,
+    SEQ_LOAD
 };
 
 typedef struct _SeqWork
@@ -29,7 +29,7 @@ typedef struct _SeqWork
 /* 0x04 */ s32 stage; // number used by the seq_ functions to track their progress
 /* 0x08 */ const char * p0; // parameter for seq function, only used in MapChange (map name)
 /* 0x0C */ const char * p1; // parameter for seq function, only used in MapChange (door name)
-/* 0x10 */ u8 unknown_0x10[0x20 - 0x10];
+    u8 unknown_0x10[0x20 - 0x10]; ///< [0x10]
 /* 0x20 */ SeqFunc * afterFunc; // ran after every call to the main SeqFunc if not null
 } SeqWork;
 SIZE_ASSERT(SeqWork, 0x24)

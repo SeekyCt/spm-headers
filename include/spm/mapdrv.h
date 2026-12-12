@@ -27,61 +27,61 @@ extern BOOL __mapdrv_make_dl;
 
 typedef struct
 {
-/* 0x0 */ u8 unknown_0x0;
-/* 0x1 */ u8 cullMode;
-/* 0x2 */ u8 flags;
-/* 0x3 */ u8 unknown_0x3;
-/* 0x4 */ u32 lightMask;
-/* 0x8 */ u32 attr;
-/* 0xC */ u8 unknown_0xc[0x10 - 0xc];
+    u8 unknown_0x0; ///< [0x0]
+    u8 cullMode; ///< [0x1]
+    u8 flags; ///< [0x2]
+    u8 unknown_0x3; ///< [0x3]
+    u32 lightMask; ///< [0x4]
+    u32 attr; ///< [0x8]
+    u8 unknown_0xc[0x10 - 0xc]; ///< [0xC]
 } MapFileJointDrawMode;
 SIZE_ASSERT(MapFileJointDrawMode, 0x10)
 
 typedef struct
 {
-/* 0x0 */ Unk * material;
-/* 0x4 */ Unk * mesh;
+    Unk * material; ///< [0x0]
+    Unk * mesh; ///< [0x4]
 } MapFileJointPart;
 SIZE_ASSERT(MapFileJointPart, 0x8)
 
 typedef struct _MapFileJoint
 {
-/* 0x00 */ const char * name;
-/* 0x04 */ const char * type;
-/* 0x08 */ struct _MapFileJoint * parent;
-/* 0x0C */ struct _MapFileJoint * firstChild;
-/* 0x10 */ struct _MapFileJoint * nextSibling;
-/* 0x14 */ struct _MapFileJoint * prevSibling;
-/* 0x18 */ Vec3 scale;
-/* 0x24 */ Vec3 rotation;
-/* 0x30 */ Vec3 translation;
-/* 0x3C */ Vec3 bboxMin;
-/* 0x48 */ Vec3 bboxMax;
-/* 0x54 */ u8 unknown_0x54[0x58 - 0x54];
-/* 0x58 */ MapFileJointDrawMode * drawMode;
-/* 0x5C */ s32 partTableCount;
+    const char * name; ///< [0x00]
+    const char * type; ///< [0x04]
+    struct _MapFileJoint * parent; ///< [0x08]
+    struct _MapFileJoint * firstChild; ///< [0x0C]
+    struct _MapFileJoint * nextSibling; ///< [0x10]
+    struct _MapFileJoint * prevSibling; ///< [0x14]
+    Vec3 scale; ///< [0x18]
+    Vec3 rotation; ///< [0x24]
+    Vec3 translation; ///< [0x30]
+    Vec3 bboxMin; ///< [0x3C]
+    Vec3 bboxMax; ///< [0x48]
+    u8 unknown_0x54[0x58 - 0x54]; ///< [0x54]
+    MapFileJointDrawMode * drawMode; ///< [0x58]
+    s32 partTableCount; ///< [0x5C]
     // Actually a VLA, length is partTableCount
-/* 0x60 */ MapFileJointPart partTable[1];
+    MapFileJointPart partTable[1]; ///< [0x60]
 } MapFileJoint;
 SIZE_ASSERT(MapFileJoint, 0x68)
 
 typedef struct
 {
-/* 0x00 */ u8 unknown_0x0[0x4 - 0x0];
-/* 0x04 */ s32 type;
-/* 0x08 */ f32 startZ;
-/* 0x0C */ f32 endZ;
-/* 0x10 */ GXColor colour;
+    u8 unknown_0x0[0x4 - 0x0]; ///< [0x00]
+    s32 type; ///< [0x04]
+    f32 startZ; ///< [0x08]
+    f32 endZ; ///< [0x0C]
+    GXColor colour; ///< [0x10]
 } MapFileFog;
 SIZE_ASSERT(MapFileFog, 0x14)
 
 typedef struct
 {
-/* 0x00 */ u32 fileSize;
-/* 0x04 */ u32 mainDataSize;
-/* 0x08 */ u32 relTableCount;
-/* 0x0C */ u32 chunkTableCount;
-/* 0x10 */ u8 unknown_0x10[0x20 - 0x10];
+    u32 fileSize; ///< [0x00]
+    u32 mainDataSize; ///< [0x04]
+    u32 relTableCount; ///< [0x08]
+    u32 chunkTableCount; ///< [0x0C]
+    u8 unknown_0x10[0x20 - 0x10]; ///< [0x10]
 } MapFileHeader;
 SIZE_ASSERT(MapFileHeader, 0x20)
 
@@ -94,67 +94,67 @@ SIZE_ASSERT(MapFileChunk, 0x8)
 
 typedef struct
 {
-/* 0x00 */ MapFileHeader fileHeader;
-/* 0x20 */ void * mainData;
-/* 0x24 */ Unk * relTable;
-/* 0x28 */ MapFileChunk * chunkTable;
-/* 0x2C */ u8 unknown_0x2c[0x30 - 0x2c];
-/* 0x30 */ const char * stringTable;
-/* 0x34 */ u8 unknown_0x34[0x3c - 0x34];
-/* 0x3C */ u32 flags;
-/* 0x40 */ void * rawFile;
+    MapFileHeader fileHeader; ///< [0x00]
+    void * mainData; ///< [0x20]
+    Unk * relTable; ///< [0x24]
+    MapFileChunk * chunkTable; ///< [0x28]
+    u8 unknown_0x2c[0x30 - 0x2c]; ///< [0x2C]
+    const char * stringTable; ///< [0x30]
+    u8 unknown_0x34[0x3c - 0x34]; ///< [0x34]
+    u32 flags; ///< [0x3C]
+    void * rawFile; ///< [0x40]
 } MapFileContext;
 SIZE_ASSERT(MapFileContext, 0x44)
 
 typedef struct
 {
-/* 0x00 */ const char * name;
-/* 0x04 */ const char * type;
-/* 0x08 */ Vec3 position;
-/* 0x14 */ Vec3 rotation;
-/* 0x20 */ Vec3 scale;
-/* 0x2C */ GXColor colour;
-/* 0x30 */ f32 spotAngle;
-/* 0x34 */ f32 angleAttenuation;
-/* 0x38 */ s32 distanceAttenuationType;
-/* 0x3C */ u32 flags;
-/* 0x40 */ s32 version;
+    const char * name; ///< [0x00]
+    const char * type; ///< [0x04]
+    Vec3 position; ///< [0x08]
+    Vec3 rotation; ///< [0x14]
+    Vec3 scale; ///< [0x20]
+    GXColor colour; ///< [0x2C]
+    f32 spotAngle; ///< [0x30]
+    f32 angleAttenuation; ///< [0x34]
+    s32 distanceAttenuationType; ///< [0x38]
+    u32 flags; ///< [0x3C]
+    s32 version; ///< [0x40]
 } MapFileLightEntry;
 SIZE_ASSERT(MapFileLightEntry, 0x44)
 
 typedef struct
 {
-/* 0x0 */ s32 count;
+    s32 count; ///< [0x0]
 /* 0x4 */ MapFileLightEntry * entries[1]; // array of length count
 } MapFileLightTable;
 OFFSET_ASSERT(MapFileLightTable, entries, 0x4)
 
 typedef struct
 {
-/* 0x00 */ const char * meshName;
-/* 0x04 */ Vec3 translation;
-/* 0x10 */ Vec3 rotation;
-/* 0x1C */ Vec3 scale;
-/* 0x28 */ u8 unknown_0x28[0x58 - 0x28];
-/* 0x58 */ s32 frameCount;
+    const char * meshName; ///< [0x00]
+    Vec3 translation; ///< [0x04]
+    Vec3 rotation; ///< [0x10]
+    Vec3 scale; ///< [0x1C]
+    u8 unknown_0x28[0x58 - 0x28]; ///< [0x28]
+    s32 frameCount; ///< [0x58]
 } MapFileMeshTrack;
 SIZE_ASSERT(MapFileMeshTrack, 0x5c)
 
 typedef struct
 {
-/* 0x0 */ s32 count;
+    s32 count; ///< [0x0]
 /* 0x4 */ MapFileMeshTrack * tracks; // array of length count
 } MapFileMeshTracks;
 SIZE_ASSERT(MapFileMeshTracks, 0x8)
 
 typedef struct
 {
-/* 0x00 */ const char * name;
-/* 0x04 */ u8 unknown_0x4[0x8 - 0x4];
-/* 0x08 */ f32 duration;
-/* 0x0C */ MapFileMeshTracks * meshTracks;
-/* 0x10 */ Unk * materialTrack;
-/* 0x14 */ u8 unknown_0x14[0x20 - 0x14];
+    const char * name; ///< [0x00]
+    u8 unknown_0x4[0x8 - 0x4]; ///< [0x04]
+    f32 duration; ///< [0x08]
+    MapFileMeshTracks * meshTracks; ///< [0x0C]
+    Unk * materialTrack; ///< [0x10]
+    u8 unknown_0x14[0x20 - 0x14]; ///< [0x14]
 } MapFileAnimData;
 SIZE_ASSERT(MapFileAnimData, 0x20)
 
@@ -162,40 +162,40 @@ SIZE_ASSERT(MapFileAnimData, 0x20)
 
 typedef struct _MapObj
 {
-/* 0x000 */ u32 flag0;
-/* 0x004 */ u32 flag4;
-/* 0x008 */ u8 blendMode;
-/* 0x009 */ u8 unknown_0x9[0xc - 0x9];
-/* 0x00C */ MapFileJoint * joint;
-/* 0x010 */ GXColor colour;
-/* 0x014 */ u8 unknown_0x14[0x1c - 0x14];
-/* 0x01C */ Vec3 translation;
-/* 0x028 */ Mtx34 modelWorldMtx;
-/* 0x058 */ u8 unknown_0x58[0xb8 - 0x58];
-/* 0x0B8 */ Mtx34 runtimeWorldMtx;
-/* 0x0E8 */ s16 offscreenId;
-/* 0x0EA */ s16 mapEntryId;
-/* 0x0EC */ struct _MapObj * parent;
-/* 0x0F0 */ struct _MapObj * firstChild;
-/* 0x0F4 */ struct _MapObj * nextSibling;
-/* 0x0F8 */ u16 gxBboxLeft;
-/* 0x0FA */ u16 gxBboxTop;
-/* 0x0FC */ u16 gxBboxRight;
-/* 0x0FE */ u16 gxBboxBottom;
+    u32 flag0; ///< [0x000]
+    u32 flag4; ///< [0x004]
+    u8 blendMode; ///< [0x008]
+    u8 unknown_0x9[0xc - 0x9]; ///< [0x009]
+    MapFileJoint * joint; ///< [0x00C]
+    GXColor colour; ///< [0x010]
+    u8 unknown_0x14[0x1c - 0x14]; ///< [0x014]
+    Vec3 translation; ///< [0x01C]
+    Mtx34 modelWorldMtx; ///< [0x028]
+    u8 unknown_0x58[0xb8 - 0x58]; ///< [0x058]
+    Mtx34 runtimeWorldMtx; ///< [0x0B8]
+    s16 offscreenId; ///< [0x0E8]
+    s16 mapEntryId; ///< [0x0EA]
+    struct _MapObj * parent; ///< [0x0EC]
+    struct _MapObj * firstChild; ///< [0x0F0]
+    struct _MapObj * nextSibling; ///< [0x0F4]
+    u16 gxBboxLeft; ///< [0x0F8]
+    u16 gxBboxTop; ///< [0x0FA]
+    u16 gxBboxRight; ///< [0x0FC]
+    u16 gxBboxBottom; ///< [0x0FE]
 /* 0x100 */ void * dl_buf[8]; // display list pointers
 /* 0x120 */ u32 dl_size[8]; // display list sizes
-/* 0x140 */ u8 unknown_0x140[0x144 - 0x140];
+    u8 unknown_0x140[0x144 - 0x140]; ///< [0x140]
 } MapObj;
 SIZE_ASSERT(MapObj, 0x144)
 
 typedef struct
 {
-/* 0x00 */ u16 flags;
-/* 0x02 */ u8 unknown_0x2[0x10 - 0x2];
-/* 0x10 */ f32 timePlayed;
-/* 0x14 */ f32 playRate;
-/* 0x18 */ MapFileAnimData * fileData;
-/* 0x1C */ u8 unknown_0x1c[0x28 - 0x1c];
+    u16 flags; ///< [0x00]
+    u8 unknown_0x2[0x10 - 0x2]; ///< [0x02]
+    f32 timePlayed; ///< [0x10]
+    f32 playRate; ///< [0x14]
+    MapFileAnimData * fileData; ///< [0x18]
+    u8 unknown_0x1c[0x28 - 0x1c]; ///< [0x1C]
 } MapAnimObj;
 SIZE_ASSERT(MapAnimObj, 0x28)
 
@@ -205,54 +205,54 @@ typedef void (MapEntryUnloadCb)();
 typedef struct
 {
 /* 0x000 */ s32 mapCount; // active MapEntry count (always 1?)
-/* 0x004 */ u16 flags;
-/* 0x006 */ char name[16];
-/* 0x016 */ GXColor colour;
-/* 0x01A */ GXColor blend1;
-/* 0x01E */ GXColor blend2;
-/* 0x022 */ u8 unknown_0x22[0x24 - 0x22];
-/* 0x024 */ MapFileFog fogDefs[2];
+    u16 flags; ///< [0x004]
+    char name[16]; ///< [0x006]
+    GXColor colour; ///< [0x016]
+    GXColor blend1; ///< [0x01A]
+    GXColor blend2; ///< [0x01E]
+    u8 unknown_0x22[0x24 - 0x22]; ///< [0x022]
+    MapFileFog fogDefs[2]; ///< [0x024]
 /* 0x04C */ s32 loadStage; // used for mapLoad
-/* 0x050 */ MapFileContext mapDatContext;
-/* 0x094 */ void * mapDat;
-/* 0x098 */ u32 mapDatSize;
-/* 0x09C */ TPLHeader * tpl;
-/* 0x0A0 */ u32 tplSize;
-/* 0x0A4 */ Unk * textureTable;
-/* 0x0A8 */ MapFileLightTable * lightTable;
-/* 0x0AC */ MapFileFog * fogData;
-/* 0x0B0 */ Unk * materialNameTable;
-/* 0x0B4 */ Unk * vcdTable;
-/* 0x0B8 */ MapObj * rootMapObj;
-/* 0x0BC */ struct _HitObj * rootHitObj;
-/* 0x0C0 */ Vec3 bboxCorners[2][8];
-/* 0x180 */ s32 mapObjCount;
-/* 0x184 */ MapObj * mapObjs;
-/* 0x188 */ s32 hitObjCount;
-/* 0x18C */ struct _HitObj * hitObjs;
-/* 0x190 */ s32 animCount;
-/* 0x194 */ MapAnimObj * animData;
+    MapFileContext mapDatContext; ///< [0x050]
+    void * mapDat; ///< [0x094]
+    u32 mapDatSize; ///< [0x098]
+    TPLHeader * tpl; ///< [0x09C]
+    u32 tplSize; ///< [0x0A0]
+    Unk * textureTable; ///< [0x0A4]
+    MapFileLightTable * lightTable; ///< [0x0A8]
+    MapFileFog * fogData; ///< [0x0AC]
+    Unk * materialNameTable; ///< [0x0B0]
+    Unk * vcdTable; ///< [0x0B4]
+    MapObj * rootMapObj; ///< [0x0B8]
+    struct _HitObj * rootHitObj; ///< [0x0BC]
+    Vec3 bboxCorners[2][8]; ///< [0x0C0]
+    s32 mapObjCount; ///< [0x180]
+    MapObj * mapObjs; ///< [0x184]
+    s32 hitObjCount; ///< [0x188]
+    struct _HitObj * hitObjs; ///< [0x18C]
+    s32 animCount; ///< [0x190]
+    MapAnimObj * animData; ///< [0x194]
 /* 0x198 */ u32 dl_size; // display list size
 /* 0x19C */ void * dl_buf; // display list buffer
-/* 0x1A0 */ MapEntryUnloadCb * unloadCb;
+    MapEntryUnloadCb * unloadCb; ///< [0x1A0]
 } MapEntry;
 SIZE_ASSERT(MapEntry, 0x1a4)
 
 typedef struct
 {
 /* 0x000 */ MapEntry entries[2]; // being an array is a TTYD leftover
-/* 0x348 */ u8 unknown_0x348[0x34c - 0x348];
+    u8 unknown_0x348[0x34c - 0x348]; ///< [0x348]
 } MapWorkGroup;
 SIZE_ASSERT(MapWorkGroup, 0x34c)
 
 typedef struct
 {
-/* 0x000 */ MapWorkGroup groups[2];
-/* 0x698 */ s32 activeGroup;
-/* 0x69C */ u8 unknown_0x69c[0x6a0 - 0x69c];
-/* 0x6A0 */ s32 dispOff;
-/* 0x6A4 */ u8 unknown_0x6a4[0x6a8 - 0x6a4];
-/* 0x6A8 */ GXColor paperAmbColor;
+    MapWorkGroup groups[2]; ///< [0x000]
+    s32 activeGroup; ///< [0x698]
+    u8 unknown_0x69c[0x6a0 - 0x69c]; ///< [0x69C]
+    s32 dispOff; ///< [0x6A0]
+    u8 unknown_0x6a4[0x6a8 - 0x6a4]; ///< [0x6A4]
+    GXColor paperAmbColor; ///< [0x6A8]
 } MapWork;
 SIZE_ASSERT(MapWork, 0x6ac)
 

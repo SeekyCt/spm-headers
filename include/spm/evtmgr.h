@@ -67,7 +67,7 @@ typedef struct _EvtEntry
                                            // finished
 /* 0x070 */ struct _EvtEntry * brotherEntry; // Script started by this one which will be stopped if
                                              // this one is
-/* 0x074 */ union
+    union ///< [0x074]
             {
                 s32 tempS[8];
                 u32 tempU[8];
@@ -80,7 +80,7 @@ typedef struct _EvtEntry
 /* 0x104 */ s32 doWhileCounters[8]; // Counters for active while loops
 /* 0x124 */ s8 switchStates[8]; // Sates of active switch statements
 /* 0x12C */ s32 switchValues[8]; // Values passed into active switch statements
-/* 0x14C */ union
+    union ///< [0x14C]
             {
                 s32 * readAddr;
                 f32 * readfAddr;
@@ -90,21 +90,21 @@ typedef struct _EvtEntry
 /* 0x158 */ s32 id; // Script id
 /* 0x15C */ f32 speed; // timeToRun given per frame
 /* 0x160 */ f32 timeToRun; // Number of instructions to execute this frame
-/* 0x164 */ s32 casedrvId;
-/* 0x168 */ void * ownerNPC;
-/* 0x16C */ void * ownerMOBJ;
-/* 0x170 */ s32 unknown_0x170;
-/* 0x174 */ s32 msgWindowId;
-/* 0x178 */ s32 unknown_0x178;
-/* 0x17C */ f32 unknown_0x17c;
-/* 0x180 */ f32 unknown_0x180;
-/* 0x184 */ f32 unknown_0x184;
-/* 0x188 */ s32 msgPri;
-/* 0x18C */ u8 unknown_0x18c[0x198 - 0x18c];
+    s32 casedrvId; ///< [0x164]
+    void * ownerNPC; ///< [0x168]
+    void * ownerMOBJ; ///< [0x16C]
+    s32 unknown_0x170; ///< [0x170]
+    s32 msgWindowId; ///< [0x174]
+    s32 unknown_0x178; ///< [0x178]
+    f32 unknown_0x17c; ///< [0x17C]
+    f32 unknown_0x180; ///< [0x180]
+    f32 unknown_0x184; ///< [0x184]
+    s32 msgPri; ///< [0x188]
+    u8 unknown_0x18c[0x198 - 0x18c]; ///< [0x18C]
 /* 0x198 */ EvtScriptCode * scriptStart; // Pointer to the start of this script
 /* 0x19C */ const char * name; // debug thing, unused?
 /* 0x1A0 */ void * pPrevInstruction; // Pointer to last instruction executed
-/* 0x1A4 */ u8 unknown_0x1a4[0x1a8 - 0x1a4];
+    u8 unknown_0x1a4[0x1a8 - 0x1a4]; ///< [0x1A4]
 } EvtEntry;
 SIZE_ASSERT(EvtEntry, 0x1a8)
 

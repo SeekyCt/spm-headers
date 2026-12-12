@@ -18,30 +18,30 @@ USING(wii::mtx::Vec3)
 typedef struct
 {
 /* 0x00 */ s32 instanceId; // ignored if 0
-/* 0x04 */ Unk unknown_0x04;
-/* 0x08 */ Unk unknown_0x08;
-/* 0x0C */ Unk unknown_0x0c;
-/* 0x10 */ s32 unitWork[16];
-/* 0x50 */ Unk unknown_0x50;
-/* 0x54 */ Unk unknown_0x54;
-/* 0x58 */ Unk unknown_0x58;
+    Unk unknown_0x04; ///< [0x04]
+    Unk unknown_0x08; ///< [0x08]
+    Unk unknown_0x0c; ///< [0x0C]
+    s32 unitWork[16]; ///< [0x10]
+    Unk unknown_0x50; ///< [0x50]
+    Unk unknown_0x54; ///< [0x54]
+    Unk unknown_0x58; ///< [0x58]
 /* 0x5C */ f32 gravityRotation; // degrees anti-clockwise about the z-axis
 } MiscSetupDataV6;
 SIZE_ASSERT(MiscSetupDataV6, 0x60)
 
 typedef struct
 {
-/* 0x00 */ Vec3 pos;
+    Vec3 pos; ///< [0x00]
 /* 0x0C */ s32 type; // nTemplateNo, index into npcEnemyTemplates
-/* 0x10 */ MiscSetupDataV6 misc;
+    MiscSetupDataV6 misc; ///< [0x10]
 } SetupEnemyV6;
 SIZE_ASSERT(SetupEnemyV6, 0x70)
 
 typedef struct
 {
-/* 0x0000 */ u16 version;
+    u16 version; ///< [0x0000]
 /* 0x0002 */ // padding 0x2-3
-/* 0x0004 */ SetupEnemyV6 enemies[100];
+    SetupEnemyV6 enemies[100]; ///< [0x0004]
 } SetupFileV6;
 SIZE_ASSERT(SetupFileV6, 0x2bc4)
 
@@ -49,14 +49,14 @@ typedef struct
 {
 /* 0x0 */ u16 flags; // 0x10 and 0x1 required to spawn, others unused
 /* 0x2 */ u16 type; // only 0 is supported, which is a coin
-/* 0x4 */ Vec3 pos;
+    Vec3 pos; ///< [0x4]
 } SetupItem;
 SIZE_ASSERT(SetupItem, 0x10)
 
 typedef struct
 {
-/* 0x0000 */ SetupFileV6 main;
-/* 0x2BC4 */ s32 itemCount;
+    SetupFileV6 main; ///< [0x0000]
+    s32 itemCount; ///< [0x2BC4]
 /* 0x2BC8 */ s32 itemVersion; // 20051201
 /* 0x2BCC */ SetupItem items[1]; // itemCount items
 } SetupFileV6WithItems;

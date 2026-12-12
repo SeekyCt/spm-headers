@@ -15,8 +15,8 @@ USING(wii::mtx::Vec3)
 
 typedef struct
 {
-/* 0x00 */ const char * name;
-/* 0x04 */ const char * filename;
+    const char * name; ///< [0x00]
+    const char * filename; ///< [0x04]
 /* 0x08 */ const char * fallbackDoorName; // door name used if entered with a null name,
                                           // ignored if this is null
 /* 0x0C */ Vec3 fallbackSpawnPos; // position to use when entered with a null door name

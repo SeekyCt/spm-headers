@@ -18,13 +18,13 @@ typedef void (DispCallback)(s32 cameraId, void * param);
 
 typedef struct
 {
-/* 0x0 */ s8 cameraId;
-/* 0x1 */ s8 renderMode;
-/* 0x2 */ u8 scissorId;
-/* 0x3 */ u8 unknown_0x3;
-/* 0x4 */ f32 order;
-/* 0x8 */ DispCallback * callback;
-/* 0xC */ void * callbackParam;
+    s8 cameraId; ///< [0x0]
+    s8 renderMode; ///< [0x1]
+    u8 scissorId; ///< [0x2]
+    u8 unknown_0x3; ///< [0x3]
+    f32 order; ///< [0x4]
+    DispCallback * callback; ///< [0x8]
+    void * callbackParam; ///< [0xC]
 } DispEntry;
 SIZE_ASSERT(DispEntry, 0x10)
 
@@ -38,8 +38,8 @@ typedef struct
 {
 /* 0x0 */ u32 left; // offset to left side of screen
 /* 0x4 */ u32 top; // offset from top of screen
-/* 0x8 */ u32 width;
-/* 0xC */ u32 height;
+    u32 width; ///< [0x8]
+    u32 height; ///< [0xC]
 } DispScissor;
 SIZE_ASSERT(DispScissor, 0x10)
 

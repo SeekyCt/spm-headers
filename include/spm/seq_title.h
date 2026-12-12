@@ -38,25 +38,25 @@ USING(wii::mem::MEMHeapHandle)
 
 typedef struct
 {
-/* 0x00 */ s32 openingReplayTimer;
+    s32 openingReplayTimer; ///< [0x00]
 /* 0x04 */ u32 unknown_0x4; // unused?
-/* 0x08 */ void * arc;
-/* 0x0C */ void * heap;
-/* 0x10 */ u32 heapSize;
-/* 0x14 */ MEMHeapHandle heapHandle;
-/* 0x18 */ MEMAllocator allocator;
+    void * arc; ///< [0x08]
+    void * heap; ///< [0x0C]
+    u32 heapSize; ///< [0x10]
+    MEMHeapHandle heapHandle; ///< [0x14]
+    MEMAllocator allocator; ///< [0x18]
 #ifdef __cplusplus
-/* 0x28 */ nw4r::lyt::ArcResourceAccessor * arcResAccessor;
-/* 0x2C */ nw4r::lyt::Layout  * layout;
-/* 0x30 */ nw4r::lyt::Pane * pushu2Pane;
-/* 0x30 */ nw4r::lyt::Pane * pushuBotanPane;
+    nw4r::lyt::ArcResourceAccessor * arcResAccessor; ///< [0x28]
+    nw4r::lyt::Layout  * layout; ///< [0x2C]
+    nw4r::lyt::Pane * pushu2Pane; ///< [0x30]
+    nw4r::lyt::Pane * pushuBotanPane; ///< [0x30]
 /* 0x38 */ nw4r::lyt::AnimTransform * animations[2]; // 0 start, 1 loop
-/* 0x40 */ nw4r::lyt::DrawInfo drawInfo;
+    nw4r::lyt::DrawInfo drawInfo; ///< [0x40]
 #else
-/* 0x28 */ u8 cpp_pad[0x94 - 0x28];
+    u8 cpp_pad[0x94 - 0x28]; ///< [0x28]
 #endif
-/* 0x94 */ s32 animNum;
-/* 0x98 */ f32 animFrame;
+    s32 animNum; ///< [0x94]
+    f32 animFrame; ///< [0x98]
 } SeqTitleWork;
 SIZE_ASSERT(SeqTitleWork, 0x9c)
 

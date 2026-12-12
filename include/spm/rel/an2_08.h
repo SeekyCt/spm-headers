@@ -7,42 +7,42 @@
 CPP_WRAPPER(spm::an2_08)
 
 typedef struct RpgNPC {
-/* 0x00 */ s32 flags;
-/* 0x04 */ s32 stunTime;
-/* 0x08 */ s32 maxHp;
-/* 0x0C */ s32 attackStrength;
-/* 0x10 */ s32 killDisappearTimer;
-/* 0x14 */ s32 killXp;
+    s32 flags; ///< [0x00]
+    s32 stunTime; ///< [0x04]
+    s32 maxHp; ///< [0x08]
+    s32 attackStrength; ///< [0x0C]
+    s32 killDisappearTimer; ///< [0x10]
+    s32 killXp; ///< [0x14]
 } RpgNPC;
 SIZE_ASSERT(RpgNPC, 0x18)
 
 typedef struct RpgMenuOption {
-/* 0x00 */ const char * name;
-/* 0x04 */ s32 index;
+    const char * name; ///< [0x00]
+    s32 index; ///< [0x04]
 } RpgMenuOption;
 SIZE_ASSERT(RpgMenuOption, 0x8)
 
 typedef struct RpgMenu {
-/* 0x00 */ u16 flags;
-/* 0x02 */ u16 __pad_02;
-/* 0x04 */ f32 unk_04;
-/* 0x08 */ f32 unk_08;
-/* 0x0c */ f32 unk_0c;
-/* 0x10 */ f32 unk_10;
-/* 0x14 */ RpgMenuOption options[16];
-/* 0x94 */ s32 selected;
-/* 0x98 */ int numOptions;
+    u16 flags; ///< [0x00]
+    u16 __pad_02; ///< [0x02]
+    f32 unk_04; ///< [0x04]
+    f32 unk_08; ///< [0x08]
+    f32 unk_0c; ///< [0x0c]
+    f32 unk_10; ///< [0x10]
+    RpgMenuOption options[16]; ///< [0x14]
+    s32 selected; ///< [0x94]
+    int numOptions; ///< [0x98]
 } RpgMenu;
 SIZE_ASSERT(RpgMenu, 0x9c)
 
 typedef struct RpgWork {
-/* 0x00 */ s32 flags;
-/* 0x04 */ s32 num;
-/* 0x08 */ RpgMenu* menus;
-/* 0x0C */ RpgNPC rpgNpcInfo[3];
-/* 0x54 */ s32 statusEffects;
+    s32 flags; ///< [0x00]
+    s32 num; ///< [0x04]
+    RpgMenu* menus; ///< [0x08]
+    RpgNPC rpgNpcInfo[3]; ///< [0x0C]
+    s32 statusEffects; ///< [0x54]
 /* 0x58 */ s32 statusEffectsTimer[15]; // The amount of time in turns until a status effect wears off
-/* 0x94 */ s32 totalScore;
+    s32 totalScore; ///< [0x94]
 } RpgWork; //sizeof 0x98
 SIZE_ASSERT(RpgWork, 0x98)
 

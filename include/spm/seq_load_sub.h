@@ -26,36 +26,36 @@ USING(wii::mtx::Vec2)
 
 
 typedef struct {
-/* 0x00 */ u8 nextSelLeft;
-/* 0x01 */ u8 nextSelRight;
-/* 0x02 */ u8 nextSelUp;
-/* 0x03 */ u8 nextSelDown;
-/* 0x04 */ s32 bgColIdx;
-/* 0x08 */ Vec2 cursorPos;
+    u8 nextSelLeft; ///< [0x00]
+    u8 nextSelRight; ///< [0x01]
+    u8 nextSelUp; ///< [0x02]
+    u8 nextSelDown; ///< [0x03]
+    s32 bgColIdx; ///< [0x04]
+    Vec2 cursorPos; ///< [0x08]
 } SeqLoadButtonDef;
 SIZE_ASSERT(SeqLoadButtonDef, 0x10)
 
 typedef struct {
-/* 0x00 */ u32 flags;
-/* 0x04 */ u32 state;
-/* 0x08 */ FileEntry * fileselTpl;
+    u32 flags; ///< [0x00]
+    u32 state; ///< [0x04]
+    FileEntry * fileselTpl; ///< [0x08]
 /* 0x0C */ s32 curSelection; // 0-3 savefiles, 4-6 erase/copy/back
-/* 0x10 */ s32 colorIntplProgress;
+    s32 colorIntplProgress; ///< [0x10]
 /* 0x14 */ s32 prevSelection; // Never used ingame, but definitely written to
-/* 0x18 */ Vec2 destCursorPos;
-/* 0x20 */ Vec2 cursorPos;
-/* 0x28 */ u8 unknown_0x28[0x2C - 0x28];
-/* 0x2C */ EvtEntry * saveUpdateEvt;
-/* 0x30 */ s32 saveUpdateEvtId;
-/* 0x34 */ s32 saveCopyFrom;
-/* 0x38 */ s32 saveCopyTo;
-/* 0x3C */ u8 unknown_0x3C[0x44 - 0x3C];
+    Vec2 destCursorPos; ///< [0x18]
+    Vec2 cursorPos; ///< [0x20]
+    u8 unknown_0x28[0x2C - 0x28]; ///< [0x28]
+    EvtEntry * saveUpdateEvt; ///< [0x2C]
+    s32 saveUpdateEvtId; ///< [0x30]
+    s32 saveCopyFrom; ///< [0x34]
+    s32 saveCopyTo; ///< [0x38]
+    u8 unknown_0x3C[0x44 - 0x3C]; ///< [0x3C]
 /* 0x44 */ char * headerMsgName; // not constant
-/* 0x48 */ GXColor lastBgGradientTop;
-/* 0x4C */ GXColor lastBgGradientBottom;
-/* 0x50 */ GXColor bgGradientTop;
-/* 0x54 */ GXColor bgGradientBottom;
-/* 0x58 */ u8 unknown_0x58[0x5C - 0x58];
+    GXColor lastBgGradientTop; ///< [0x48]
+    GXColor lastBgGradientBottom; ///< [0x4C]
+    GXColor bgGradientTop; ///< [0x50]
+    GXColor bgGradientBottom; ///< [0x54]
+    u8 unknown_0x58[0x5C - 0x58]; ///< [0x58]
 } SeqLoadSubWork;
 SIZE_ASSERT(SeqLoadSubWork, 0x5C)
 

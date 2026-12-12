@@ -16,11 +16,11 @@ USING(wii::tpl::TPLHeader)
 
 typedef struct
 {
-/* 0x00 */ TPLHeader * tpl;
-/* 0x04 */ CamEntry * cam;
-/* 0x08 */ bool linearTexFilter;
-/* 0x09 */ bool enableTplAlpha;
-/* 0x0A */ u8 unknown_0xa[0xc - 0xa];
+    TPLHeader * tpl; ///< [0x00]
+    CamEntry * cam; ///< [0x04]
+    bool linearTexFilter; ///< [0x08]
+    bool enableTplAlpha; ///< [0x09]
+    u8 unknown_0xa[0xc - 0xa]; ///< [0x0A]
 } GxsubWork;
 SIZE_ASSERT(GxsubWork, 0xc)
 

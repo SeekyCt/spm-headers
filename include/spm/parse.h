@@ -6,11 +6,11 @@ CPP_WRAPPER(spm::parse)
 
 enum ParseValueType
 {
-/* 0x0 */ PARSE_VALUE_TYPE_STRING,
-/* 0x1 */ PARSE_VALUE_TYPE_1,
-/* 0x2 */ PARSE_VALUE_TYPE_INT,
-/* 0x3 */ PARSE_VALUE_TYPE_FLOAT,
-/* 0x4 */ PARSE_VALUE_TYPE_VEC3
+    PARSE_VALUE_TYPE_STRING,
+    PARSE_VALUE_TYPE_1,
+    PARSE_VALUE_TYPE_INT,
+    PARSE_VALUE_TYPE_FLOAT,
+    PARSE_VALUE_TYPE_VEC3
 };
 
 void parseInit(const char * text, u32 length);

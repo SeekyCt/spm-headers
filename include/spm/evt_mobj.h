@@ -17,79 +17,79 @@ USING(spm::mobjdrv::MobjEntry)
 // evt_mobj_sui handles switches, specifically those with a distinctive yellow stand
 enum MobjSuiType
 {
-    /* 0x00 */ MOBJ_SUI_BLUE,        // Blue Switch
-    /* 0x01 */ MOBJ_SUI_RED,         // Red Switch
-    /* 0x02 */ MOBJ_SUI_BLUE_BIG,    // Big Blue Switch, requires Thudley to hit
-    /* 0x03 */ MOBJ_SUI_RED_BIG,     // Big Red Switch, requires Thudley to hit
-    /* 0x04 */ MOBJ_SUI_BLUE_2D,     // 2D-only Blue Switch
-    /* 0x05 */ MOBJ_SUI_RED_2D,      // 2D-only Red Switch
-    /* 0x06 */ MOBJ_SUI_BLUE_3D,     // 3D-only Blue Switch
-    /* 0x07 */ MOBJ_SUI_RED_3D,      // 3D-only Red Switch
-    /* 0x08 */ MOBJ_SUI_ZUN,         // Unfinished; red switch with a spinning heart & blue hit effect, disappears on hit
-    /* 0x09 */ MOBJ_SUI_RED_NO1,     // Red Switch with a 1 on the side in 3D
-    /* 0x0A */ MOBJ_SUI_RED_NO2,     // Red Switch with a 2 on the side in 3D
-    /* 0x0B */ MOBJ_SUI_RED_NO3,     // Red Switch with a 3 on the side in 3D
-    /* 0x0C */ MOBJ_SUI_RED_NO4,     // Red Switch with a 4 on the side in 3D
-    /* 0x0D */ MOBJ_SUI_BLUE_SMALL,  // Very small Blue Switch, player needs similar Z axis to hit
-    /* 0x0E */ MOBJ_SUI_RED_SMALL,   // Very small Red Switch, player needs similar Z axis to hit
-    /* 0x0F */ MOBJ_SUI_STG3_BLUE,   // 3-3 Switch in the light blue state, toggles to pink on hit
-    /* 0x10 */ MOBJ_SUI_STG3_PINK,   // 3-3 Switch in the pink state, toggles to light blue on hit
-    /* 0x11 */ MOBJ_SUI_STG3_BLUE_2D // 2D-only Blue Switch, like type 0x04 but with the tile texture
+    MOBJ_SUI_BLUE,        // Blue Switch
+    MOBJ_SUI_RED,         // Red Switch
+    MOBJ_SUI_BLUE_BIG,    // Big Blue Switch, requires Thudley to hit
+    MOBJ_SUI_RED_BIG,     // Big Red Switch, requires Thudley to hit
+    MOBJ_SUI_BLUE_2D,     // 2D-only Blue Switch
+    MOBJ_SUI_RED_2D,      // 2D-only Red Switch
+    MOBJ_SUI_BLUE_3D,     // 3D-only Blue Switch
+    MOBJ_SUI_RED_3D,      // 3D-only Red Switch
+    MOBJ_SUI_ZUN,         // Unfinished; red switch with a spinning heart & blue hit effect, disappears on hit
+    MOBJ_SUI_RED_NO1,     // Red Switch with a 1 on the side in 3D
+    MOBJ_SUI_RED_NO2,     // Red Switch with a 2 on the side in 3D
+    MOBJ_SUI_RED_NO3,     // Red Switch with a 3 on the side in 3D
+    MOBJ_SUI_RED_NO4,     // Red Switch with a 4 on the side in 3D
+    MOBJ_SUI_BLUE_SMALL,  // Very small Blue Switch, player needs similar Z axis to hit
+    MOBJ_SUI_RED_SMALL,   // Very small Red Switch, player needs similar Z axis to hit
+    MOBJ_SUI_STG3_BLUE,   // 3-3 Switch in the light blue state, toggles to pink on hit
+    MOBJ_SUI_STG3_PINK,   // 3-3 Switch in the pink state, toggles to light blue on hit
+    MOBJ_SUI_STG3_BLUE_2D // 2D-only Blue Switch, like type 0x04 but with the tile texture
 };
 
 // evt_mobj_blk handles blocks
 enum MobjBlkType
 {
-    /* 0x00 */ MOBJ_BLK_BRICK_BREAKABLE,
-    /* 0x01 */ MOBJ_BLK_QUESTION,
-    /* 0x02 */ MOBJ_BLK_BRICK_COIN,
-    /* 0x03 */ MOBJ_BLK_BRICK_MULTICOIN,
-    /* 0x04 */ MOBJ_BLK_USED,
-    /* 0x05 */ MOBJ_BLK_LADDER,
-    /* 0x06 */ MOBJ_BLK_BREAKABLE_TILE,
-    /* 0x07 */ MOBJ_BLK_BRICK_RED,
-    /* 0x08 */ MOBJ_BLK_BRICK_2D,
-    /* 0x09 */ MOBJ_BLK_BRICK_3D,
-    /* 0x0A */ MOBJ_BLK_QUESTION_2D,
-    /* 0x0B */ MOBJ_BLK_QUESTION_3D,
-    /* 0x0C */ MOBJ_BLK_SWITCH_BLUE_2D,
-    /* 0x0D */ MOBJ_BLK_SWITCH_BLUE_3D,
-    /* 0x0E */ MOBJ_BLK_SWITCH_RED_2D,
-    /* 0x0F */ MOBJ_BLK_SWITCH_RED_3D,
-    /* 0x10 */ MOBJ_BLK_FLIP_2D,
-    /* 0x11 */ MOBJ_BLK_FLIP_3D,
-    /* 0x12 */ MOBJ_BLK_SWITCH_RED_NO1,
-    /* 0x13 */ MOBJ_BLK_SWITCH_RED_NO2,
-    /* 0x14 */ MOBJ_BLK_SWITCH_RED_NO3,
-    /* 0x15 */ MOBJ_BLK_SWITCH_RED_NO4,
-    /* 0x16 */ MOBJ_BLK_THROWABLE,
-    /* 0x17 */ MOBJ_BLK_COLOUR,
-    /* 0x18 */ MOBJ_BLK_SWITCH_RED,
-    /* 0x19 */ MOBJ_BLK_SWITCH_BLUE,
-    /* 0x1A */ MOBJ_BLK_GRAVITY_VERTICAL,
-    /* 0x1B */ MOBJ_BLK_GRAVITY_HORIZONTAL,
-    /* 0x1C */ MOBJ_BLK_BLECK_SWITCH_1,
-    /* 0x1D */ MOBJ_BLK_BLECK_SWITCH_2,
-    /* 0x1E */ MOBJ_BLK_BLECK_SWITCH_3,
-    /* 0x1F */ MOBJ_BLK_BLECK_SWITCH_4
+    MOBJ_BLK_BRICK_BREAKABLE,
+    MOBJ_BLK_QUESTION,
+    MOBJ_BLK_BRICK_COIN,
+    MOBJ_BLK_BRICK_MULTICOIN,
+    MOBJ_BLK_USED,
+    MOBJ_BLK_LADDER,
+    MOBJ_BLK_BREAKABLE_TILE,
+    MOBJ_BLK_BRICK_RED,
+    MOBJ_BLK_BRICK_2D,
+    MOBJ_BLK_BRICK_3D,
+    MOBJ_BLK_QUESTION_2D,
+    MOBJ_BLK_QUESTION_3D,
+    MOBJ_BLK_SWITCH_BLUE_2D,
+    MOBJ_BLK_SWITCH_BLUE_3D,
+    MOBJ_BLK_SWITCH_RED_2D,
+    MOBJ_BLK_SWITCH_RED_3D,
+    MOBJ_BLK_FLIP_2D,
+    MOBJ_BLK_FLIP_3D,
+    MOBJ_BLK_SWITCH_RED_NO1,
+    MOBJ_BLK_SWITCH_RED_NO2,
+    MOBJ_BLK_SWITCH_RED_NO3,
+    MOBJ_BLK_SWITCH_RED_NO4,
+    MOBJ_BLK_THROWABLE,
+    MOBJ_BLK_COLOUR,
+    MOBJ_BLK_SWITCH_RED,
+    MOBJ_BLK_SWITCH_BLUE,
+    MOBJ_BLK_GRAVITY_VERTICAL,
+    MOBJ_BLK_GRAVITY_HORIZONTAL,
+    MOBJ_BLK_BLECK_SWITCH_1,
+    MOBJ_BLK_BLECK_SWITCH_2,
+    MOBJ_BLK_BLECK_SWITCH_3,
+    MOBJ_BLK_BLECK_SWITCH_4
 };
 
 // evt_mobj_hunmer_blk handles the Yellow Blocks that require Cudge to be broken
 enum MobjHunmerBlkType
 {
-    /* 0x00 */ MOBJ_HUNMER_BLK_SMALL, // Unused
-    /* 0x01 */ MOBJ_HUNMER_BLK,
-    /* 0x02 */ MOBJ_HUNMER_BLK_STG5, // Big yellow block, front masked like Floro Caverns
-    /* 0x03 */ MOBJ_HUNMER_BLK_MACHI // Big yellow block, front masked like a brick in Flipside Outskirts
+    MOBJ_HUNMER_BLK_SMALL, // Unused
+    MOBJ_HUNMER_BLK,
+    MOBJ_HUNMER_BLK_STG5, // Big yellow block, front masked like Floro Caverns
+    MOBJ_HUNMER_BLK_MACHI // Big yellow block, front masked like a brick in Flipside Outskirts
 };
 
 // evt_mobj_thako handles chests
 enum MobjThakoType
 {
-    /* 0x00 */ MOBJ_THAKO,
-    /* 0x01 */ MOBJ_THAKO_BIG,
-    /* 0x02 */ MOBJ_THAKO_DAN,
-    /* 0x03 */ MOBJ_THAKO_DAN_BIG
+    MOBJ_THAKO,
+    MOBJ_THAKO_BIG,
+    MOBJ_THAKO_DAN,
+    MOBJ_THAKO_DAN_BIG
 };
 
 /*

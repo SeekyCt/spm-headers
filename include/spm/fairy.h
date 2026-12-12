@@ -17,8 +17,8 @@ USING(wii::mtx::Vec3)
 
 enum FairyExtraNo
 {
-/* 0x0 */ FAIRY_EXTRA_TAMARA, // Squirps
-/* 0x1 */ FAIRY_EXTRA_ANGEKO // Luvbi
+    FAIRY_EXTRA_TAMARA, // Squirps
+    FAIRY_EXTRA_ANGEKO // Luvbi
 };
 
 struct _FairyEntry;
@@ -32,41 +32,41 @@ typedef struct _FairyEntry
         1 is hide & disable all fairies
         Others unknown
     */
-/* 0x00 */ u16 flag0;
+    u16 flag0; ///< [0x00]
     /*
         2 is anim changed
         1 is run mode changed
         Others unknown
     */
-/* 0x02 */ u16 flag2;
+    u16 flag2; ///< [0x02]
 /* 0x04 */ s32 itemId; // 0 for extra entries
-/* 0x08 */ u8 unknown_0x8[0xc - 0x8];
-/* 0x0C */ s32 animPoseId;
-/* 0x10 */ const char * curAnimName;
-/* 0x14 */ FairyAnimChangeHandler * animChangeHandler;
-/* 0x18 */ GXColor materialEvtColor;
-/* 0x1C */ u8 unknown_0x1c[0x28 - 0x1c];
+    u8 unknown_0x8[0xc - 0x8]; ///< [0x08]
+    s32 animPoseId; ///< [0x0C]
+    const char * curAnimName; ///< [0x10]
+    FairyAnimChangeHandler * animChangeHandler; ///< [0x14]
+    GXColor materialEvtColor; ///< [0x18]
+    u8 unknown_0x1c[0x28 - 0x1c]; ///< [0x1C]
     /*
         Run modes are from 0-6
         Currently unknown what each one is
     */
-/* 0x28 */ s32 runMode;
-/* 0x2C */ s32 prevRunMode;
-/* 0x30 */ u8 unknown_0x30[0x48 - 0x30];
-/* 0x48 */ Vec3 position;
-/* 0x54 */ u8 unknown_0x54[0xd0 - 0x54];
+    s32 runMode; ///< [0x28]
+    s32 prevRunMode; ///< [0x2C]
+    u8 unknown_0x30[0x48 - 0x30]; ///< [0x30]
+    Vec3 position; ///< [0x48]
+    u8 unknown_0x54[0xd0 - 0x54]; ///< [0x54]
 } FairyEntry;
 SIZE_ASSERT(FairyEntry, 0xd0)
 
 typedef struct
 {
-/* 0x000 */ u32 flags;
-/* 0x004 */ FairyEntry entries[4];
+    u32 flags; ///< [0x000]
+    FairyEntry entries[4]; ///< [0x004]
 /* 0x344 */ s32 max; // 4
-/* 0x348 */ s32 num;
-/* 0x34C */ s32 numExtra;
-/* 0x350 */ s32 extraNo;
-/* 0x354 */ u8 unknown_0x354[0x368 - 0x354];
+    s32 num; ///< [0x348]
+    s32 numExtra; ///< [0x34C]
+    s32 extraNo; ///< [0x350]
+    u8 unknown_0x354[0x368 - 0x354]; ///< [0x354]
 } FairyWork;
 SIZE_ASSERT(FairyWork, 0x368)
 

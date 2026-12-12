@@ -18,31 +18,31 @@ USING(wii::mtx::Mtx34)
 
 typedef struct
 {
-/* 0x0 */ const char * animPoseName;
-/* 0x4 */ const char * animDefs[8];
+    const char * animPoseName; ///< [0x0]
+    const char * animDefs[8]; ///< [0x4]
 } ZunbabaSegmentAnimNames;
 SIZE_ASSERT(ZunbabaSegmentAnimNames, 0x24)
 
 typedef struct
 {
 /* 0x000 */ u32 unused_0x0; // Might've been flags at one point
-/* 0x004 */ s32 segmentId;
-/* 0x008 */ s32 segmentType;
-/* 0x00C */ s32 animPoseId;
-/* 0x010 */ Unk unused_0x10;
-/* 0x014 */ s32 antennaLightGroupIdx;
-/* 0x010 */ u8 unknown_0x18[0x130 - 0x018];
+    s32 segmentId; ///< [0x004]
+    s32 segmentType; ///< [0x008]
+    s32 animPoseId; ///< [0x00C]
+    Unk unused_0x10; ///< [0x010]
+    s32 antennaLightGroupIdx; ///< [0x014]
+    u8 unknown_0x18[0x130 - 0x018]; ///< [0x010]
 } ZunbabaSegmentDef;
 SIZE_ASSERT(ZunbabaSegmentDef, 0x130)
 
 typedef struct
 {
 /* 0x00 */ u32 unused_0x0; // Might've been flags at one point
-/* 0x04 */ s32 segmentCount;
-/* 0x08 */ ZunbabaSegmentDef * segments;
-/* 0x0C */ u8 unknown_0x0c[0x7c - 0x0c];
-/* 0x7C */ NPCEntry * npcEntry;
-/* 0x80 */ u8 unknown_0x80[0x84 - 0x80];
+    s32 segmentCount; ///< [0x04]
+    ZunbabaSegmentDef * segments; ///< [0x08]
+    u8 unknown_0x0c[0x7c - 0x0c]; ///< [0x0C]
+    NPCEntry * npcEntry; ///< [0x7C]
+    u8 unknown_0x80[0x84 - 0x80]; ///< [0x80]
 } ZunbabaWork;
 SIZE_ASSERT(ZunbabaWork, 0x84)
 

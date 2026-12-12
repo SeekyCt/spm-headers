@@ -17,21 +17,21 @@ USING(wii::gx::GXTexObj)
 
 enum ImageFormat
 {
-/* 0x0 */ IMG_FMT_I4,
-/* 0x1 */ IMG_FMT_I8,
-/* 0x2 */ IMG_FMT_IA4,
-/* 0x3 */ IMG_FMT_IA8,
-/* 0x4 */ IMG_FMT_RGB565,
-/* 0x5*/ IMG_FMT_RGB5A3,
-/* 0x6 */ IMG_FMT_RGBA32,
-/* 0x7 */ IMG_FMT_7,
-/* 0x8 */ IMG_FMT_C4,
-/* 0x9 */ IMG_FMT_C8,
-/* 0xA */ IMG_FMT_C14X2,
-/* 0xB */ IMG_FMT_11,
-/* 0xC */ IMG_FMT_12,
-/* 0xD */ IMG_FMT_13,
-/* 0xE */ IMG_FMT_CMPR
+    IMG_FMT_I4,
+    IMG_FMT_I8,
+    IMG_FMT_IA4,
+    IMG_FMT_IA8,
+    IMG_FMT_RGB565,
+    IMG_FMT_RGB5A3,
+    IMG_FMT_RGBA32,
+    IMG_FMT_7,
+    IMG_FMT_C4,
+    IMG_FMT_C8,
+    IMG_FMT_C14X2,
+    IMG_FMT_11,
+    IMG_FMT_12,
+    IMG_FMT_13,
+    IMG_FMT_CMPR
 };
 
 typedef struct

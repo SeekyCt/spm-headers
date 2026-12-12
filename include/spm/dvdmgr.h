@@ -25,18 +25,18 @@ typedef void (DVDMgrCallback)(s32 result, DVDFileInfo * fileInfo);
 
 typedef struct
 {
-/* 0x00 */ char path[64];
-/* 0x40 */ DVDFileInfo fileInfo;
-/* 0x7C */ void * dest;
-/* 0x80 */ s32 lengthRemaining;
-/* 0x84 */ s32 offset;
-/* 0x88 */ s32 lengthRead;
-/* 0x8C */ DVDMgrCallback * readCallback;
-/* 0x90 */ u16 flags;
-/* 0x92 */ u16 priority;
-/* 0x94 */ s16 openP3;
+    char path[64]; ///< [0x00]
+    DVDFileInfo fileInfo; ///< [0x40]
+    void * dest; ///< [0x7C]
+    s32 lengthRemaining; ///< [0x80]
+    s32 offset; ///< [0x84]
+    s32 lengthRead; ///< [0x88]
+    DVDMgrCallback * readCallback; ///< [0x8C]
+    u16 flags; ///< [0x90]
+    u16 priority; ///< [0x92]
+    s16 openP3; ///< [0x94]
 /* 0x96 */ u8 unknown_0x96[0x98 - 0x96]; // possibly padding?
-/* 0x98 */ s32 entrynum;
+    s32 entrynum; ///< [0x98]
 } DVDEntry;
 SIZE_ASSERT(DVDEntry, 0x9c)
 

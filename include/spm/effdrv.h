@@ -28,7 +28,7 @@ typedef void (EffFunc)(struct _EffEntry * entry);
 */
 typedef struct
 {
-/* 0x00 */ void * offsets[16];
+    void * offsets[16]; ///< [0x00]
 } EffDataHeader;
 SIZE_ASSERT(EffDataHeader, 0x40)
 
@@ -41,12 +41,12 @@ typedef struct _EffEntry
 /* 0x02 */ u16 type; // 0 or 1, groups entries for limits
 /* 0x04 */ s32 releaseType; // 0 or 1, groups entries for freeing
                             // (1 means 'in battle', unused TTYD leftover)
-/* 0x08 */ s32 count;
-/* 0x0C */ void * userWork;
-/* 0x10 */ EffFunc * mainFunc;
-/* 0x14 */ const char * effName;
-/* 0x18 */ char instanceName[16];
-/* 0x28 */ u8 unknown_0x28[0x2c - 0x28];
+    s32 count; ///< [0x08]
+    void * userWork; ///< [0x0C]
+    EffFunc * mainFunc; ///< [0x10]
+    const char * effName; ///< [0x14]
+    char instanceName[16]; ///< [0x18]
+    u8 unknown_0x28[0x2c - 0x28]; ///< [0x28]
 } EffEntry;
 SIZE_ASSERT(EffEntry, 0x2c)
 
@@ -59,13 +59,13 @@ SIZE_ASSERT(EffTypeStats, 0x8)
 
 typedef struct
 {
-/* 0x000 */ s32 entryCount;
+    s32 entryCount; ///< [0x000]
 /* 0x004 */ EffEntry * entries; // array of entryCount length
-/* 0x008 */ FileEntry * effectTpl;
-/* 0x00C */ FileEntry * effectN64Tpl;
-/* 0x010 */ u8 unknown_0x10[0x11c - 0x10];
-/* 0x11C */ EffTypeStats typeStats[2];
-/* 0x12C */ u8 unknown_0x12c[0x134 - 0x12c];
+    FileEntry * effectTpl; ///< [0x008]
+    FileEntry * effectN64Tpl; ///< [0x00C]
+    u8 unknown_0x10[0x11c - 0x10]; ///< [0x010]
+    EffTypeStats typeStats[2]; ///< [0x11C]
+    u8 unknown_0x12c[0x134 - 0x12c]; ///< [0x12C]
 } EffWork;
 SIZE_ASSERT(EffWork, 0x134)
 
@@ -81,23 +81,23 @@ enum EffTargetType {
 typedef struct
 {
 /* 0x00 */ s32 type; // EffTargetType
-/* 0x04 */ u8 unknown_0x04[0x1c - 0x04];
+    u8 unknown_0x04[0x1c - 0x04]; ///< [0x04]
 } EffTarget_Mario;
 SIZE_ASSERT(EffTarget_Mario, 0x1c)
 
 typedef struct
 {
 /* 0x00 */ s32 type; // EffTargetType
-/* 0x04 */ s32 npcId;
-/* 0x08 */ NPCEntry * npcEntry;
-/* 0x0C */ u8 unknown_0x08[0x1c - 0x0c];
+    s32 npcId; ///< [0x04]
+    NPCEntry * npcEntry; ///< [0x08]
+    u8 unknown_0x08[0x1c - 0x0c]; ///< [0x0C]
 } EffTarget_NPC;
 SIZE_ASSERT(EffTarget_NPC, 0x1c)
 
 typedef struct
 {
 /* 0x00 */ s32 type; // EffTargetType
-/* 0x04 */ Vec3 pos;
+    Vec3 pos; ///< [0x04]
 /* 0x10 */ Vec3 offset; // conjectural, untested
 } EffTarget_Coord;
 SIZE_ASSERT(EffTarget_Coord, 0x1c)
@@ -105,15 +105,15 @@ SIZE_ASSERT(EffTarget_Coord, 0x1c)
 typedef struct
 {
 /* 0x00 */ s32 type; // EffTargetType
-/* 0x04 */ s32 fairyId;
-/* 0x08 */ u8 unknown_0x08[0x1c - 0x08];
+    s32 fairyId; ///< [0x04]
+    u8 unknown_0x08[0x1c - 0x08]; ///< [0x08]
 } EffTarget_Fairy;
 SIZE_ASSERT(EffTarget_Fairy, 0x1c)
 
 typedef struct
 {
 /* 0x00 */ s32 type; // EffTargetType
-/* 0x04 */ u8 unknown_0x04[0x1c - 0x04];
+    u8 unknown_0x04[0x1c - 0x04]; ///< [0x04]
 } EffTarget_Guide;
 SIZE_ASSERT(EffTarget_Guide, 0x1c)
 

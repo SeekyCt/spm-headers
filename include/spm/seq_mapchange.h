@@ -15,12 +15,12 @@ USING(spm::seqdrv::SeqWork)
 
 typedef struct
 {
-/* 0x00 */ char areaName[32];
-/* 0x20 */ char mapName[32];
+    char areaName[32]; ///< [0x00]
+    char mapName[32]; ///< [0x20]
 /* 0x40 */ char beroName[32]; // door the map was entered with
-/* 0x60 */ EvtEntry * initEvtEntry;
-/* 0x64 */ s32 initEvtEntryId;
-/* 0x68 */ u8 unknown_0x68[0x74 - 0x68];
+    EvtEntry * initEvtEntry; ///< [0x60]
+    s32 initEvtEntryId; ///< [0x64]
+    u8 unknown_0x68[0x74 - 0x68]; ///< [0x68]
 } SeqMapChangeWork;
 SIZE_ASSERT(SeqMapChangeWork, 0x74)
 

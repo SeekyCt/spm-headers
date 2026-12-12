@@ -12,17 +12,17 @@ CPP_WRAPPER(spm::item_data)
 
 typedef struct
 {
-/* 0x00 */ const char * itemName;
-/* 0x04 */ s16 iconId;
+    const char * itemName; ///< [0x00]
+    s16 iconId; ///< [0x04]
 /* 0x06 */ // padding 0x6-7
 /* 0x08 */ const char * animPoseName; // Used for pixls and cards
 /* 0x0C */ const char * animName; // Used for pixls and cards
-/* 0x10 */ const char * nameMsg;
-/* 0x14 */ const char * descMsg;
-/* 0x18 */ u16 buyPrice;
-/* 0x1A */ u16 sellPrice;
-/* 0x1C */ s16 hpGain;
-/* 0x1E */ s16 xpGain;
+    const char * nameMsg; ///< [0x10]
+    const char * descMsg; ///< [0x14]
+    u16 buyPrice; ///< [0x18]
+    u16 sellPrice; ///< [0x1A]
+    s16 hpGain; ///< [0x1C]
+    s16 xpGain; ///< [0x1E]
 /* 0x20 */ u8 cardBagChance; // weight for showing up in a card bag, if available
 /* 0x21 */ u8 cardShopChance; // weight for showing up in Flopside's card shop, if available
     /*
@@ -63,25 +63,25 @@ typedef struct
         If GSW(0) is high enough to give an indicator above or equal to this,
         the weights for card bags and the card shop are multiplied by 10
     */
-/* 0x22 */ u16 cardShopBonusSeq;
+    u16 cardShopBonusSeq; ///< [0x22]
     /*
         If GSW(0) is below this, the card won't show
         up in either card bags or the card shop
     */
-/* 0x24 */ u16 cardShopMinGsw0;
+    u16 cardShopMinGsw0; ///< [0x24]
     /*
         If this is true, the card can never show up in card bags or the card
         shop once it's set as known in MarioPouchWork. The exception to this is
         that selling one allows it to show up again in the shop (but not bags)
     */
-/* 0x26 */ bool cardShopBlockDuplicate;
+    bool cardShopBlockDuplicate; ///< [0x26]
     /*
         For the NPCs on cards
         0x2 is dark
         0x1 is unknown
         Others unused
     */
-/* 0x27 */ u8 dispFlags;
+    u8 dispFlags; ///< [0x27]
 /* 0x28 */ s16 tribe; // For the NPCs on cards
 /* 0x2A */ s16 sortValue; // For sorting in shops, higher value -> lower on the list
 } ItemData;

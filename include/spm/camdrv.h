@@ -25,72 +25,72 @@ typedef void (CamDispFunc)(struct _CamEntry * entry);
 
 enum CameraId
 {
-/* 0x0 */ CAM_ID_0,
-/* 0x1 */ CAM_ID_1,
-/* 0x2 */ CAM_ID_2,
-/* 0x3 */ CAM_ID_3,
-/* 0x4 */ CAM_ID_4,
-/* 0x5 */ CAM_ID_3D,
-/* 0x6 */ CAM_ID_6,
-/* 0x7 */ CAM_ID_7,
-/* 0x8 */ CAM_ID_8,
-/* 0x9 */ CAM_ID_9,
-/* 0xA */ CAM_ID_10,
-/* 0xB */ CAM_ID_2D,
-/* 0xC */ CAM_ID_12,
-/* 0xD */ CAM_ID_DEBUG,
-/* 0xE */ CAM_ID_DEBUG_3D,
-/* 0xF */ CAM_ID_MAX
+    CAM_ID_0,
+    CAM_ID_1,
+    CAM_ID_2,
+    CAM_ID_3,
+    CAM_ID_4,
+    CAM_ID_3D,
+    CAM_ID_6,
+    CAM_ID_7,
+    CAM_ID_8,
+    CAM_ID_9,
+    CAM_ID_10,
+    CAM_ID_2D,
+    CAM_ID_12,
+    CAM_ID_DEBUG,
+    CAM_ID_DEBUG_3D,
+    CAM_ID_MAX
 };
 
 typedef struct _CamEntry
 {
 /* 0x000 */ u32 flag; // CAMFLAG defines
 /* 0x004 */ s32 cam_no; // CAM_ID defines
-/* 0x008 */ u16 cameraMode;
-/* 0x00A */ u16 in3d;
-/* 0x00C */ u8 unknown_0xc[0x18 - 0xc];
-/* 0x018 */ u16 scissorX;
-/* 0x01A */ u16 scissorY;
-/* 0x01C */ u16 scissorWidth;
-/* 0x01E */ u16 scissorHeight;
-/* 0x020 */ f32 viewport[6];
-/* 0x038 */ f32 projection[7];
-/* 0x054 */ Mtx34 viewMtx;
-/* 0x084 */ u8 unknown_0x84[0x94-0x84];
-/* 0x094 */ Mtx44 projMtx;
-/* 0x0D4 */ u8 unknown_0xd4[0xf0 - 0xd4];
-/* 0x0F0 */ f32 top;
-/* 0x0F4 */ f32 bottom;
-/* 0x0F8 */ f32 left;
-/* 0x0FC */ f32 right;
-/* 0x100 */ u8 unknown_0x100[0x158 - 0x100];
-/* 0x158 */ GXProjectionType projectionType;
-/* 0x15C */ Vec3 pos;
-/* 0x168 */ Vec3 target;
-/* 0x174 */ Vec3 up;
-/* 0x180 */ f32 targetAngle;
-/* 0x184 */ f32 targetDistance;
-/* 0x188 */ f32 fovY;
-/* 0x18C */ f32 aspect;
-/* 0x190 */ f32 near;
-/* 0x194 */ f32 far;
+    u16 cameraMode; ///< [0x008]
+    u16 in3d; ///< [0x00A]
+    u8 unknown_0xc[0x18 - 0xc]; ///< [0x00C]
+    u16 scissorX; ///< [0x018]
+    u16 scissorY; ///< [0x01A]
+    u16 scissorWidth; ///< [0x01C]
+    u16 scissorHeight; ///< [0x01E]
+    f32 viewport[6]; ///< [0x020]
+    f32 projection[7]; ///< [0x038]
+    Mtx34 viewMtx; ///< [0x054]
+    u8 unknown_0x84[0x94-0x84]; ///< [0x084]
+    Mtx44 projMtx; ///< [0x094]
+    u8 unknown_0xd4[0xf0 - 0xd4]; ///< [0x0D4]
+    f32 top; ///< [0x0F0]
+    f32 bottom; ///< [0x0F4]
+    f32 left; ///< [0x0F8]
+    f32 right; ///< [0x0FC]
+    u8 unknown_0x100[0x158 - 0x100]; ///< [0x100]
+    GXProjectionType projectionType; ///< [0x158]
+    Vec3 pos; ///< [0x15C]
+    Vec3 target; ///< [0x168]
+    Vec3 up; ///< [0x174]
+    f32 targetAngle; ///< [0x180]
+    f32 targetDistance; ///< [0x184]
+    f32 fovY; ///< [0x188]
+    f32 aspect; ///< [0x18C]
+    f32 near; ///< [0x190]
+    f32 far; ///< [0x194]
 /* 0x198 */ s32 isOrthoToggle; //overwrites isOrthro every frame, change this if you want to make the world look 3d, not isOrthro
-/* 0x19C */ u8 unknown_0x19c[0x20c - 0x19c];
-/* 0x20C */ Vec3 zoomStartPos;
-/* 0x218 */ Vec3 zoomStartTarget;
-/* 0x224 */ Vec3 zoomDestPos;
-/* 0x230 */ Vec3 zoomDestTarget;
-/* 0x23C */ u8 unknown_0x23c[0x240 - 0x23c];
-/* 0x240 */ OSTime zoomStartTime;
-/* 0x248 */ s32 zoomDuration;
-/* 0x24C */ u8 unknown_0x248[0x254 - 0x24c];
-/* 0x254 */ void * cameraRoad;
-/* 0x258 */ CamDispFunc * dispFunc;
-/* 0x25C */ u8 unknown_0x25c[0x298 - 0x25c];
-/* 0x298 */ s32 shakeDuration;
-/* 0x29C */ Vec3 shakeIntensity;
-/* 0x2A8 */ u8 unknown_0x2a8[0x2f0 - 0x2a8];
+    u8 unknown_0x19c[0x20c - 0x19c]; ///< [0x19C]
+    Vec3 zoomStartPos; ///< [0x20C]
+    Vec3 zoomStartTarget; ///< [0x218]
+    Vec3 zoomDestPos; ///< [0x224]
+    Vec3 zoomDestTarget; ///< [0x230]
+    u8 unknown_0x23c[0x240 - 0x23c]; ///< [0x23C]
+    OSTime zoomStartTime; ///< [0x240]
+    s32 zoomDuration; ///< [0x248]
+    u8 unknown_0x248[0x254 - 0x24c]; ///< [0x24C]
+    void * cameraRoad; ///< [0x254]
+    CamDispFunc * dispFunc; ///< [0x258]
+    u8 unknown_0x25c[0x298 - 0x25c]; ///< [0x25C]
+    s32 shakeDuration; ///< [0x298]
+    Vec3 shakeIntensity; ///< [0x29C]
+    u8 unknown_0x2a8[0x2f0 - 0x2a8]; ///< [0x2A8]
 } CamEntry;
 SIZE_ASSERT(CamEntry, 0x2f0)
 

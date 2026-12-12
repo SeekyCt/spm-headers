@@ -17,11 +17,11 @@ USING(wii::tpl::TPLHeader)
 
 typedef struct
 {
-/* 0x00 */ u8 unknown_0x0[0x10 - 0x0];
-/* 0x10 */ TPLHeader * healthAndSafetyTPL;
-/* 0x14 */ TPLHeader * holdSidewaysTPL;
-/* 0x18 */ EvtEntry * nandCheckEvtEntry;
-/* 0x1C */ s32 nandCheckEvtEntryId;
+    u8 unknown_0x0[0x10 - 0x0]; ///< [0x00]
+    TPLHeader * healthAndSafetyTPL; ///< [0x10]
+    TPLHeader * holdSidewaysTPL; ///< [0x14]
+    EvtEntry * nandCheckEvtEntry; ///< [0x18]
+    s32 nandCheckEvtEntryId; ///< [0x1C]
 } SeqLogoWork;
 SIZE_ASSERT(SeqLogoWork, 0x20)
 DECOMP_STATIC(SeqLogoWork seq_logo_work)

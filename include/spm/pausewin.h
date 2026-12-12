@@ -17,51 +17,51 @@ USING(spm::filemgr::FileEntry)
 enum PauseTextureId
 {
     // Special
-/* 0x00 */ PAUSETEX_NONE = 0, // use with boxOnly
+    PAUSETEX_NONE = 0, // use with boxOnly
 
     // Actual textures
-/* 0x00 */ PAUSETEX_CHARACTERS_BTN = 0,
-/* 0x01 */ PAUSETEX_PIXLS_BTN,
-/* 0x02 */ PAUSETEX_ITEMS_BTN,
-/* 0x03 */ PAUSETEX_KEY_ITEMS_BTN,
-/* 0x04 */ PAUSETEX_CHAPTERS_BTN,
-/* 0x05 */ PAUSETEX_CARDS_BTN,
-/* 0x06 */ PAUSETEX_RECIPES_BTN,
-/* 0x07 */ PAUSETEX_MAPS_BTN,
-/* 0x08 */ PAUSETEX_CHAPTER_1_BTN,
-/* 0x09 */ PAUSETEX_CHAPTER_2_BTN,
-/* 0x0A */ PAUSETEX_CHAPTER_3_BTN,
-/* 0x0B */ PAUSETEX_CHAPTER_4_BTN,
-/* 0x0C */ PAUSETEX_CHAPTER_5_BTN,
-/* 0x0D */ PAUSETEX_CHAPTER_6_BTN,
-/* 0x0E */ PAUSETEX_CHAPTER_7_BTN,
-/* 0x0F */ PAUSETEX_CHAPTER_8_BTN
+    PAUSETEX_CHARACTERS_BTN = 0,
+    PAUSETEX_PIXLS_BTN,
+    PAUSETEX_ITEMS_BTN,
+    PAUSETEX_KEY_ITEMS_BTN,
+    PAUSETEX_CHAPTERS_BTN,
+    PAUSETEX_CARDS_BTN,
+    PAUSETEX_RECIPES_BTN,
+    PAUSETEX_MAPS_BTN,
+    PAUSETEX_CHAPTER_1_BTN,
+    PAUSETEX_CHAPTER_2_BTN,
+    PAUSETEX_CHAPTER_3_BTN,
+    PAUSETEX_CHAPTER_4_BTN,
+    PAUSETEX_CHAPTER_5_BTN,
+    PAUSETEX_CHAPTER_6_BTN,
+    PAUSETEX_CHAPTER_7_BTN,
+    PAUSETEX_CHAPTER_8_BTN
     // ...
 };
 
 enum PlusWinButtonIdx
 {
-/* 0x0 */ PLUSWIN_BTN_CHARS,
-/* 0x1 */ PLUSWIN_BTN_PIXLS,
-/* 0x2 */ PLUSWIN_BTN_ITEMS,
-/* 0x3 */ PLUSWIN_BTN_KEY_ITEMS,
-/* 0x4 */ PLUSWIN_BTN_CHAPTERS,
-/* 0x5 */ PLUSWIN_BTN_CARDS,
-/* 0x6 */ PLUSWIN_BTN_RECIPES,
-/* 0x7 */ PLUSWIN_BTN_MAPS,
-/* 0x8 */ PLUSWIN_BTN_BG,
-/* 0x9 */ PLUSWIN_BTN_HELP,
-/* 0xA */ PLUSWIN_BTN_STATS
+    PLUSWIN_BTN_CHARS,
+    PLUSWIN_BTN_PIXLS,
+    PLUSWIN_BTN_ITEMS,
+    PLUSWIN_BTN_KEY_ITEMS,
+    PLUSWIN_BTN_CHAPTERS,
+    PLUSWIN_BTN_CARDS,
+    PLUSWIN_BTN_RECIPES,
+    PLUSWIN_BTN_MAPS,
+    PLUSWIN_BTN_BG,
+    PLUSWIN_BTN_HELP,
+    PLUSWIN_BTN_STATS
 };
 
 enum PluswinState
 {
-/* 0x00 */ PLUSWIN_STATE_MAIN_MENU = 0,
-/* 0x0A */ PLUSWIN_STATE_KEY_ITEMS = 10,
-/* 0x14 */ PLUSWIN_STATE_CHAPTERS = 20,
-/* 0x1E */ PLUSWIN_STATE_CARDS = 30,
-/* 0x28 */ PLUSWIN_STATE_RECIPES = 40,
-/* 0x32 */ PLUSWIN_STATE_MAPS = 50
+    PLUSWIN_STATE_MAIN_MENU = 0,
+    PLUSWIN_STATE_KEY_ITEMS = 10,
+    PLUSWIN_STATE_CHAPTERS = 20,
+    PLUSWIN_STATE_CARDS = 30,
+    PLUSWIN_STATE_RECIPES = 40,
+    PLUSWIN_STATE_MAPS = 50
 };
 
 struct _PausewinEntry;
@@ -70,81 +70,81 @@ typedef void (PausewinFunc)(struct _PausewinEntry *);
 
 typedef struct _PausewinEntry
 {
-/* 0x00 */ u16 flags;
-/* 0x02 */ u16 id;
-/* 0x04 */ Vec2 pos;
-/* 0x0C */ f32 width;
-/* 0x10 */ f32 height;
-/* 0x14 */ Vec2 moveStart;
-/* 0x1C */ Vec2 moveDest;
-/* 0x24 */ Vec2 originalPos;
-/* 0x2C */ f32 scale;
-/* 0x30 */ u8 unknown_0x30[0x34 - 0x30];
-/* 0x34 */ s32 alpha;
-/* 0x38 */ s32 stateProgress;
-/* 0x3C */ s32 state;
-/* 0x40 */ s32 boxOnly;
-/* 0x44 */ s32 textureId;
-/* 0x48 */ s32 priority;
-/* 0x4C */ s32 curMsgLine;
-/* 0x50 */ s32 msgWidth;
-/* 0x54 */ const char * msg;
-/* 0x58 */ f32 unk_float;
-/* 0x5C */ s32 userWork[2];
-/* 0x5C */ PausewinFunc * initFunc;
-/* 0x60 */ PausewinFunc * mainFunc;
-/* 0x64 */ PausewinFunc * dispFunc;
-/* 0x68 */ PausewinFunc * lateDispFunc;
-/* 0x6C */ PausewinFunc * deleteFunc;
+    u16 flags; ///< [0x00]
+    u16 id; ///< [0x02]
+    Vec2 pos; ///< [0x04]
+    f32 width; ///< [0x0C]
+    f32 height; ///< [0x10]
+    Vec2 moveStart; ///< [0x14]
+    Vec2 moveDest; ///< [0x1C]
+    Vec2 originalPos; ///< [0x24]
+    f32 scale; ///< [0x2C]
+    u8 unknown_0x30[0x34 - 0x30]; ///< [0x30]
+    s32 alpha; ///< [0x34]
+    s32 stateProgress; ///< [0x38]
+    s32 state; ///< [0x3C]
+    s32 boxOnly; ///< [0x40]
+    s32 textureId; ///< [0x44]
+    s32 priority; ///< [0x48]
+    s32 curMsgLine; ///< [0x4C]
+    s32 msgWidth; ///< [0x50]
+    const char * msg; ///< [0x54]
+    f32 unk_float; ///< [0x58]
+    s32 userWork[2]; ///< [0x5C]
+    PausewinFunc * initFunc; ///< [0x5C]
+    PausewinFunc * mainFunc; ///< [0x60]
+    PausewinFunc * dispFunc; ///< [0x64]
+    PausewinFunc * lateDispFunc; ///< [0x68]
+    PausewinFunc * deleteFunc; ///< [0x6C]
 } PausewinEntry;
 SIZE_ASSERT(PausewinEntry, 0x78)
 
 typedef struct 
 {
-/* 0x00 */ u32 num;
-/* 0x04 */ PausewinEntry * entries;
-/* 0x08 */ FileEntry * pauseTpl;
-/* 0x0C */ s32 entriesUsingPauseTpl;
-/* 0x10 */ FileEntry * pause2Tpl;
-/* 0x14 */ s32 entriesUsingPause2Tpl;
-/* 0x18 */ s32 * entryIdQueue;
-/* 0x1C */ s32 curMenuId;
-/* 0x20 */ EvtEntry * itemUseEvt;
-/* 0x24 */ s32 itemUseEvtId;
-/* 0x28 */ u8 unknown_0x28[0x2c - 0x28];
-/* 0x2C */ s32 useItemId;
-/* 0x30 */ s32 subMenuOpenButtonIdx;
-/* 0x34 */ s32 currentPixl;
-/* 0x38 */ bool charPixlItemWinOpen;
-/* 0x39 */ u8 unknown_0x39[0x3c - 0x39];
-/* 0x3C */ f32 gameSpeedBackup;
+    u32 num; ///< [0x00]
+    PausewinEntry * entries; ///< [0x04]
+    FileEntry * pauseTpl; ///< [0x08]
+    s32 entriesUsingPauseTpl; ///< [0x0C]
+    FileEntry * pause2Tpl; ///< [0x10]
+    s32 entriesUsingPause2Tpl; ///< [0x14]
+    s32 * entryIdQueue; ///< [0x18]
+    s32 curMenuId; ///< [0x1C]
+    EvtEntry * itemUseEvt; ///< [0x20]
+    s32 itemUseEvtId; ///< [0x24]
+    u8 unknown_0x28[0x2c - 0x28]; ///< [0x28]
+    s32 useItemId; ///< [0x2C]
+    s32 subMenuOpenButtonIdx; ///< [0x30]
+    s32 currentPixl; ///< [0x34]
+    bool charPixlItemWinOpen; ///< [0x38]
+    u8 unknown_0x39[0x3c - 0x39]; ///< [0x39]
+    f32 gameSpeedBackup; ///< [0x3C]
 } PausewinWork;
 SIZE_ASSERT(PausewinWork, 0x40)
 
 typedef struct
 {
-/* 0x000 */ s16 cursorOff;
-/* 0x002 */ u8 unknown_0x2[0x4 - 0x2];
-/* 0x004 */ s32 entryIds[11];
-/* 0x030 */ u8 unknown_0x30[0x84 - 0x30];
-/* 0x084 */ s32 state;
-/* 0x088 */ s32 selectedButton;
-/* 0x08C */ s32 prevSelectedButton;
-/* 0x090 */ Vec2 cursorMoveDest;
-/* 0x098 */ Vec2 cursorPos;
-/* 0x0A0 */ s8 submenuEntryIds[10];
-/* 0x0AA */ u8 unknown_0xaa[0x164 - 0xaa];
-/* 0x164 */ s32 submenuSelectedButton;
-/* 0x168 */ s32 chapterLevel;
-/* 0x16C */ u8 unknown_0x16c[0x184 - 0x16c];
-/* 0x184 */ EvtEntry * keyItemEvt;
-/* 0x188 */ s32 keyItemEvtId;
-/* 0x18C */ u8 unknown_0x18c[0x1a4 - 0x18c];
-/* 0x1A4 */ s32 selectedItemId;
-/* 0x1A8 */ u32 submenuFlags;
-/* 0x1AC */ bool submenuIsFullClose;
-/* 0x1AD */ u8 unknown_0x1ad[0x1b0 - 0x1ad];
-/* 0x1B0 */ s64 openingTime;
+    s16 cursorOff; ///< [0x000]
+    u8 unknown_0x2[0x4 - 0x2]; ///< [0x002]
+    s32 entryIds[11]; ///< [0x004]
+    u8 unknown_0x30[0x84 - 0x30]; ///< [0x030]
+    s32 state; ///< [0x084]
+    s32 selectedButton; ///< [0x088]
+    s32 prevSelectedButton; ///< [0x08C]
+    Vec2 cursorMoveDest; ///< [0x090]
+    Vec2 cursorPos; ///< [0x098]
+    s8 submenuEntryIds[10]; ///< [0x0A0]
+    u8 unknown_0xaa[0x164 - 0xaa]; ///< [0x0AA]
+    s32 submenuSelectedButton; ///< [0x164]
+    s32 chapterLevel; ///< [0x168]
+    u8 unknown_0x16c[0x184 - 0x16c]; ///< [0x16C]
+    EvtEntry * keyItemEvt; ///< [0x184]
+    s32 keyItemEvtId; ///< [0x188]
+    u8 unknown_0x18c[0x1a4 - 0x18c]; ///< [0x18C]
+    s32 selectedItemId; ///< [0x1A4]
+    u32 submenuFlags; ///< [0x1A8]
+    bool submenuIsFullClose; ///< [0x1AC]
+    u8 unknown_0x1ad[0x1b0 - 0x1ad]; ///< [0x1AD]
+    s64 openingTime; ///< [0x1B0]
 } PluswinWork;
 SIZE_ASSERT(PluswinWork, 0x1b8)
 
