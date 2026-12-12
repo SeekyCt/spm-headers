@@ -24,15 +24,15 @@ USING(wii::os::OSTime)
 
 typedef struct
 {
-    u32 flags; ///< [0x0000]
-    u32 unknown_0x4[4]; ///< [0x0004]
-    u32 unknown_0x14[4]; ///< [0x0014]
-    u32 unknown_0x24[4]; ///< [0x0024]
-    u32 unknown_0x34[4]; ///< [0x0034]
-    bool enableRumble[4];  ///< [0x0044] index controller id, controller vibrates when true
-    bool rumblePrev[4];  ///< [0x0048] rumble enable flags from previous frame
-    Vec2 pointingPos[4];  ///< [0x004C] wii remote pointer positions controller input states, major index controller id, minor index age (latest is 0)
-    KPADStatus statuses[4][WPAD_STATUS_COUNT]; ///< [0x006C]
+    u32 flags; ///< [0x0]
+    u32 unknown_0x4[4]; ///< [0x4]
+    u32 unknown_0x14[4]; ///< [0x14]
+    u32 unknown_0x24[4]; ///< [0x24]
+    u32 unknown_0x34[4]; ///< [0x34]
+    bool enableRumble[4];  ///< [0x44] index controller id, controller vibrates when true
+    bool rumblePrev[4];  ///< [0x48] rumble enable flags from previous frame
+    Vec2 pointingPos[4];  ///< [0x4C] wii remote pointer positions controller input states, major index controller id, minor index age (latest is 0)
+    KPADStatus statuses[4][WPAD_STATUS_COUNT]; ///< [0x6C]
     s32 kpadReadRet[4];  ///< [0x216C] last return from KPADRead for each controller
     KPADStatus pastStatuses[4][60]; ///< [0x217C]
     u32 unknown_0x9d3c[4]; ///< [0x9D3C]

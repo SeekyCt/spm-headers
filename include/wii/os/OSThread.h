@@ -26,7 +26,7 @@ SIZE_ASSERT(OSThreadQueue, 0x8)
 
 typedef struct _OSThread
 {
-    OSContext context; ///< [0x000]
+    OSContext context; ///< [0x0]
     u16 state; ///< [0x2C8]
     u16 attr; ///< [0x2CA]
     s32 suspend; ///< [0x2CC]

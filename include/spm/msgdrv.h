@@ -19,24 +19,24 @@ typedef void (MsgSpeakerFunc)(s32 state, SmartAllocation * speakerSp);
 
 typedef struct
 {
-    u8 unknown_0x00[0x04 - 0x00]; ///< [0x00]
-    s16 unknown_0x04; ///< [0x04]
-    u8 unknown_0x06[0x18 - 0x06]; ///< [0x06]
+    u8 unknown_0x00[0x04 - 0x00]; ///< [0x0]
+    s16 unknown_0x04; ///< [0x4]
+    u8 unknown_0x06[0x18 - 0x06]; ///< [0x6]
 } MsgCell;
 SIZE_ASSERT(MsgCell, 0x18)
 
 typedef struct
 {
-    const char * msgName; ///< [0x0000]
-    u32 flags; ///< [0x0004]
-    u8 unknown_0x8[0x10 - 0x8]; ///< [0x0008]
-    s32 unknown_0x10; ///< [0x0010]
-    u8 unknown_0x14[0x18 - 0x14]; ///< [0x0014]
-    s64 openTime;  ///< [0x0018] when the window was opened
-    u8 unknown_0x20[0x30 - 0x20]; ///< [0x0020]
-    s64 messageStartTime;  ///< [0x0030] last time text was added
-    s32 cellCount; ///< [0x0038]
-    MsgCell cells[2560]; ///< [0x003C]
+    const char * msgName; ///< [0x0]
+    u32 flags; ///< [0x4]
+    u8 unknown_0x8[0x10 - 0x8]; ///< [0x8]
+    s32 unknown_0x10; ///< [0x10]
+    u8 unknown_0x14[0x18 - 0x14]; ///< [0x14]
+    s64 openTime;  ///< [0x18] when the window was opened
+    u8 unknown_0x20[0x30 - 0x20]; ///< [0x20]
+    s64 messageStartTime;  ///< [0x30] last time text was added
+    s32 cellCount; ///< [0x38]
+    MsgCell cells[2560]; ///< [0x3C]
     u8 unknown_0x3c[0xf1fc - 0xf03c]; ///< [0xF03C]
     MsgSpeakerFunc * mainFunc;  ///< [0xF1FC] Called multiple times in msgMain with different states
     u8 unknown_0xf200[0xf204 - 0xf200]; ///< [0xF200]
@@ -69,7 +69,7 @@ SIZE_ASSERT(MsgFile, 0x10)
 
 typedef struct
 {
-    MsgFile files[9];  ///< [0x00] 0 is global.txt
+    MsgFile files[9];  ///< [0x0] 0 is global.txt
     s32 hoshi_2AnimPoseId; ///< [0x90]
     bool discReadFinished; ///< [0x94]
     bool parseFinished; ///< [0x95]

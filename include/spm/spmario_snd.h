@@ -59,7 +59,7 @@ typedef struct {
 SIZE_ASSERT(BgmPlayer, 0x28)
 
 typedef struct {
-    u8 unknown_0x00[0x60 - 0x00]; ///< [0x00]
+    u8 unknown_0x00[0x60 - 0x00]; ///< [0x0]
     s16 bgmCount; ///< [0x60]
     s16 sfxCount; ///< [0x62]
     s16 envCount; ///< [0x64]

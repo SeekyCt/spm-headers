@@ -19,10 +19,10 @@ typedef void (WinmgrFunc)(struct _WinmgrEntry * entry);
 
 typedef struct
 {
-    Unk unknown_0x0; ///< [0x00]
-    s32 type;  ///< [0x04] unknown
-    u32 cameraId; ///< [0x08]
-    Vec2i pos; ///< [0x0C]
+    Unk unknown_0x0; ///< [0x0]
+    s32 type;  ///< [0x4] unknown
+    u32 cameraId; ///< [0x8]
+    Vec2i pos; ///< [0xC]
     Vec2i scale; ///< [0x14]
     GXColor color; ///< [0x1C]
     WinmgrFunc * mainFunc; ///< [0x20]
@@ -53,10 +53,10 @@ SIZE_ASSERT(WinmgrSelectItem, 0xc)
 
 typedef struct
 {
-    u32 flag0; ///< [0x00]
-    u32 flag4; ///< [0x04]
-    s32 typeOrItemTable; ///< [0x08]
-    s32 state; ///< [0x0C]
+    u32 flag0; ///< [0x0]
+    u32 flag4; ///< [0x4]
+    s32 typeOrItemTable; ///< [0x8]
+    s32 state; ///< [0xC]
     s32 selectedItemIdx;  ///< [0x10] index into item table currently hovered over
     s32 scrollIdx; ///< [0x14]
     Vec2 pos; ///< [0x18]
@@ -75,11 +75,11 @@ SIZE_ASSERT(WinmgrSelect, 0x6c)
 
 typedef struct
 {
-    u16 flags; ///< [0x00]
-    s16 pad_0x02; ///< [0x02]
-    s32 numSlots;  ///< [0x04] # of slots displayed in the header; i.e. 4 for "2323", 8 for "41262816"
-    s32 endKeyPressed; ///< [0x08]
-    s32 headerWinEntryId; ///< [0x0C]
+    u16 flags; ///< [0x0]
+    s16 pad_0x02; ///< [0x2]
+    s32 numSlots;  ///< [0x4] # of slots displayed in the header; i.e. 4 for "2323", 8 for "41262816"
+    s32 endKeyPressed; ///< [0x8]
+    s32 headerWinEntryId; ///< [0xC]
     s32 padWinEntryId; ///< [0x10]
     Vec2i pos; ///< [0x14]
     s32 digitsInputted;  ///< [0x1C] # of keys pressed
@@ -97,10 +97,10 @@ typedef struct _WinmgrEntry{
         1 is active
         Others unknown
     */
-    u32 flags; ///< [0x00]
-    u32 seqState; ///< [0x04]
-    u32 seqProgress; ///< [0x08]
-    GXColor rgba; ///< [0x0C]
+    u32 flags; ///< [0x0]
+    u32 seqState; ///< [0x4]
+    u32 seqProgress; ///< [0x8]
+    GXColor rgba; ///< [0xC]
     f32 scalarScale; ///< [0x10]
     u8 unknown_0x14[0x18 - 0x14]; ///< [0x14]
     Vec2i pos; ///< [0x18]

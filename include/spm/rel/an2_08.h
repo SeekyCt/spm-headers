@@ -7,27 +7,27 @@
 CPP_WRAPPER(spm::an2_08)
 
 typedef struct RpgNPC {
-    s32 flags; ///< [0x00]
-    s32 stunTime; ///< [0x04]
-    s32 maxHp; ///< [0x08]
-    s32 attackStrength; ///< [0x0C]
+    s32 flags; ///< [0x0]
+    s32 stunTime; ///< [0x4]
+    s32 maxHp; ///< [0x8]
+    s32 attackStrength; ///< [0xC]
     s32 killDisappearTimer; ///< [0x10]
     s32 killXp; ///< [0x14]
 } RpgNPC;
 SIZE_ASSERT(RpgNPC, 0x18)
 
 typedef struct RpgMenuOption {
-    const char * name; ///< [0x00]
-    s32 index; ///< [0x04]
+    const char * name; ///< [0x0]
+    s32 index; ///< [0x4]
 } RpgMenuOption;
 SIZE_ASSERT(RpgMenuOption, 0x8)
 
 typedef struct RpgMenu {
-    u16 flags; ///< [0x00]
-    u16 __pad_02; ///< [0x02]
-    f32 unk_04; ///< [0x04]
-    f32 unk_08; ///< [0x08]
-    f32 unk_0c; ///< [0x0c]
+    u16 flags; ///< [0x0]
+    u16 __pad_02; ///< [0x2]
+    f32 unk_04; ///< [0x4]
+    f32 unk_08; ///< [0x8]
+    f32 unk_0c; ///< [0xc]
     f32 unk_10; ///< [0x10]
     RpgMenuOption options[16]; ///< [0x14]
     s32 selected; ///< [0x94]
@@ -36,10 +36,10 @@ typedef struct RpgMenu {
 SIZE_ASSERT(RpgMenu, 0x9c)
 
 typedef struct RpgWork {
-    s32 flags; ///< [0x00]
-    s32 num; ///< [0x04]
-    RpgMenu* menus; ///< [0x08]
-    RpgNPC rpgNpcInfo[3]; ///< [0x0C]
+    s32 flags; ///< [0x0]
+    s32 num; ///< [0x4]
+    RpgMenu* menus; ///< [0x8]
+    RpgNPC rpgNpcInfo[3]; ///< [0xC]
     s32 statusEffects; ///< [0x54]
     s32 statusEffectsTimer[15];  ///< [0x58] The amount of time in turns until a status effect wears off
     s32 totalScore; ///< [0x94]

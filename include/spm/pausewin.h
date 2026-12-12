@@ -70,10 +70,10 @@ typedef void (PausewinFunc)(struct _PausewinEntry *);
 
 typedef struct _PausewinEntry
 {
-    u16 flags; ///< [0x00]
-    u16 id; ///< [0x02]
-    Vec2 pos; ///< [0x04]
-    f32 width; ///< [0x0C]
+    u16 flags; ///< [0x0]
+    u16 id; ///< [0x2]
+    Vec2 pos; ///< [0x4]
+    f32 width; ///< [0xC]
     f32 height; ///< [0x10]
     Vec2 moveStart; ///< [0x14]
     Vec2 moveDest; ///< [0x1C]
@@ -101,10 +101,10 @@ SIZE_ASSERT(PausewinEntry, 0x78)
 
 typedef struct 
 {
-    u32 num; ///< [0x00]
-    PausewinEntry * entries; ///< [0x04]
-    FileEntry * pauseTpl; ///< [0x08]
-    s32 entriesUsingPauseTpl; ///< [0x0C]
+    u32 num; ///< [0x0]
+    PausewinEntry * entries; ///< [0x4]
+    FileEntry * pauseTpl; ///< [0x8]
+    s32 entriesUsingPauseTpl; ///< [0xC]
     FileEntry * pause2Tpl; ///< [0x10]
     s32 entriesUsingPause2Tpl; ///< [0x14]
     s32 * entryIdQueue; ///< [0x18]
@@ -123,17 +123,17 @@ SIZE_ASSERT(PausewinWork, 0x40)
 
 typedef struct
 {
-    s16 cursorOff; ///< [0x000]
-    u8 unknown_0x2[0x4 - 0x2]; ///< [0x002]
-    s32 entryIds[11]; ///< [0x004]
-    u8 unknown_0x30[0x84 - 0x30]; ///< [0x030]
-    s32 state; ///< [0x084]
-    s32 selectedButton; ///< [0x088]
-    s32 prevSelectedButton; ///< [0x08C]
-    Vec2 cursorMoveDest; ///< [0x090]
-    Vec2 cursorPos; ///< [0x098]
-    s8 submenuEntryIds[10]; ///< [0x0A0]
-    u8 unknown_0xaa[0x164 - 0xaa]; ///< [0x0AA]
+    s16 cursorOff; ///< [0x0]
+    u8 unknown_0x2[0x4 - 0x2]; ///< [0x2]
+    s32 entryIds[11]; ///< [0x4]
+    u8 unknown_0x30[0x84 - 0x30]; ///< [0x30]
+    s32 state; ///< [0x84]
+    s32 selectedButton; ///< [0x88]
+    s32 prevSelectedButton; ///< [0x8C]
+    Vec2 cursorMoveDest; ///< [0x90]
+    Vec2 cursorPos; ///< [0x98]
+    s8 submenuEntryIds[10]; ///< [0xA0]
+    u8 unknown_0xaa[0x164 - 0xaa]; ///< [0xAA]
     s32 submenuSelectedButton; ///< [0x164]
     s32 chapterLevel; ///< [0x168]
     u8 unknown_0x16c[0x184 - 0x16c]; ///< [0x16C]

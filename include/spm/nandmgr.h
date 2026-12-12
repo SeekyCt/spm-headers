@@ -51,9 +51,9 @@ enum NandTask
 
 typedef struct
 {
-    u16 flags; ///< [0x0000]
-    u8 unknown_0x2[0x8 - 0x2]; ///< [0x0002]
-    SpmarioGlobals spmarioGlobals; ///< [0x0008]
+    u16 flags; ///< [0x0]
+    u8 unknown_0x2[0x8 - 0x2]; ///< [0x2]
+    SpmarioGlobals spmarioGlobals; ///< [0x8]
     MarioPouchWork pouch; ///< [0x1B10]
     u8 unknown_0x21b0[0x400]; ///< [0x21B0]
     // Checksums are calculated with checksum set to 0 and checksumNOT set to 0xffff
@@ -74,15 +74,15 @@ SIZE_ASSERT(SaveFile, 0x25b8)
 
 typedef struct
 {
-    u32 flag; ///< [0x000]
-    void * openingBuffer;  ///< [0x004] used by NANDSafeOpenAsync
-    size_t openingBufferSize;  ///< [0x008] 0x4000
-    u8 unknown_0xc[0x10 - 0xc]; ///< [0x00C]
-    SaveFile * saves;  ///< [0x010] array of 4
-    void * tempSaveFile;  ///< [0x014] NAND_TEMP_SAVE_FILE_SIZE bytes
-    char homedir[64]; ///< [0x018]
-    NANDFileInfo fileInfo; ///< [0x058]
-    NANDCommandBlock commandBlock; ///< [0x0E4]
+    u32 flag; ///< [0x0]
+    void * openingBuffer;  ///< [0x4] used by NANDSafeOpenAsync
+    size_t openingBufferSize;  ///< [0x8] 0x4000
+    u8 unknown_0xc[0x10 - 0xc]; ///< [0xC]
+    SaveFile * saves;  ///< [0x10] array of 4
+    void * tempSaveFile;  ///< [0x14] NAND_TEMP_SAVE_FILE_SIZE bytes
+    char homedir[64]; ///< [0x18]
+    NANDFileInfo fileInfo; ///< [0x58]
+    NANDCommandBlock commandBlock; ///< [0xE4]
     NANDBanner * banner; ///< [0x19C]
     u32 bannerSize;  ///< [0x1A0] omits unused iconTextures
     void * tempBanner; ///< [0x1A4]

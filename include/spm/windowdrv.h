@@ -23,14 +23,14 @@ typedef void (WindowFunc)(struct _WindowEntry * entry);
 
 typedef struct _WindowEntry
 {
-    u16 state; ///< [0x00]
+    u16 state; ///< [0x0]
     /*
         1 active
         Others unknown
     */
-    u16 flags; ///< [0x02]
-    u16 priority; ///< [0x04]
-    u8 unknown_0x6[0x8 - 0x6]; ///< [0x06]
+    u16 flags; ///< [0x2]
+    u16 priority; ///< [0x4]
+    u8 unknown_0x6[0x8 - 0x6]; ///< [0x6]
     /*
         0 - normal
         1 - small (used for crowds shouting)
@@ -49,8 +49,8 @@ typedef struct _WindowEntry
         14 - invisible with alternate icon (using in Francis dating)
         15 - alternate selection (used in Francis dating)
     */
-    s32 type; ///< [0x08]
-    Vec2 pos; ///< [0x0C]
+    s32 type; ///< [0x8]
+    Vec2 pos; ///< [0xC]
     Vec2 scale; ///< [0x14]
     u8 unknown_0x1c[0x20 - 0x1c]; ///< [0x1C]
     s64 lastUpdateTime; ///< [0x20]

@@ -45,10 +45,10 @@ SIZE_ASSERT(DoorDesc, 0x58)
 
 typedef struct
 {
-    u32 flags; ///< [0x00]
-    const char * name_l; ///< [0x04]
-    const char * name_r; ///< [0x08]
-    const char * hitName2d; ///< [0x0C]
+    u32 flags; ///< [0x0]
+    const char * name_l; ///< [0x4]
+    const char * name_r; ///< [0x8]
+    const char * hitName2d; ///< [0xC]
     const char * hitName3d; ///< [0x10]
     const char * destMapName; ///< [0x14]
     const char * destDoorName;  ///< [0x18] loading zone; door, pipe, etc.
@@ -58,11 +58,11 @@ SIZE_ASSERT(MapDoorDesc, 0x20)
 
 typedef struct
 {
-    s32 scriptNumber;  ///< [0x00] DokanScriptNum
-    u16 flags; ///< [0x04]
-    u16 _pad_6; ///< [0x06]
-    const char * name; ///< [0x08]
-    const char * mapName; ///< [0x0C]
+    s32 scriptNumber;  ///< [0x0] DokanScriptNum
+    u16 flags; ///< [0x4]
+    u16 _pad_6; ///< [0x6]
+    const char * name; ///< [0x8]
+    const char * mapName; ///< [0xC]
     const char * hitName2d; ///< [0x10]
     const char * hitName3d; ///< [0x14]
     const char * destMapName; ///< [0x19]
@@ -74,11 +74,11 @@ SIZE_ASSERT(DokanDesc, 0x20)
 
 typedef struct
 {
-    u16 flags; ///< [0x000]
-    u8 unknown_0x002[0x004 - 0x002]; ///< [0x002]
-    DoorDesc * doorDescs; ///< [0x004]
-    s32 door_desc_num; ///< [0x008]
-    s32 doorCaseIds[96]; ///< [0x00C]
+    u16 flags; ///< [0x0]
+    u8 unknown_0x002[0x004 - 0x002]; ///< [0x2]
+    DoorDesc * doorDescs; ///< [0x4]
+    s32 door_desc_num; ///< [0x8]
+    s32 doorCaseIds[96]; ///< [0xC]
     u8 unknown_0x18c[0x2d8 - 0x18c]; ///< [0x18C]
     DoorDesc * activeDoorDesc; ///< [0x2D8]
     DokanDesc * dokanDescs; ///< [0x2DC]

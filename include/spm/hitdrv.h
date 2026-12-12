@@ -31,21 +31,21 @@ USING(wii::mtx::Mtx34)
 
 typedef struct _HitObj
 {
-    u16 flags; ///< [0x000]
-    u8 unknown_0x2[0x4 - 0x2]; ///< [0x002]
-    u32 attr;  ///< [0x004] unknown bitflags
-    MapFileJoint * joint; ///< [0x008]
-    Mtx34 jointMtxWithParent; ///< [0x00C]
-    Mtx34 jointMtx; ///< [0x03C]
-    Mtx34 animMtx; ///< [0x06C]
-    Mtx34 unkIdentityMtx; ///< [0x09C]
-    Vec3 position;  ///< [0x0CC]
-    s16 totalTri; ///< [0x0D8]
-    s16 mapEntryIdx; ///< [0x0DA]
-    Unk * tris;  ///< [0x0DC] array of totalTri length
-    u8 unknown_0xe0[0xf0 - 0xe0]; ///< [0x0E0]
-    Vec3 processedPosition; ///< [0x0F0]
-    f32 unkDistance; ///< [0x0FC]
+    u16 flags; ///< [0x0]
+    u8 unknown_0x2[0x4 - 0x2]; ///< [0x2]
+    u32 attr;  ///< [0x4] unknown bitflags
+    MapFileJoint * joint; ///< [0x8]
+    Mtx34 jointMtxWithParent; ///< [0xC]
+    Mtx34 jointMtx; ///< [0x3C]
+    Mtx34 animMtx; ///< [0x6C]
+    Mtx34 unkIdentityMtx; ///< [0x9C]
+    Vec3 position;  ///< [0xCC]
+    s16 totalTri; ///< [0xD8]
+    s16 mapEntryIdx; ///< [0xDA]
+    Unk * tris;  ///< [0xDC] array of totalTri length
+    u8 unknown_0xe0[0xf0 - 0xe0]; ///< [0xE0]
+    Vec3 processedPosition; ///< [0xF0]
+    f32 unkDistance; ///< [0xFC]
     union ///< [0x100]
             {
                 _MobjEntry * mobj;
@@ -60,10 +60,10 @@ SIZE_ASSERT(HitObj, 0x114)
 
 typedef struct
 {
-    u32 singleSided; ///< [0x00]
-    u32 user0;  ///< [0x04] from ttyd, unknown purpose
-    u32 user1;  ///< [0x08] ^
-    Vec3 targetPos; ///< [0x0C]
+    u32 singleSided; ///< [0x0]
+    u32 user0;  ///< [0x4] from ttyd, unknown purpose
+    u32 user1;  ///< [0x8] ^
+    Vec3 targetPos; ///< [0xC]
     Vec3 targetDir; ///< [0x18]
     Vec3 hitPos; ///< [0x24]
     Vec3 hitNormal; ///< [0x30]

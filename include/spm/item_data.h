@@ -12,11 +12,11 @@ CPP_WRAPPER(spm::item_data)
 
 typedef struct
 {
-    const char * itemName; ///< [0x00]
-    s16 iconId; ///< [0x04]
+    const char * itemName; ///< [0x0]
+    s16 iconId; ///< [0x4]
 /* 0x06 */ // padding 0x6-7
-    const char * animPoseName;  ///< [0x08] Used for pixls and cards
-    const char * animName;  ///< [0x0C] Used for pixls and cards
+    const char * animPoseName;  ///< [0x8] Used for pixls and cards
+    const char * animName;  ///< [0xC] Used for pixls and cards
     const char * nameMsg; ///< [0x10]
     const char * descMsg; ///< [0x14]
     u16 buyPrice; ///< [0x18]

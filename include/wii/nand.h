@@ -42,25 +42,25 @@ CPP_WRAPPER(wii::nand)
 
 typedef struct
 {
-    u8 unknown_0x0[0x8c - 0x0]; ///< [0x00]
+    u8 unknown_0x0[0x8c - 0x0]; ///< [0x0]
 } NANDFileInfo;
 SIZE_ASSERT(NANDFileInfo, 0x8c)
 
 typedef struct
 {
-    u32 magic; ///< [0x0000]
-    u32 flags; ///< [0x0004]
-    u16 iconSpeed; ///< [0x0008]
-    u8 unknown_0xa[0x20 - 0xa]; ///< [0x000A]
-    wchar16_t comment[2][32]; ///< [0x0020]
-    u8 bannerTexture[0x6000]; ///< [0x00A0]
+    u32 magic; ///< [0x0]
+    u32 flags; ///< [0x4]
+    u16 iconSpeed; ///< [0x8]
+    u8 unknown_0xa[0x20 - 0xa]; ///< [0xA]
+    wchar16_t comment[2][32]; ///< [0x20]
+    u8 bannerTexture[0x6000]; ///< [0xA0]
     u8 iconTextures[8][0x1200]; ///< [0x60A0]
 } NANDBanner;
 SIZE_ASSERT(NANDBanner, 0xf0a0)
 
 typedef struct
 {
-    u8 unknown_0x0[0xb8 - 0x0]; ///< [0x00]
+    u8 unknown_0x0[0xb8 - 0x0]; ///< [0x0]
 #ifdef SPM_KR0
     u8 unknown_0xb8[0xbc - 0xb8]; ///< [0xB0]
 #endif

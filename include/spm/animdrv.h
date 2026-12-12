@@ -22,10 +22,10 @@ typedef void (AnimPoseDisplayCb)(void * param, s32 animGroupIdx, s32 param_3);
 
 typedef struct
 {
-    u32 dataSize; ///< [0x00]
-    u32 loopCount; ///< [0x04]
-    u32 keyframeCount; ///< [0x08]
-    u32 vertexPositionDeltaCount; ///< [0x0c]
+    u32 dataSize; ///< [0x0]
+    u32 loopCount; ///< [0x4]
+    u32 keyframeCount; ///< [0x8]
+    u32 vertexPositionDeltaCount; ///< [0xc]
     u32 vertexNormalDeltaCount; ///< [0x10]
     u32 textureCoordinateTransformDeltaCount; ///< [0x14]
     u32 visibilityGroupDeltaCount; ///< [0x18]
@@ -45,7 +45,7 @@ SIZE_ASSERT(AnimPoseData_AnimData, 0x5c)
 
 typedef struct
 {
-    char name[60]; ///< [0x00]
+    char name[60]; ///< [0x0]
     AnimPoseData_AnimData * data; ///< [0x3C]
 } AnimPoseData_AnimTableEntry;
 SIZE_ASSERT(AnimPoseData_AnimTableEntry, 0x40)
@@ -55,21 +55,21 @@ SIZE_ASSERT(AnimPoseData_AnimTableEntry, 0x40)
 */
 typedef struct
 {
-    u32 headerSize; ///< [0x000]
-    char modelName[64]; ///< [0x004]
-    char textureName[64]; ///< [0x044]
-    char buildTime[64]; ///< [0x084]
-    u32 flags; ///< [0x0C4]
-    u32 radius; ///< [0x0C8]
-    u32 height; ///< [0x0CC]
-    float bboxMin[3]; ///< [0x0D0]
-    float bboxMax[3]; ///< [0x0DC]
-    u32 shapeCount; ///< [0x0E8]
-    u32 polygonCount; ///< [0x0EC]
-    u32 vertexPositionCount; ///< [0x0F0]
-    u32 vertexPositionIndexCount; ///< [0x0F4]
-    u32 vertexNormalCount; ///< [0x0F8]
-    u32 vertexNormalIndexCount; ///< [0x0FC]
+    u32 headerSize; ///< [0x0]
+    char modelName[64]; ///< [0x4]
+    char textureName[64]; ///< [0x44]
+    char buildTime[64]; ///< [0x84]
+    u32 flags; ///< [0xC4]
+    u32 radius; ///< [0xC8]
+    u32 height; ///< [0xCC]
+    float bboxMin[3]; ///< [0xD0]
+    float bboxMax[3]; ///< [0xDC]
+    u32 shapeCount; ///< [0xE8]
+    u32 polygonCount; ///< [0xEC]
+    u32 vertexPositionCount; ///< [0xF0]
+    u32 vertexPositionIndexCount; ///< [0xF4]
+    u32 vertexNormalCount; ///< [0xF8]
+    u32 vertexNormalIndexCount; ///< [0xFC]
     u32 vertexColorCount; ///< [0x100]
     u32 vertexColorIndexCount; ///< [0x104]
     u32 vertexTextureCoordinate0IndexCount; ///< [0x108]
@@ -119,46 +119,46 @@ SIZE_ASSERT(AnimPoseData, 0x1b0)
 
 typedef struct
 {
-    s32 inUse; ///< [0x00]
-    s32 refCnt; ///< [0x04]
-    FileEntry * file; ///< [0x08]
+    s32 inUse; ///< [0x0]
+    s32 refCnt; ///< [0x4]
+    FileEntry * file; ///< [0x8]
 } TextureGroup;
 SIZE_ASSERT(TextureGroup, 0xc)
 
 typedef struct
 {
-    s32 inUse; ///< [0x00]
-    s32 refCnt; ///< [0x04]
-    FileEntry * file; ///< [0x08]
-    s32 textureGroupId; ///< [0x0C]
+    s32 inUse; ///< [0x0]
+    s32 refCnt; ///< [0x4]
+    FileEntry * file; ///< [0x8]
+    s32 textureGroupId; ///< [0xC]
 } AnimGroup;
 SIZE_ASSERT(AnimGroup, 0x10)
 
 typedef struct
 {
-    u32 flag; ///< [0x000]
-    s32 paperPoseFlag; ///< [0x004] typeFlags
-    Unk paperPoseSharedCnt; ///< [0x008] refCount
-    s32 releaseType; ///< [0x00C]
-    s32 animGroupId; ///< [0x010]
-    Unk curAnimIndex; ///< [0x014]
-    u8 unknown_0x18[0x020 - 0x018]; ///< [0x018]
-    f32 frmCounter; ///< [0x020]
-    u8 unknown_0x24[0x050 - 0x024]; ///< [0x024]
-    Unk * vtxPositions; ///< [0x050]
-    Unk * vtxPositionIndices; ///< [0x054]
-    Unk * vtxNormals; ///< [0x058]
-    Unk * vtxNormalIndices; ///< [0x05C]
-    u8 * visibilityGrps; ///< [0x060]
-    u8 * visibilityGrps2; ///< [0x064]
-    Unk * grpTransformData; ///< [0x068]
-    Unk * bufferNode; ///< [0x06C]
-    Unk * texCoordTransforms; ///< [0x070]
-    u8 unknown_0x74[0x0f0 - 0x074]; ///< [0x074]
-    u32 materialFlag; ///< [0x0F0]
-    u32 flag_f4; ///< [0x0F4]
-    u32 materialLightFlag; ///< [0x0F8]
-    GXColor materialEvtColor; ///< [0x0FC]
+    u32 flag; ///< [0x0]
+    s32 paperPoseFlag; ///< [0x4] typeFlags
+    Unk paperPoseSharedCnt; ///< [0x8] refCount
+    s32 releaseType; ///< [0xC]
+    s32 animGroupId; ///< [0x10]
+    Unk curAnimIndex; ///< [0x14]
+    u8 unknown_0x18[0x020 - 0x018]; ///< [0x18]
+    f32 frmCounter; ///< [0x20]
+    u8 unknown_0x24[0x050 - 0x024]; ///< [0x24]
+    Unk * vtxPositions; ///< [0x50]
+    Unk * vtxPositionIndices; ///< [0x54]
+    Unk * vtxNormals; ///< [0x58]
+    Unk * vtxNormalIndices; ///< [0x5C]
+    u8 * visibilityGrps; ///< [0x60]
+    u8 * visibilityGrps2; ///< [0x64]
+    Unk * grpTransformData; ///< [0x68]
+    Unk * bufferNode; ///< [0x6C]
+    Unk * texCoordTransforms; ///< [0x70]
+    u8 unknown_0x74[0x0f0 - 0x074]; ///< [0x74]
+    u32 materialFlag; ///< [0xF0]
+    u32 flag_f4; ///< [0xF4]
+    u32 materialLightFlag; ///< [0xF8]
+    GXColor materialEvtColor; ///< [0xFC]
     GXColor materialEvtColor2; ///< [0x100]
     GXColor materialAnmColor; ///< [0x104]
     u8 unknown_0xfc[0x188 - 0x108]; ///< [0x108]
@@ -167,13 +167,13 @@ SIZE_ASSERT(AnimPose, 0x188)
 
 typedef struct
 {
-    AnimGroup * animGroups; ///< [0x000]
-    s32 animGroupNum; ///< [0x004]
-    TextureGroup * textureGroups; ///< [0x008]
-    s32 textureGroupNum; ///< [0x00C]
-    AnimPose * animPose; ///< [0x010]
-    s32 animPoseNum; ///< [0x014]
-    u8 unknown_0x18[0x100 - 0x018]; ///< [0x018]
+    AnimGroup * animGroups; ///< [0x0]
+    s32 animGroupNum; ///< [0x4]
+    TextureGroup * textureGroups; ///< [0x8]
+    s32 textureGroupNum; ///< [0xC]
+    AnimPose * animPose; ///< [0x10]
+    s32 animPoseNum; ///< [0x14]
+    u8 unknown_0x18[0x100 - 0x018]; ///< [0x18]
     SmartAllocation * ag2tg; ///< [0x100]
     u8 unknown_0x104[0x110 - 0x104]; ///< [0x104]
 } AnimWork; // Uncertain size

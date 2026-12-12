@@ -26,11 +26,11 @@ typedef void (AcDispFunc)(s8 camId, struct _AcEntry * entry);
 
 typedef struct _AcEntry
 {
-    u16 flags; ///< [0x00]
-    u8 unknown_0x2[0x4 - 0x2]; ///< [0x02]
-    s32 type; ///< [0x04]
-    s32 results; ///< [0x08]
-    void * acDefEntry; ///< [0x0C]
+    u16 flags; ///< [0x0]
+    u8 unknown_0x2[0x4 - 0x2]; ///< [0x2]
+    s32 type; ///< [0x4]
+    s32 results; ///< [0x8]
+    void * acDefEntry; ///< [0xC]
     const char * name; ///< [0x10]
     s32 pausewinEntryId; ///< [0x14]
     s64 startTime; ///< [0x18]
@@ -56,10 +56,10 @@ DECOMP_STATIC(AcWork * acdrv_wp)
 
 typedef struct
 {
-    AcFunc * initFunc; ///< [0x00]
-    AcFunc * mainFunc; ///< [0x04]
-    AcFunc * deleteFunc; ///< [0x08]
-    AcDispFunc * dispFunc; ///< [0x0C]
+    AcFunc * initFunc; ///< [0x0]
+    AcFunc * mainFunc; ///< [0x4]
+    AcFunc * deleteFunc; ///< [0x8]
+    AcDispFunc * dispFunc; ///< [0xC]
     const char * msgName; ///< [0x10]
 } AcDef;
 SIZE_ASSERT(AcDef, 0x14)

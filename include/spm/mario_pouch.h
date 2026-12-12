@@ -29,10 +29,10 @@ SIZE_ASSERT(PouchCharOrPixlInfo, 0x4)
 
 typedef struct
 {
-    s32 characterId; ///< [0x00]
-    s32 score; ///< [0x04]
-    Unk32 unknown_0x8; ///< [0x08]
-    Unk32 unknown_0xc; ///< [0x0C]
+    s32 characterId; ///< [0x0]
+    s32 score; ///< [0x4]
+    Unk32 unknown_0x8; ///< [0x8]
+    Unk32 unknown_0xc; ///< [0xC]
     u8 unknown_0x10; ///< [0x10]
     u8 unknown_0x11[0x18 - 0x11]; ///< [0x11]
 } PouchMinigameScore;
@@ -40,9 +40,9 @@ SIZE_ASSERT(PouchMinigameScore, 0x18)
 
 typedef struct
 {
-    Unk32 unknown_0x0; ///< [0x00]
-    s32 unknown_0x4; ///< [0x04]
-    OSTime unknown_0x8; ///< [0x08]
+    Unk32 unknown_0x0; ///< [0x0]
+    s32 unknown_0x4; ///< [0x4]
+    OSTime unknown_0x8; ///< [0x8]
     Unk32 unknown_0x10; ///< [0x10]
     Unk32 unknown_0x14; ///< [0x14]
     u8 unknown_0x18; ///< [0x18]
@@ -55,19 +55,19 @@ SIZE_ASSERT(PouchUnk, 0x20)
 */
 typedef struct
 {
-    u8 unknown_0x0[0x4 - 0x0];  ///< [0x000] unused?
-    s32 level; ///< [0x004]
-    s32 attack; ///< [0x008]
-    s32 hp; ///< [0x00C]
-    s32 maxHp; ///< [0x010]
-    s32 flipTimer; ///< [0x014]
-    s32 xp; ///< [0x018]
-    s32 coins; ///< [0x01C]
-    u16 keyItem[POUCH_KEY_ITEM_MAX];  ///< [0x020] key items
-    u16 useItem[POUCH_USE_ITEM_MAX];  ///< [0x060] usable items
-    u16 shopItem[POUCH_SHOP_ITEM_MAX];  ///< [0x074] items stored by the player at a shop
-    PouchCharOrPixlInfo characters[POUCH_CHAR_ITEM_MAX]; ///< [0x0B4]
-    PouchCharOrPixlInfo pixls[POUCH_FAIRY_ITEM_MAX]; ///< [0x0C4]
+    u8 unknown_0x0[0x4 - 0x0];  ///< [0x0] unused?
+    s32 level; ///< [0x4]
+    s32 attack; ///< [0x8]
+    s32 hp; ///< [0xC]
+    s32 maxHp; ///< [0x10]
+    s32 flipTimer; ///< [0x14]
+    s32 xp; ///< [0x18]
+    s32 coins; ///< [0x1C]
+    u16 keyItem[POUCH_KEY_ITEM_MAX];  ///< [0x20] key items
+    u16 useItem[POUCH_USE_ITEM_MAX];  ///< [0x60] usable items
+    u16 shopItem[POUCH_SHOP_ITEM_MAX];  ///< [0x74] items stored by the player at a shop
+    PouchCharOrPixlInfo characters[POUCH_CHAR_ITEM_MAX]; ///< [0xB4]
+    PouchCharOrPixlInfo pixls[POUCH_FAIRY_ITEM_MAX]; ///< [0xC4]
     s32 shopPoints; ///< [0x104]
     u32 shopPointRewardsCollected;  ///< [0x108] bit mask, index 1 << i
     u8 catchCards[256];  ///< [0x10C] value is the amount currently owned, index is item id minus the first card item id (282)
@@ -100,8 +100,8 @@ SIZE_ASSERT(MarioPouchWork, 0x6a0)
 
 typedef struct
 {
-    OSTime unknown_0x0; ///< [0x00]
-    OSTime unknown_0x8; ///< [0x08]
+    OSTime unknown_0x0; ///< [0x0]
+    OSTime unknown_0x8; ///< [0x8]
     s32 unknown_0x10; ///< [0x10]
     s32 unknown_0x14; ///< [0x14]
     OSTime unknown_0x18; ///< [0x18]

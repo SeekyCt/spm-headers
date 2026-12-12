@@ -24,20 +24,20 @@ typedef struct
     /*
         See defines above
     */
-    u16 flag0; ///< [0x00]
+    u16 flag0; ///< [0x0]
     /*
         All unknown
     */
-    u8 flag2; ///< [0x02]
+    u8 flag2; ///< [0x2]
     /*
         0x2 is anim changed
         0x1 is run mode changed
         Others unknown
     */
-    u8 flag3; ///< [0x03]
-    u8 unknown_0x4[0x8 - 0x4]; ///< [0x04]
-    s32 animPoseId; ///< [0x08]
-    char curAnimName[4]; ///< [0x0C]
+    u8 flag3; ///< [0x3]
+    u8 unknown_0x4[0x8 - 0x4]; ///< [0x4]
+    s32 animPoseId; ///< [0x8]
+    char curAnimName[4]; ///< [0xC]
     u8 unknown_0x10[0x1c - 0x10]; ///< [0x10]
     GuideAnimChangeHandler * animChangeHandler; ///< [0x1C]
     /*

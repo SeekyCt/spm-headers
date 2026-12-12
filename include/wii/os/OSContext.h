@@ -6,12 +6,12 @@ CPP_WRAPPER(wii::os)
 
 typedef struct
 {
-    u32 gpr[32]; ///< [0x000]
-    u32 cr; ///< [0x080]
-    u32 lr; ///< [0x084]
-    u32 ctr; ///< [0x088]
-    u32 xer; ///< [0x08C]
-    f64 fpr[32]; ///< [0x090]
+    u32 gpr[32]; ///< [0x0]
+    u32 cr; ///< [0x80]
+    u32 lr; ///< [0x84]
+    u32 ctr; ///< [0x88]
+    u32 xer; ///< [0x8C]
+    f64 fpr[32]; ///< [0x90]
     u8 unknown_0x190[0x194 - 0x190]; ///< [0x190]
     u32 fpscr; ///< [0x194]
     u32 srr0; ///< [0x198]

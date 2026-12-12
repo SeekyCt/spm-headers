@@ -481,35 +481,35 @@ typedef enum NPCMoveMode {
 
 typedef struct
 {
-    s32 m_nPoseId; ///< [0x000]
-    char animPoseName[32]; ///< [0x004]
-    u8 unknown_0x24[0x48 - 0x24]; ///< [0x024]
-    NPCTribeAnimDef * tribeAnims; ///< [0x048]
-    u8 unknown_0x4c[0xa0 - 0x4c]; ///< [0x04C]
-    Vec3 scale; ///< [0x0A0]
-    u8 unknown_0xac[0xb8 - 0xac]; ///< [0x0AC]
-    u8 red; ///< [0x0B8]
-    u8 green; ///< [0x0B9]
-    u8 blue; ///< [0x0BA]
-    u8 alpha; ///< [0x0BB]
-    u8 unknown_0xbc[0x254 - 0xbc]; ///< [0x0BC]
+    s32 m_nPoseId; ///< [0x0]
+    char animPoseName[32]; ///< [0x4]
+    u8 unknown_0x24[0x48 - 0x24]; ///< [0x24]
+    NPCTribeAnimDef * tribeAnims; ///< [0x48]
+    u8 unknown_0x4c[0xa0 - 0x4c]; ///< [0x4C]
+    Vec3 scale; ///< [0xA0]
+    u8 unknown_0xac[0xb8 - 0xac]; ///< [0xAC]
+    u8 red; ///< [0xB8]
+    u8 green; ///< [0xB9]
+    u8 blue; ///< [0xBA]
+    u8 alpha; ///< [0xBB]
+    u8 unknown_0xbc[0x254 - 0xbc]; ///< [0xBC]
 } NPCAnim; // unknown size
 SIZE_ASSERT(NPCAnim, 0x254)
 
 typedef struct _NPCPart
 {
-    u16 id; ///< [0x000]
-    s16 mode; ///< [0x002]
-    s32 minimum_damage; ///< [0x004]
-    Vec3 position; ///< [0x008]
-    Vec3 ownerPosLastAnimChange; ///< [0x014]
-    Vec3 positionDelta; ///< [0x020]
-    u32 flag2c; ///< [0x02C]
-    u32 hitFlags; ///< [0x030]
-    u8 unknown_0x34[0x3c - 0x34]; ///< [0x034]
-    Vec3 hitboxScale; ///< [0x03c]
-    u8 unknown_0x48[0x54 - 0x48]; ///< [0x048]
-    NPCAnim m_Anim; ///< [0x054]
+    u16 id; ///< [0x0]
+    s16 mode; ///< [0x2]
+    s32 minimum_damage; ///< [0x4]
+    Vec3 position; ///< [0x8]
+    Vec3 ownerPosLastAnimChange; ///< [0x14]
+    Vec3 positionDelta; ///< [0x20]
+    u32 flag2c; ///< [0x2C]
+    u32 hitFlags; ///< [0x30]
+    u8 unknown_0x34[0x3c - 0x34]; ///< [0x34]
+    Vec3 hitboxScale; ///< [0x3c]
+    u8 unknown_0x48[0x54 - 0x48]; ///< [0x48]
+    NPCAnim m_Anim; ///< [0x54]
     u8 unknown_0x2a8[0x378 - 0x2a8]; ///< [0x2A8]
     s32 attackPower;  ///< [0x378] initialised as 1, changed by onSpawnScript if needed
     u8 unknown_0x37c[0x388 - 0x37c]; ///< [0x37C]
@@ -522,10 +522,10 @@ SIZE_ASSERT(NPCPart, 0x398)
 
 typedef struct
 {
-    u16 id; ///< [0x00]
-    s16 mode; ///< [0x02]
-    s32 minimum_damage; ///< [0x04]
-    Vec3 position; ///< [0x08]
+    u16 id; ///< [0x0]
+    s16 mode; ///< [0x2]
+    s32 minimum_damage; ///< [0x4]
+    Vec3 position; ///< [0x8]
     u32 flag14; ///< [0x14]
     u32 hitFlags; ///< [0x18]
     Vec3 hitboxScale; ///< [0x1C]
@@ -547,11 +547,11 @@ SIZE_ASSERT(NPCDropItem, 0x8)
 
 typedef struct
 {
-    const char * animPoseName; ///< [0x00]
-    NPCTribeAnimDef * animDefs;  ///< [0x04] list terminated by one with id -1
-    s32 catchCardItemId; ///< [0x08]
-    s16 catchCardDefense; ///< [0x0C]
-    s16 height;  ///< [0x0E] y
+    const char * animPoseName; ///< [0x0]
+    NPCTribeAnimDef * animDefs;  ///< [0x4] list terminated by one with id -1
+    s32 catchCardItemId; ///< [0x8]
+    s16 catchCardDefense; ///< [0xC]
+    s16 height;  ///< [0xE] y
     s16 width;  ///< [0x10] x
     s16 length;  ///< [0x12] z
     u8 unknown_0x14[0x18 - 0x14]; ///< [0x14]
@@ -589,20 +589,20 @@ SIZE_ASSERT(NPCTribe, 0x68)
 
 typedef struct _NPCEntry
 {
-    s32 id; ///< [0x000]
-    s32 setupFileIndex;  ///< [0x004] 1-based index, 0 if not spawned from a setup file
+    s32 id; ///< [0x0]
+    s32 setupFileIndex;  ///< [0x4] 1-based index, 0 if not spawned from a setup file
     /*
         0x1 is active
         Others unknown
     */
-    u32 flag8; ///< [0x008]
-    u32 flagC; ///< [0x00C]
-    u32 flag10; ///< [0x010]
-    s32 attackedDamageType;  ///< [0x014] clears after a few frames & copies to below field
-    s32 lastAttackedDamageType; ///< [0x018]
-    u8 unknown_0x1c[0x24 - 0x1c]; ///< [0x01C]
-    char name[32];  ///< [0x024] name of this instance, npc_XXXXXXXX for template-spawned ones where XXXXXXXX is id in hex
-    NPCAnim m_Anim; ///< [0x044]
+    u32 flag8; ///< [0x8]
+    u32 flagC; ///< [0xC]
+    u32 flag10; ///< [0x10]
+    s32 attackedDamageType;  ///< [0x14] clears after a few frames & copies to below field
+    s32 lastAttackedDamageType; ///< [0x18]
+    u8 unknown_0x1c[0x24 - 0x1c]; ///< [0x1C]
+    char name[32];  ///< [0x24] name of this instance, npc_XXXXXXXX for template-spawned ones where XXXXXXXX is id in hex
+    NPCAnim m_Anim; ///< [0x44]
     s32 cameraId; ///< [0x298]
     s32 offscreenId; ///< [0x29C]
     Vec3 position; ///< [0x2A0]
@@ -686,13 +686,13 @@ typedef struct
     /*
         0x1 is freeze all NPCs
     */
-    u32 flag; ///< [0x000]
-    s32 num; ///< [0x004]
-    NPCEntry * entries; ///< [0x008]
-    u8 unknown_0xc[0x14 - 0xc]; ///< [0x00C]
-    s32 nextTemplateNpcId; ///< [0x014]
-    Unk * setupFile;  ///< [0x018] always updated to be v6 on load
-    u8 unknown_0x1c[0x728 - 0x1c]; ///< [0x01C]
+    u32 flag; ///< [0x0]
+    s32 num; ///< [0x4]
+    NPCEntry * entries; ///< [0x8]
+    u8 unknown_0xc[0x14 - 0xc]; ///< [0xC]
+    s32 nextTemplateNpcId; ///< [0x14]
+    Unk * setupFile;  ///< [0x18] always updated to be v6 on load
+    u8 unknown_0x1c[0x728 - 0x1c]; ///< [0x1C]
     u8 unknown_0x728[0x400]; ///< [0x728]
     u8 unknown_0xb28[0xb48 - 0xb28]; ///< [0xB28]
 } NPCWork;
@@ -712,13 +712,13 @@ SIZE_ASSERT(NPCEntryUnkDef, 0x8)
 
 typedef struct
 {
-    u8 unknown_0x0; ///< [0x00]
-    u8 unknown_0x1; ///< [0x01]
-    u8 unknown_0x2; ///< [0x02]
-    u8 unknown_0x3; ///< [0x03]
-    s32 instanceId;  ///< [0x04] left blank to be copied from SetupEnemy
-    u32 unknown_0x8; ///< [0x08]
-    EnemyCanSpawnFunction * canSpawnFunction; ///< [0x0C]
+    u8 unknown_0x0; ///< [0x0]
+    u8 unknown_0x1; ///< [0x1]
+    u8 unknown_0x2; ///< [0x2]
+    u8 unknown_0x3; ///< [0x3]
+    s32 instanceId;  ///< [0x4] left blank to be copied from SetupEnemy
+    u32 unknown_0x8; ///< [0x8]
+    EnemyCanSpawnFunction * canSpawnFunction; ///< [0xC]
     u8 unknown_0x10[0x14 - 0x10]; ///< [0x10]
     s32 tribeId; ///< [0x14]
     const char * instanceName;  ///< [0x18] overrides instanceName of NPC spawned if not null
@@ -745,10 +745,10 @@ extern NPCEnemyTemplate npcEnemyTemplates[NPCTEMPLATE_MAX];
 
 typedef struct
 {
-    u8 unknown_0x00[0x04 - 0x00]; ///< [0x00]
-    NPCEntry * npcDealingDamage; ///< [0x04]
-    u32 collisionDefenseType; ///< [0x08]
-    NPCEntry * npcTakingDamage; ///< [0x0C]
+    u8 unknown_0x00[0x04 - 0x00]; ///< [0x0]
+    NPCEntry * npcDealingDamage; ///< [0x4]
+    u32 collisionDefenseType; ///< [0x8]
+    NPCEntry * npcTakingDamage; ///< [0xC]
     u8 unknown_0x10[0x80 - 0x10]; ///< [0x10]
 } NPCCollide;
 SIZE_ASSERT(NPCCollide, 0x80)

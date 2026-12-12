@@ -47,32 +47,32 @@ typedef s32 EvtVar;
 
 typedef struct _EvtEntry
 {
-    OSTime lifetime;  ///< [0x000] Time this script has been running & not paused
-    u8 flags;  ///< [0x008] Bit flags, see defines above
-    u8 curDataLength;  ///< [0x009] Number of pieces of data (4 bytes each) belonging to the current instruction
-    u8 curOpcode;  ///< [0x00A] Opcode of the current instruction
-    u8 priority;  ///< [0x00B] Priority for script to run (higher value -> earlier)
-    u8 type;  ///< [0x00C] Type mask for stopping/starting
-    s8 blocked;  ///< [0x00D] Keep re-exucuting the current instruction if true (decomp doesn't match as bool)
-    s8 doWhileDepth;  ///< [0x00E] Number of do-while loops the current instruction is nested into
-    s8 switchDepth;  ///< [0x00F] Number of switches the current instruction is nested into
-    EvtScriptCode * pCurInstruction;  ///< [0x010] Current instruction being executed
-    EvtScriptCode * pCurData;  ///< [0x014] Args for the current instruction being executed
-    s8 labelIds[MAX_EVT_JMPTBL];  ///< [0x018] Each correspond to an address in the jump table
-    EvtScriptCode * jumptable[MAX_EVT_JMPTBL];  ///< [0x028] Addresses for each label
-    struct _EvtEntry * parent;  ///< [0x068] Script that started this one as a child
-    struct _EvtEntry * childEntry;  ///< [0x06C] Script started by this one, pausing this until it's finished
-    struct _EvtEntry * brotherEntry;  ///< [0x070] Script started by this one which will be stopped if this one is
+    OSTime lifetime;  ///< [0x0] Time this script has been running & not paused
+    u8 flags;  ///< [0x8] Bit flags, see defines above
+    u8 curDataLength;  ///< [0x9] Number of pieces of data (4 bytes each) belonging to the current instruction
+    u8 curOpcode;  ///< [0xA] Opcode of the current instruction
+    u8 priority;  ///< [0xB] Priority for script to run (higher value -> earlier)
+    u8 type;  ///< [0xC] Type mask for stopping/starting
+    s8 blocked;  ///< [0xD] Keep re-exucuting the current instruction if true (decomp doesn't match as bool)
+    s8 doWhileDepth;  ///< [0xE] Number of do-while loops the current instruction is nested into
+    s8 switchDepth;  ///< [0xF] Number of switches the current instruction is nested into
+    EvtScriptCode * pCurInstruction;  ///< [0x10] Current instruction being executed
+    EvtScriptCode * pCurData;  ///< [0x14] Args for the current instruction being executed
+    s8 labelIds[MAX_EVT_JMPTBL];  ///< [0x18] Each correspond to an address in the jump table
+    EvtScriptCode * jumptable[MAX_EVT_JMPTBL];  ///< [0x28] Addresses for each label
+    struct _EvtEntry * parent;  ///< [0x68] Script that started this one as a child
+    struct _EvtEntry * childEntry;  ///< [0x6C] Script started by this one, pausing this until it's finished
+    struct _EvtEntry * brotherEntry;  ///< [0x70] Script started by this one which will be stopped if this one is
     union
             {
                 s32 tempS[8];
                 u32 tempU[8];
                 f32 tempF[8];
-            }; ///< [0x074] Temp values with meanings varying by instruction / user func
-    UserFunc * userFunc;  ///< [0x094] Function set & called by the user_func opcode
-    s32 lw[16];  ///< [0x098] Local Work variables
-    u32 lf[3];  ///< [0x0D8] Local Flag variables
-    EvtScriptCode * doWhileStartPtrs[8];  ///< [0x0E4] Pointer to do opcodes for active while loops
+            }; ///< [0x74] Temp values with meanings varying by instruction / user func
+    UserFunc * userFunc;  ///< [0x94] Function set & called by the user_func opcode
+    s32 lw[16];  ///< [0x98] Local Work variables
+    u32 lf[3];  ///< [0xD8] Local Flag variables
+    EvtScriptCode * doWhileStartPtrs[8];  ///< [0xE4] Pointer to do opcodes for active while loops
     s32 doWhileCounters[8];  ///< [0x104] Counters for active while loops
     s8 switchStates[8];  ///< [0x124] Sates of active switch statements
     s32 switchValues[8];  ///< [0x12C] Values passed into active switch statements
@@ -106,8 +106,8 @@ SIZE_ASSERT(EvtEntry, 0x1a8)
 
 typedef struct
 {
-    s32 entryCount;  ///< [0x00] Number of EvtEntry structs in the entries array
-    s32 gw[32];  ///< [0x04] Global Work variables
+    s32 entryCount;  ///< [0x0] Number of EvtEntry structs in the entries array
+    s32 gw[32];  ///< [0x4] Global Work variables
     u32 gf[3];  ///< [0x84] Global Flag variables
     EvtEntry * entries;  ///< [0x90] Entry array
 /* 0x94 */ // Alignment padding 0x94-97

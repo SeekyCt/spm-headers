@@ -23,9 +23,9 @@ typedef void (DVDCBCallback)(s32 code, struct _DVDCommandBlock * block);
 
 typedef struct _DVDCommandBlock
 {
-    u8 unknown_0x0[0x8 - 0x0]; ///< [0x00]
-    s32 command; ///< [0x08]
-    s32 state; ///< [0x0C]
+    u8 unknown_0x0[0x8 - 0x0]; ///< [0x0]
+    s32 command; ///< [0x8]
+    s32 state; ///< [0xC]
     u32 offset; ///< [0x10]
     u8 unknown_0x14[0x28 - 0x14]; ///< [0x14]
     DVDCBCallback * callback; ///< [0x28]
@@ -35,7 +35,7 @@ SIZE_ASSERT(DVDCommandBlock, 0x30)
 
 typedef struct _DVDFileInfo
 {
-    DVDCommandBlock commandBlock; ///< [0x00]
+    DVDCommandBlock commandBlock; ///< [0x0]
     u32 startAddr; ///< [0x30]
     u32 length; ///< [0x34]
     u8 unknown_0x38[0x3c - 0x38]; ///< [0x38]

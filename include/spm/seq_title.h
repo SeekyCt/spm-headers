@@ -38,10 +38,10 @@ USING(wii::mem::MEMHeapHandle)
 
 typedef struct
 {
-    s32 openingReplayTimer; ///< [0x00]
-    u32 unknown_0x4;  ///< [0x04] unused?
-    void * arc; ///< [0x08]
-    void * heap; ///< [0x0C]
+    s32 openingReplayTimer; ///< [0x0]
+    u32 unknown_0x4;  ///< [0x4] unused?
+    void * arc; ///< [0x8]
+    void * heap; ///< [0xC]
     u32 heapSize; ///< [0x10]
     MEMHeapHandle heapHandle; ///< [0x14]
     MEMAllocator allocator; ///< [0x18]

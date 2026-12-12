@@ -474,8 +474,8 @@ SIZE_ASSERT(WiconEntryStage, 0x4)
 
 typedef struct
 {
-    u32 flags; ///< [0x00]
-    Vec3 position; ///< [0x04]
+    u32 flags; ///< [0x0]
+    Vec3 position; ///< [0x4]
     f32 scale; ///< [0x10]
     Vec3 rotation; ///< [0x14]
     GXColor colour; ///< [0x20]
@@ -495,10 +495,10 @@ SIZE_ASSERT(IconEntry, 0x4c)
 
 typedef struct
 {
-    s32 num;  ///< [0x00] 0x100
-    IconEntry * entries;  ///< [0x04] array of num
-    FileEntry * wiconTpl;  ///< [0x08] wicon.tpl from dvd root
-    FileEntry * wiconBin;  ///< [0x0C] wicon.bin from dvd root
+    s32 num;  ///< [0x0] 0x100
+    IconEntry * entries;  ///< [0x4] array of num
+    FileEntry * wiconTpl;  ///< [0x8] wicon.tpl from dvd root
+    FileEntry * wiconBin;  ///< [0xC] wicon.bin from dvd root
 } IconWork;
 SIZE_ASSERT(IconWork, 0x10)
 

@@ -22,7 +22,7 @@ CPP_WRAPPER(spm::item_data)
 
 enum ItemType
 {
-    ITEM_ID_NULL, ///< [0x000]
+    ITEM_ID_NULL, ///< [0x0]
 
     // In-world items
     ITEM_ID_WORLD_COIN,

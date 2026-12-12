@@ -32,16 +32,16 @@ typedef struct _FairyEntry
         1 is hide & disable all fairies
         Others unknown
     */
-    u16 flag0; ///< [0x00]
+    u16 flag0; ///< [0x0]
     /*
         2 is anim changed
         1 is run mode changed
         Others unknown
     */
-    u16 flag2; ///< [0x02]
-    s32 itemId;  ///< [0x04] 0 for extra entries
-    u8 unknown_0x8[0xc - 0x8]; ///< [0x08]
-    s32 animPoseId; ///< [0x0C]
+    u16 flag2; ///< [0x2]
+    s32 itemId;  ///< [0x4] 0 for extra entries
+    u8 unknown_0x8[0xc - 0x8]; ///< [0x8]
+    s32 animPoseId; ///< [0xC]
     const char * curAnimName; ///< [0x10]
     FairyAnimChangeHandler * animChangeHandler; ///< [0x14]
     GXColor materialEvtColor; ///< [0x18]
@@ -60,8 +60,8 @@ SIZE_ASSERT(FairyEntry, 0xd0)
 
 typedef struct
 {
-    u32 flags; ///< [0x000]
-    FairyEntry entries[4]; ///< [0x004]
+    u32 flags; ///< [0x0]
+    FairyEntry entries[4]; ///< [0x4]
     s32 max;  ///< [0x344] 4
     s32 num; ///< [0x348]
     s32 numExtra; ///< [0x34C]

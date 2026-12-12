@@ -17,7 +17,7 @@ USING(wii::tpl::TPLHeader)
 
 typedef struct
 {
-    u8 unknown_0x0[0x10 - 0x0]; ///< [0x00]
+    u8 unknown_0x0[0x10 - 0x0]; ///< [0x0]
     TPLHeader * healthAndSafetyTPL; ///< [0x10]
     TPLHeader * holdSidewaysTPL; ///< [0x14]
     EvtEntry * nandCheckEvtEntry; ///< [0x18]

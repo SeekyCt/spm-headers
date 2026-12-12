@@ -53,10 +53,10 @@ typedef void (FilemgrCallback)(struct _FileEntry * entry);
 
 typedef struct _FileEntry
 {
-    u8 state; ///< [0x00]
-    s8 fileType; ///< [0x01]
-    s16 touchCnt; ///< [0x02]
-    u8 unknown_0x4[0x20 - 0x4]; ///< [0x04]
+    u8 state; ///< [0x0]
+    s8 fileType; ///< [0x1]
+    s16 touchCnt; ///< [0x2]
+    u8 unknown_0x4[0x20 - 0x4]; ///< [0x4]
     char path[64];  ///< [0x20] size is uncertain
     u8 unknown_0x60[0xa0 - 0x60]; ///< [0x60]
     u32 length; ///< [0xA0]
@@ -69,10 +69,10 @@ SIZE_ASSERT(FileEntry, 0xb4)
 
 typedef struct
 {
-    FileEntry * entries;  ///< [0x00] array of 1024 (FILE_ENTRY_MAX)
-    FileEntry * allocatedStart;  ///< [0x04] first item in the allocated linked list
-    FileEntry * allocatedEnd;  ///< [0x08] last item in the allocated linked list
-    FileEntry * freeStart;  ///< [0x0C] first item in the free linked list
+    FileEntry * entries;  ///< [0x0] array of 1024 (FILE_ENTRY_MAX)
+    FileEntry * allocatedStart;  ///< [0x4] first item in the allocated linked list
+    FileEntry * allocatedEnd;  ///< [0x8] last item in the allocated linked list
+    FileEntry * freeStart;  ///< [0xC] first item in the free linked list
     FileEntry * freeEnd;  ///< [0x10] last item in the allocated linked list
 } FileWork;
 SIZE_ASSERT(FileWork, 0x14)

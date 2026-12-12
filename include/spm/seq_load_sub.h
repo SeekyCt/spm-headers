@@ -26,20 +26,20 @@ USING(wii::mtx::Vec2)
 
 
 typedef struct {
-    u8 nextSelLeft; ///< [0x00]
-    u8 nextSelRight; ///< [0x01]
-    u8 nextSelUp; ///< [0x02]
-    u8 nextSelDown; ///< [0x03]
-    s32 bgColIdx; ///< [0x04]
-    Vec2 cursorPos; ///< [0x08]
+    u8 nextSelLeft; ///< [0x0]
+    u8 nextSelRight; ///< [0x1]
+    u8 nextSelUp; ///< [0x2]
+    u8 nextSelDown; ///< [0x3]
+    s32 bgColIdx; ///< [0x4]
+    Vec2 cursorPos; ///< [0x8]
 } SeqLoadButtonDef;
 SIZE_ASSERT(SeqLoadButtonDef, 0x10)
 
 typedef struct {
-    u32 flags; ///< [0x00]
-    u32 state; ///< [0x04]
-    FileEntry * fileselTpl; ///< [0x08]
-    s32 curSelection;  ///< [0x0C] 0-3 savefiles, 4-6 erase/copy/back
+    u32 flags; ///< [0x0]
+    u32 state; ///< [0x4]
+    FileEntry * fileselTpl; ///< [0x8]
+    s32 curSelection;  ///< [0xC] 0-3 savefiles, 4-6 erase/copy/back
     s32 colorIntplProgress; ///< [0x10]
     s32 prevSelection;  ///< [0x14] Never used ingame, but definitely written to
     Vec2 destCursorPos; ///< [0x18]

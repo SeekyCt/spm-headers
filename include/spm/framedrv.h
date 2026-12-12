@@ -49,44 +49,44 @@ SIZE_ASSERT(FrameWireSub, 0x14)
 
 typedef struct
 {
-    u16 flags;  ///< [0x000] see defines above
-    u16 type;  ///< [0x002] FrameType
-    char instanceName[16]; ///< [0x004]
-    s32 animPoseId; ///< [0x014]
-    char animPoseName[32]; ///< [0x018]
-    char animDef[32]; ///< [0x038]
-    Vec2 screenPos;  ///< [0x058] origin @ center of screen
-    Vec2 size;  ///< [0x060] (length, height)
-    Vec2 destScreenPos; ///< [0x068]
-    Vec2 destSize; ///< [0x070]
-    Vec2i lineScissorScreenPos;  ///< [0x078] origin @ top-left corner of screen
-    Vec2i lineScissorDestSize; ///< [0x080]
-    s32 drawState;  ///< [0x088] functionality depends on frame type
-    s32 drawIntplProgress; ///< [0x08C]
-    u32 unused_0x90; ///< [0x090]
-    GXColor color; ///< [0x094]
-    s32 cursorAlpha; ///< [0x098]
-    s32 lineWidth; ///< [0x09C]
-    s32 offscreenId; ///< [0x0A0]
-    char offscreenName[16]; ///< [0x0A4]
-    void * offscreenCb;  ///< [0x0B4] initiates offscreen ID @ relevant drivers & clears them
-    Vec3 rotation; ///< [0x0B8]
-    Vec3 evtWorldPos; ///< [0x0C4]
-    Vec3 wireWorldPos; ///< [0x0D0]
-    f32 wireDrawScale; ///< [0x0DC]
-    s32 wireLineWidth; ///< [0x0E0]
-    GXColor wireColor; ///< [0x0E4]
-    f32 drawSpeed; ///< [0x0E8]
-    Vec3 wireDrawRotation; ///< [0x0EC]
-    CameraId wireCamId; ///< [0x0F8]
-    FrameWireSub * wireSubs[1];  ///< [0x0FC] pointer to a VLA of size wireSubCount
+    u16 flags;  ///< [0x0] see defines above
+    u16 type;  ///< [0x2] FrameType
+    char instanceName[16]; ///< [0x4]
+    s32 animPoseId; ///< [0x14]
+    char animPoseName[32]; ///< [0x18]
+    char animDef[32]; ///< [0x38]
+    Vec2 screenPos;  ///< [0x58] origin @ center of screen
+    Vec2 size;  ///< [0x60] (length, height)
+    Vec2 destScreenPos; ///< [0x68]
+    Vec2 destSize; ///< [0x70]
+    Vec2i lineScissorScreenPos;  ///< [0x78] origin @ top-left corner of screen
+    Vec2i lineScissorDestSize; ///< [0x80]
+    s32 drawState;  ///< [0x88] functionality depends on frame type
+    s32 drawIntplProgress; ///< [0x8C]
+    u32 unused_0x90; ///< [0x90]
+    GXColor color; ///< [0x94]
+    s32 cursorAlpha; ///< [0x98]
+    s32 lineWidth; ///< [0x9C]
+    s32 offscreenId; ///< [0xA0]
+    char offscreenName[16]; ///< [0xA4]
+    void * offscreenCb;  ///< [0xB4] initiates offscreen ID @ relevant drivers & clears them
+    Vec3 rotation; ///< [0xB8]
+    Vec3 evtWorldPos; ///< [0xC4]
+    Vec3 wireWorldPos; ///< [0xD0]
+    f32 wireDrawScale; ///< [0xDC]
+    s32 wireLineWidth; ///< [0xE0]
+    GXColor wireColor; ///< [0xE4]
+    f32 drawSpeed; ///< [0xE8]
+    Vec3 wireDrawRotation; ///< [0xEC]
+    CameraId wireCamId; ///< [0xF8]
+    FrameWireSub * wireSubs[1];  ///< [0xFC] pointer to a VLA of size wireSubCount
     s32 wireSubCount; ///< [0x100]
 } FrameEntry;
 SIZE_ASSERT(FrameEntry, 0x104)
 
 typedef struct
 {
-    u8 unknown_0x00[0x34 - 0x00]; ///< [0x00]
+    u8 unknown_0x00[0x34 - 0x00]; ///< [0x0]
 } SpinDeviceWork;
 SIZE_ASSERT(SpinDeviceWork, 0x34)
 

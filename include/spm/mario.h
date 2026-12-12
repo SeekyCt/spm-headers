@@ -34,10 +34,10 @@ enum PlayerCharacter
 
 typedef struct
 {
-    f32 jumpFallPhase; ///< [0x00]
-    f32 maxJumpFallPhase; ///< [0x04]
-    f32 speedY; ///< [0x08]
-    f32 initJumpSpeed; ///< [0x0C]
+    f32 jumpFallPhase; ///< [0x0]
+    f32 maxJumpFallPhase; ///< [0x4]
+    f32 speedY; ///< [0x8]
+    f32 initJumpSpeed; ///< [0xC]
     f32 jumpAccel; ///< [0x10]
     f32 param_3; ///< [0x14]
     f32 param_4; ///< [0x18]
@@ -73,12 +73,12 @@ typedef struct _MarioFairy
         0x1 active
         Others unknown
     */
-    u16 flags; ///< [0x00]
-    u8 id; ///< [0x02]
-    u8 slotId;  ///< [0x03] index in MarioWork's array this is stored at
-    void * data; ///< [0x04]
-    MarioFairyFlagDeleteFunc * flagDeleteFunc; ///< [0x08]
-    MarioFairyDeleteFunc * deleteFunc; ///< [0x0C]
+    u16 flags; ///< [0x0]
+    u8 id; ///< [0x2]
+    u8 slotId;  ///< [0x3] index in MarioWork's array this is stored at
+    void * data; ///< [0x4]
+    MarioFairyFlagDeleteFunc * flagDeleteFunc; ///< [0x8]
+    MarioFairyDeleteFunc * deleteFunc; ///< [0xC]
     MarioFairyMainFunc * mainFunc; ///< [0x10]
     struct _MarioFairy * next; ///< [0x14]
     struct _MarioFairy * prev; ///< [0x18]
@@ -112,10 +112,10 @@ typedef struct _MarioStatus
         0x1 active
         Others unknown
     */
-    u32 flags; ///< [0x00]
-    u32 type;  ///< [0x04] same values as MarioWork.statusFlags
-    f32 timer;  ///< [0x08] time remaining, counts down to 0 in increments of marioSpeedScale
-    void * userWork; ///< [0x0C]
+    u32 flags; ///< [0x0]
+    u32 type;  ///< [0x4] same values as MarioWork.statusFlags
+    f32 timer;  ///< [0x8] time remaining, counts down to 0 in increments of marioSpeedScale
+    void * userWork; ///< [0xC]
     MarioStatusMainFunc * mainFunc; ///< [0x10]
     MarioStatusDeleteFunc * deleteFunc; ///< [0x14]
     MarioStatusMapChangeFunc * mapChangeFunc; ///< [0x18]
@@ -290,22 +290,22 @@ typedef struct
         0x2 ctrl off
         Others unknown
     */
-    u32 flags; ///< [0x0000]
+    u32 flags; ///< [0x0]
     /*
         More general flags, see defines above
     */
-    u32 miscFlags; ///< [0x0004]
+    u32 miscFlags; ///< [0x4]
     /*
         Disp flags, see defines above
     */
-    u32 dispFlags; ///< [0x0008]
+    u32 dispFlags; ///< [0x8]
     /*
         Trig flags
         0x40000000 blocks clear_hitobj_ride
         0x1000 pose changed
         0x1 motion id changed
     */
-    u32 trigFlags; ///< [0x000C]
+    u32 trigFlags; ///< [0xC]
     /*
         Status flags
         0x8000 ghost shroom
@@ -326,7 +326,7 @@ typedef struct
         0x1 poison
         Others unused
     */
-    u32 statusFlags; ///< [0x0010]
+    u32 statusFlags; ///< [0x10]
     /*
         Effect flags
         0x8 slow flower trail
@@ -334,91 +334,91 @@ typedef struct
         0x2 stylish trail
         Others unknown
     */
-    u8 effectFlags; ///< [0x0014]
-    u8 unknown_0x15[0x1c - 0x15]; ///< [0x0015]
-    const char * curPoseName;  ///< [0x001C] current animation name
-    const char * paperPoseName; ///< [0x0020]
-    s16 poseTime;  ///< [0x0024] time in current animation
-    u8 unknown_0x26[0x28 - 0x26]; ///< [0x0026]
-    MarioAnimChangeHandler * animChangeHandler; ///< [0x0028]
-    u16 motionId;  ///< [0x002C] see enum above
-    u16 prevMotionId;  ///< [0x002E] see enum above
-    u8 unknown_0x30[0x34 - 0x30]; ///< [0x0030]
-    u8 ctrl; ///< [0x0034] freeze the player when > 0 (for cutscenes, talking, etc)
-    u8 keyOff; ///< [0x0035]
-    u8 unknown_0x36[0x38 - 0x36]; ///< [0x0036]
-    s8 character;  ///< [0x0038] see enum above
-    u8 unknown_0x39[0x3b - 0x39]; ///< [0x0039]
-    u8 wallTimer; ///< [0x003B]
-    s32 subMotionId;  ///< [0x003C] values vary by motion id
-    u8 unknown_0x40[0x44 - 0x40]; ///< [0x0040]
-    f32 motTime; ///< [0x0044]
-    f32 invincibilityTimer; ///< [0x0048]
-    u8 unknown_0x4c[0x50 - 0x4c]; ///< [0x004C]
-    f32 airTimer;  ///< [0x0050] time in air
-    f32 jumpPeakAirTime;  ///< [0x0054] value of airTimer when reaching top of jump
-    u8 unknown_0x58[0x5c - 0x58]; ///< [0x0058]
-    Vec3 position; ///< [0x005C]
-    u8 unknown_0x68[0x8c - 0x68]; ///< [0x0068]
-    Vec3 modelTranslation; ///< [0x008C]
-    u8 unknown_0x98[0xa4 - 0x98]; ///< [0x0098]
-    Vec3 pivotPoint; ///< [0x00A4]
-    Vec3 axisRotation; ///< [0x00B0]
-    Vec3 scale; ///< [0x00BC]
-    u8 unknown_0xc8[0xf8 - 0xc8]; ///< [0x00C8]
-    Vec3 lastJumpStartEndPos;  ///< [0x00F8] last position before a jump state occurs & upon landing, updates in mot_stay and jump init
-    Vec3 lastFallPeakPos;  ///< [0x0104] last position before beginning to fall
-    u8 unknown_0x104[0x120 - 0x110]; ///< [0x0110]
-    s32 camId; ///< [0x0120]
-    u8 unknown_0x124[0x128 - 0x124]; ///< [0x0124]
-    Vec3i framebufferPos; ///< [0x0128]
-    u8 unknown_0x134[0x148 - 0x134]; ///< [0x0134]
-    f32 xzSpeed;  ///< [0x0148] current horizontal speed
-    f32 walkSpeed;  ///< [0x014C] base walk speed
-    f32 dashSpeed;  ///< [0x0150] base dash speed
-    f32 unknown_0x154; ///< [0x0154]
-    f32 swimSpeed;  ///< [0x0158] base swim speed
-    f32 unknown_0x15C; ///< [0x015C]
-    f32 lastGroundSpeed;  ///< [0x0160] xzSpeed when last on ground
-    u8 unknown_0x164[0x168 - 0x164]; ///< [0x0164]
-    f32 stickLateralMagnitude; ///< [0x0168]
-    u8 unknown_0x16c[0x174 - 0x16c]; ///< [0x016C]
-    f32 directionWorld;  ///< [0x0174] degrees
-    f32 directionView;  ///< [0x0178] degrees
-    u8 unknown_0x17c[0x180 - 0x17c]; ///< [0x017C]
-    f32 dispDirectionCurrent;  ///< [0x0180] rotation of the player's model about y axis, degrees
-    f32 dispDirectionTarget;  ///< [0x0184] dispDirectionCurrent transitions to this target value
-    u8 unknown_0x188[0x194 - 0x188]; ///< [0x0188]
-    f32 hitboxWidth; ///< [0x0194]
-    f32 hitboxHeight; ///< [0x0198]
-    f32 baseHitboxWidth; ///< [0x019C]
-    f32 baseHitboxHeight; ///< [0x01A0]
-    u8 unknown_0x1a4[0x1b4 - 0x1a4]; ///< [0x01A4]
-    f32 targetMovingAngle; ///< [0x01B4]
-    u8 unknown_0x1b8[0x1bc - 0x1b8]; ///< [0x01B8]
-    HitObj * hitObjBalloon;  ///< [0x01BC] Wall touching & interactable
-    HitObj * hitObjInteract;  ///< [0x01C0] Wall touching
-    HitObj * hitObjRide;  ///< [0x01C4] Floor standing on
-    HitObj * hitObjJumpFrom;  ///< [0x01C8] Floor last jumped from
-    HitObj * hitObjPush;  ///< [0x01CC] Wall running into
-    HitObj * hitObjWall;  ///< [0x01D0] Wall walking into
-    HitObj * hitObjHead;  ///< [0x01D4] Ceiling being touched
-    HitObj * hitObjUnder;  ///< [0x01D8] Floor directly under
-    HitObj * hitObjShadow;  ///< [0x01DC] Floor under where player shadow displays
-    HitObj * hitObjHammeredWall;  ///< [0x01E0] set for 1 frame and then clears
-    HitObj * hitObjLastHammeredWall;  ///< [0x01E4] Last hammered wall
-    HitObj * hitObjHammeredFloor;  ///< [0x01E8] Updates for 1 frame during hammer action on a floor and then clears, value taken directly from below
-    HitObj * hitObjLastHammeredFloor;  ///< [0x01EC] Updates only when cudge is used (?)
-    HitObj * unused_0x1f0;  ///< [0x01F0] Likely an unused hitobj
-    HitObj * hitObjWallFront2D;  ///< [0x01F4] 2D wall in front of player
-    HitObj * hitObjWallBack2D;  ///< [0x01F8] 2D wall behind player
+    u8 effectFlags; ///< [0x14]
+    u8 unknown_0x15[0x1c - 0x15]; ///< [0x15]
+    const char * curPoseName;  ///< [0x1C] current animation name
+    const char * paperPoseName; ///< [0x20]
+    s16 poseTime;  ///< [0x24] time in current animation
+    u8 unknown_0x26[0x28 - 0x26]; ///< [0x26]
+    MarioAnimChangeHandler * animChangeHandler; ///< [0x28]
+    u16 motionId;  ///< [0x2C] see enum above
+    u16 prevMotionId;  ///< [0x2E] see enum above
+    u8 unknown_0x30[0x34 - 0x30]; ///< [0x30]
+    u8 ctrl; ///< [0x34] freeze the player when > 0 (for cutscenes, talking, etc)
+    u8 keyOff; ///< [0x35]
+    u8 unknown_0x36[0x38 - 0x36]; ///< [0x36]
+    s8 character;  ///< [0x38] see enum above
+    u8 unknown_0x39[0x3b - 0x39]; ///< [0x39]
+    u8 wallTimer; ///< [0x3B]
+    s32 subMotionId;  ///< [0x3C] values vary by motion id
+    u8 unknown_0x40[0x44 - 0x40]; ///< [0x40]
+    f32 motTime; ///< [0x44]
+    f32 invincibilityTimer; ///< [0x48]
+    u8 unknown_0x4c[0x50 - 0x4c]; ///< [0x4C]
+    f32 airTimer;  ///< [0x50] time in air
+    f32 jumpPeakAirTime;  ///< [0x54] value of airTimer when reaching top of jump
+    u8 unknown_0x58[0x5c - 0x58]; ///< [0x58]
+    Vec3 position; ///< [0x5C]
+    u8 unknown_0x68[0x8c - 0x68]; ///< [0x68]
+    Vec3 modelTranslation; ///< [0x8C]
+    u8 unknown_0x98[0xa4 - 0x98]; ///< [0x98]
+    Vec3 pivotPoint; ///< [0xA4]
+    Vec3 axisRotation; ///< [0xB0]
+    Vec3 scale; ///< [0xBC]
+    u8 unknown_0xc8[0xf8 - 0xc8]; ///< [0xC8]
+    Vec3 lastJumpStartEndPos;  ///< [0xF8] last position before a jump state occurs & upon landing, updates in mot_stay and jump init
+    Vec3 lastFallPeakPos;  ///< [0x104] last position before beginning to fall
+    u8 unknown_0x104[0x120 - 0x110]; ///< [0x110]
+    s32 camId; ///< [0x120]
+    u8 unknown_0x124[0x128 - 0x124]; ///< [0x124]
+    Vec3i framebufferPos; ///< [0x128]
+    u8 unknown_0x134[0x148 - 0x134]; ///< [0x134]
+    f32 xzSpeed;  ///< [0x148] current horizontal speed
+    f32 walkSpeed;  ///< [0x14C] base walk speed
+    f32 dashSpeed;  ///< [0x150] base dash speed
+    f32 unknown_0x154; ///< [0x154]
+    f32 swimSpeed;  ///< [0x158] base swim speed
+    f32 unknown_0x15C; ///< [0x15C]
+    f32 lastGroundSpeed;  ///< [0x160] xzSpeed when last on ground
+    u8 unknown_0x164[0x168 - 0x164]; ///< [0x164]
+    f32 stickLateralMagnitude; ///< [0x168]
+    u8 unknown_0x16c[0x174 - 0x16c]; ///< [0x16C]
+    f32 directionWorld;  ///< [0x174] degrees
+    f32 directionView;  ///< [0x178] degrees
+    u8 unknown_0x17c[0x180 - 0x17c]; ///< [0x17C]
+    f32 dispDirectionCurrent;  ///< [0x180] rotation of the player's model about y axis, degrees
+    f32 dispDirectionTarget;  ///< [0x184] dispDirectionCurrent transitions to this target value
+    u8 unknown_0x188[0x194 - 0x188]; ///< [0x188]
+    f32 hitboxWidth; ///< [0x194]
+    f32 hitboxHeight; ///< [0x198]
+    f32 baseHitboxWidth; ///< [0x19C]
+    f32 baseHitboxHeight; ///< [0x1A0]
+    u8 unknown_0x1a4[0x1b4 - 0x1a4]; ///< [0x1A4]
+    f32 targetMovingAngle; ///< [0x1B4]
+    u8 unknown_0x1b8[0x1bc - 0x1b8]; ///< [0x1B8]
+    HitObj * hitObjBalloon;  ///< [0x1BC] Wall touching & interactable
+    HitObj * hitObjInteract;  ///< [0x1C0] Wall touching
+    HitObj * hitObjRide;  ///< [0x1C4] Floor standing on
+    HitObj * hitObjJumpFrom;  ///< [0x1C8] Floor last jumped from
+    HitObj * hitObjPush;  ///< [0x1CC] Wall running into
+    HitObj * hitObjWall;  ///< [0x1D0] Wall walking into
+    HitObj * hitObjHead;  ///< [0x1D4] Ceiling being touched
+    HitObj * hitObjUnder;  ///< [0x1D8] Floor directly under
+    HitObj * hitObjShadow;  ///< [0x1DC] Floor under where player shadow displays
+    HitObj * hitObjHammeredWall;  ///< [0x1E0] set for 1 frame and then clears
+    HitObj * hitObjLastHammeredWall;  ///< [0x1E4] Last hammered wall
+    HitObj * hitObjHammeredFloor;  ///< [0x1E8] Updates for 1 frame during hammer action on a floor and then clears, value taken directly from below
+    HitObj * hitObjLastHammeredFloor;  ///< [0x1EC] Updates only when cudge is used (?)
+    HitObj * unused_0x1f0;  ///< [0x1F0] Likely an unused hitobj
+    HitObj * hitObjWallFront2D;  ///< [0x1F4] 2D wall in front of player
+    HitObj * hitObjWallBack2D;  ///< [0x1F8] 2D wall behind player
     /*
         0 is MOBJ interact
         1 is Bowser fire interact
         Others unknown
     */
-    HitObj * hitObjs2[3]; ///< [0x01FC]
-    u8 unknown_0x208[0x24c - 0x208]; ///< [0x0208]
+    HitObj * hitObjs2[3]; ///< [0x1FC]
+    u8 unknown_0x208[0x24c - 0x208]; ///< [0x208]
     /*
         0 is main model
         1 is back model (Mario only)
@@ -426,38 +426,38 @@ typedef struct
         7 is slim flip model
         Others unknown
     */
-    s32 animPoseIds[8]; ///< [0x024C]
-    u8 unknown_0x26c[0x30c - 0x26c]; ///< [0x026C]
-    u16 buttonsHeld; ///< [0x030C]
-    u16 buttonsPressed; ///< [0x030E]
-    u16 buttonsHeldRepeat; ///< [0x0310]
-    u16 buttonsReleased; ///< [0x0312]
-    u8 unknown_0x314[0x316 - 0x314]; ///< [0x0314]
-    u8 pseudoJoystickX; ///< [0x0316]
-    u8 pseudoJoystickY; ///< [0x0317]
-    u8 unknown_0x318[0x31c - 0x318]; ///< [0x0318]
+    s32 animPoseIds[8]; ///< [0x24C]
+    u8 unknown_0x26c[0x30c - 0x26c]; ///< [0x26C]
+    u16 buttonsHeld; ///< [0x30C]
+    u16 buttonsPressed; ///< [0x30E]
+    u16 buttonsHeldRepeat; ///< [0x310]
+    u16 buttonsReleased; ///< [0x312]
+    u8 unknown_0x314[0x316 - 0x314]; ///< [0x314]
+    u8 pseudoJoystickX; ///< [0x316]
+    u8 pseudoJoystickY; ///< [0x317]
+    u8 unknown_0x318[0x31c - 0x318]; ///< [0x318]
     /*
         Frames 1/2 has been held
         -1 if not held
         Caps at 100
     */
-    s16 held1Time; ///< [0x031E]
-    s16 held2Time; ///< [0x0320]
-    u8 unknown_0x322[0x348 - 0x322]; ///< [0x0322]
-    s32 sfxIds[4]; ///< [0x0348]
-    u8 unknown_0x358[0x368 - 0x358]; ///< [0x0358]
+    s16 held1Time; ///< [0x31E]
+    s16 held2Time; ///< [0x320]
+    u8 unknown_0x322[0x348 - 0x322]; ///< [0x322]
+    s32 sfxIds[4]; ///< [0x348]
+    u8 unknown_0x358[0x368 - 0x358]; ///< [0x358]
     /*
         Variables used by many motion ID functions
         None of them have specific data types or use cases
         Known as "MultiVal" in TTYD
     */
-    union ///< [0x0368]
+    union ///< [0x368]
              {
                  u32 motTempU[7];
                  s32 motTempS[7];
                  f32 motTempF[7];
              };
-    u8 unknown_0x384[0x3a4 - 0x384]; ///< [0x0384]
+    u8 unknown_0x384[0x3a4 - 0x384]; ///< [0x384]
     /*
         Info on entity caught with Thoreau
         catchType indicates the type of caught
@@ -466,41 +466,41 @@ typedef struct
         2 Fairy
         3 MOBJ
     */
-    union ///< [0x03A4]
+    union ///< [0x3A4]
              {
                  NPCEntry * npc;
                  FairyEntry * fairy;
                  MobjEntry * mobj;
              } caught;
-    s32 catchType; ///< [0x03A8]
-    u8 unknown_0x3ac[0x3c4 - 0x3ac]; ///< [0x03AC]
-    f32 unknown_0x3c4; ///< [0x03C4]
-    f32 unknown_0x3c8; ///< [0x03C8]
-    u8 unknown_0x3cc[0x3d0 - 0x3cc]; ///< [0x03AC]
-    f32 xzSpeedFactor; ///< [0x03D0]
-    s32 cam3dRelated; ///< [0x03D4]
-    Vec3 respawnPosition; ///< [0x03D8]
-    u8 unknown_0x3e4[0x3ec - 0x3e4]; ///< [0x03E4]
-    HitObj * hitObjRideArray[24]; ///< [0x03EC]
-    s32 numHitObjRideArray;  ///< [0x044C] number of pointers in the array above
-    u8 unknown_0x450[0x694 - 0x450]; ///< [0x0450]
-    HitObj * hitObjInteractArray[50]; ///< [0x0694]
-    s32 numHitObjInteractArray;  ///< [0x075C] number of pointers in the array above
-    u8 unknown_0x760[0x9b8 - 0x760]; ///< [0x0760]
-    HitObj * hitObjHeadArray[20]; ///< [0x09B8]
-    s32 numHitObjHeadArray;  ///< [0x0A08] number of pointers in the array above
-    u8 unknown_0xa0c[0xafc - 0xa0c]; ///< [0x0A0C]
-    HitObj * hitObjHammerWallArray[16]; ///< [0x0AFC]
-    HitObj * hitObjHammerWallArray2[16]; ///< [0x0B3C]
-    s32 numHitObjHammerWallArray; ///< [0x0B7C]
-    u8 unknown_0xb80[0xcd8 - 0xb80]; ///< [0x0B80]
-    MarioJumpFallPara jumpFallPara; ///< [0x0CD8]
-    u8 unknown_0xd0c[0xd58 - 0xd0c]; ///< [0x0D0C]
-    MarioFairy fairy[10]; ///< [0x05D8]
-    MarioFairy * firstFairy; ///< [0x0E70]
-    MarioFairy * lastFairy; ///< [0x0E74]
-    u8 unknown_0xe78[0xe80 - 0xe78]; ///< [0x0E78]
-    MarioStatus statusTbl[32]; ///< [0x0E80]
+    s32 catchType; ///< [0x3A8]
+    u8 unknown_0x3ac[0x3c4 - 0x3ac]; ///< [0x3AC]
+    f32 unknown_0x3c4; ///< [0x3C4]
+    f32 unknown_0x3c8; ///< [0x3C8]
+    u8 unknown_0x3cc[0x3d0 - 0x3cc]; ///< [0x3AC]
+    f32 xzSpeedFactor; ///< [0x3D0]
+    s32 cam3dRelated; ///< [0x3D4]
+    Vec3 respawnPosition; ///< [0x3D8]
+    u8 unknown_0x3e4[0x3ec - 0x3e4]; ///< [0x3E4]
+    HitObj * hitObjRideArray[24]; ///< [0x3EC]
+    s32 numHitObjRideArray;  ///< [0x44C] number of pointers in the array above
+    u8 unknown_0x450[0x694 - 0x450]; ///< [0x450]
+    HitObj * hitObjInteractArray[50]; ///< [0x694]
+    s32 numHitObjInteractArray;  ///< [0x75C] number of pointers in the array above
+    u8 unknown_0x760[0x9b8 - 0x760]; ///< [0x760]
+    HitObj * hitObjHeadArray[20]; ///< [0x9B8]
+    s32 numHitObjHeadArray;  ///< [0xA08] number of pointers in the array above
+    u8 unknown_0xa0c[0xafc - 0xa0c]; ///< [0xA0C]
+    HitObj * hitObjHammerWallArray[16]; ///< [0xAFC]
+    HitObj * hitObjHammerWallArray2[16]; ///< [0xB3C]
+    s32 numHitObjHammerWallArray; ///< [0xB7C]
+    u8 unknown_0xb80[0xcd8 - 0xb80]; ///< [0xB80]
+    MarioJumpFallPara jumpFallPara; ///< [0xCD8]
+    u8 unknown_0xd0c[0xd58 - 0xd0c]; ///< [0xD0C]
+    MarioFairy fairy[10]; ///< [0x5D8]
+    MarioFairy * firstFairy; ///< [0xE70]
+    MarioFairy * lastFairy; ///< [0xE74]
+    u8 unknown_0xe78[0xe80 - 0xe78]; ///< [0xE78]
+    MarioStatus statusTbl[32]; ///< [0xE80]
     MarioStatus * firstStatus; ///< [0x1300]
     MarioStatus * lastStatus; ///< [0x1304]
     u8 unknown_0x1308[0x133c - 0x1308]; ///< [0x1308]
@@ -544,10 +544,10 @@ DECOMP_STATIC(MarioWork mario_work)
 
 typedef struct
 {
-    f32 hitboxWidth; ///< [0x00]
-    f32 hitboxHeight; ///< [0x04]
-    f32 walkSpeed; ///< [0x08]
-    f32 dashSpeed; ///< [0x0C]
+    f32 hitboxWidth; ///< [0x0]
+    f32 hitboxHeight; ///< [0x4]
+    f32 walkSpeed; ///< [0x8]
+    f32 dashSpeed; ///< [0xC]
     u8 unknown_0x10[0x14 - 0x10]; ///< [0x10]
 } CharacterProperties;
 SIZE_ASSERT(CharacterProperties, 0x14)

@@ -15,10 +15,10 @@ USING(spm::dispdrv::DispCallback)
 
 typedef struct
 {
-    u8 unknown_0x0[0x4 - 0x0];  ///< [0x00] Likely unused u16s
-    EffEntry * eff; ///< [0x04]
-    s32 state; ///< [0x08]
-    s32 pausewinId; ///< [0x0C]
+    u8 unknown_0x0[0x4 - 0x0];  ///< [0x0] Likely unused u16s
+    EffEntry * eff; ///< [0x4]
+    s32 state; ///< [0x8]
+    s32 pausewinId; ///< [0xC]
     s32 maxHpIncrease; ///< [0x10]
     s32 attackIncrease; ///< [0x14]
     s32 backdropAlpha; ///< [0x18]

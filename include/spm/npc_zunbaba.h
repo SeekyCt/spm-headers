@@ -25,22 +25,22 @@ SIZE_ASSERT(ZunbabaSegmentAnimNames, 0x24)
 
 typedef struct
 {
-    u32 unused_0x0;  ///< [0x000] Might've been flags at one point
-    s32 segmentId; ///< [0x004]
-    s32 segmentType; ///< [0x008]
-    s32 animPoseId; ///< [0x00C]
-    Unk unused_0x10; ///< [0x010]
-    s32 antennaLightGroupIdx; ///< [0x014]
-    u8 unknown_0x18[0x130 - 0x018]; ///< [0x010]
+    u32 unused_0x0;  ///< [0x0] Might've been flags at one point
+    s32 segmentId; ///< [0x4]
+    s32 segmentType; ///< [0x8]
+    s32 animPoseId; ///< [0xC]
+    Unk unused_0x10; ///< [0x10]
+    s32 antennaLightGroupIdx; ///< [0x14]
+    u8 unknown_0x18[0x130 - 0x018]; ///< [0x10]
 } ZunbabaSegmentDef;
 SIZE_ASSERT(ZunbabaSegmentDef, 0x130)
 
 typedef struct
 {
-    u32 unused_0x0;  ///< [0x00] Might've been flags at one point
-    s32 segmentCount; ///< [0x04]
-    ZunbabaSegmentDef * segments; ///< [0x08]
-    u8 unknown_0x0c[0x7c - 0x0c]; ///< [0x0C]
+    u32 unused_0x0;  ///< [0x0] Might've been flags at one point
+    s32 segmentCount; ///< [0x4]
+    ZunbabaSegmentDef * segments; ///< [0x8]
+    u8 unknown_0x0c[0x7c - 0x0c]; ///< [0xC]
     NPCEntry * npcEntry; ///< [0x7C]
     u8 unknown_0x80[0x84 - 0x80]; ///< [0x80]
 } ZunbabaWork;

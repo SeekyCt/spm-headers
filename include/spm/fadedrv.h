@@ -10,10 +10,10 @@ USING(wii::mtx::Vec3)
 USING(wii::gx::GXColor)
 
 typedef struct {
-    u16 flags; ///< [0x00]
-    u8 unknown_0x2[0x4 - 0x2]; ///< [0x02]
-    s32 transitionType; ///< [0x04]
-    u8 unknown_0x8[0x10 - 0x8]; ///< [0x08]
+    u16 flags; ///< [0x0]
+    u8 unknown_0x2[0x4 - 0x2]; ///< [0x2]
+    s32 transitionType; ///< [0x4]
+    u8 unknown_0x8[0x10 - 0x8]; ///< [0x8]
     s32 entryP2Sign; ///< [0x10]
     s32 entryP2; ///< [0x14]
     u8 unknown_0x18[0x20 - 0x18]; ///< [0x18]
@@ -31,8 +31,8 @@ typedef struct {
 SIZE_ASSERT(FadeEntry, 0x90)
 
 typedef struct {
-    u8 unknown_0x0[0x8]; ///< [0x000]
-    FadeEntry entries[4]; ///< [0x008]
+    u8 unknown_0x0[0x8]; ///< [0x0]
+    FadeEntry entries[4]; ///< [0x8]
     u8 unknown_0x248[0x24c - 0x248]; ///< [0x248]
     s32 mapChangeInTransition; ///< [0x24C]
     s32 mapChangeOutTransition; ///< [0x250]

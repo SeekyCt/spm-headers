@@ -15,7 +15,7 @@ USING(spm::seqdrv::SeqWork)
 
 typedef struct
 {
-    char areaName[32]; ///< [0x00]
+    char areaName[32]; ///< [0x0]
     char mapName[32]; ///< [0x20]
     char beroName[32];  ///< [0x40] door the map was entered with
     EvtEntry * initEvtEntry; ///< [0x60]

@@ -17,8 +17,8 @@ CPP_WRAPPER(spm::swdrv)
 
 typedef struct
 {
-    char mapName[8]; ///< [0x00]
-    u32 coinFlags[16]; ///< [0x08]
+    char mapName[8]; ///< [0x0]
+    u32 coinFlags[16]; ///< [0x8]
 } SwCoinEntry;
 SIZE_ASSERT(SwCoinEntry, 0x48)
 

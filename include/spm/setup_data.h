@@ -17,10 +17,10 @@ USING(wii::mtx::Vec3)
 
 typedef struct
 {
-    s32 instanceId;  ///< [0x00] ignored if 0
-    Unk unknown_0x04; ///< [0x04]
-    Unk unknown_0x08; ///< [0x08]
-    Unk unknown_0x0c; ///< [0x0C]
+    s32 instanceId;  ///< [0x0] ignored if 0
+    Unk unknown_0x04; ///< [0x4]
+    Unk unknown_0x08; ///< [0x8]
+    Unk unknown_0x0c; ///< [0xC]
     s32 unitWork[16]; ///< [0x10]
     Unk unknown_0x50; ///< [0x50]
     Unk unknown_0x54; ///< [0x54]
@@ -31,17 +31,17 @@ SIZE_ASSERT(MiscSetupDataV6, 0x60)
 
 typedef struct
 {
-    Vec3 pos; ///< [0x00]
-    s32 type;  ///< [0x0C] nTemplateNo, index into npcEnemyTemplates
+    Vec3 pos; ///< [0x0]
+    s32 type;  ///< [0xC] nTemplateNo, index into npcEnemyTemplates
     MiscSetupDataV6 misc; ///< [0x10]
 } SetupEnemyV6;
 SIZE_ASSERT(SetupEnemyV6, 0x70)
 
 typedef struct
 {
-    u16 version; ///< [0x0000]
+    u16 version; ///< [0x0]
 /* 0x0002 */ // padding 0x2-3
-    SetupEnemyV6 enemies[100]; ///< [0x0004]
+    SetupEnemyV6 enemies[100]; ///< [0x4]
 } SetupFileV6;
 SIZE_ASSERT(SetupFileV6, 0x2bc4)
 
@@ -55,7 +55,7 @@ SIZE_ASSERT(SetupItem, 0x10)
 
 typedef struct
 {
-    SetupFileV6 main; ///< [0x0000]
+    SetupFileV6 main; ///< [0x0]
     s32 itemCount; ///< [0x2BC4]
     s32 itemVersion;  ///< [0x2BC8] 20051201
     SetupItem items[1];  ///< [0x2BCC] itemCount items

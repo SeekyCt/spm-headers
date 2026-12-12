@@ -23,10 +23,10 @@ SIZE_ASSERT(MEMAllocation, 0x10)
 
 typedef struct _MEMEXPHeap
 {
-    u32 magic;  ///< [0x00] 'EXPH'
-    struct _MEMEXPHeap * prevHeap; ///< [0x04]
-    struct _MEMEXPHeap * nextHeap; ///< [0x08]
-    u8 unknown_0xc[0x18 -  0xc]; ///< [0x0C]
+    u32 magic;  ///< [0x0] 'EXPH'
+    struct _MEMEXPHeap * prevHeap; ///< [0x4]
+    struct _MEMEXPHeap * nextHeap; ///< [0x8]
+    u8 unknown_0xc[0x18 -  0xc]; ///< [0xC]
     void * start; ///< [0x18]
     void * end; ///< [0x1C]
     u8 unknown_0x20[0x3c - 0x20]; ///< [0x20]
@@ -70,9 +70,9 @@ SIZE_ASSERT(MEMList, 0xc)
 
 typedef struct
 {
-    u32 signature; ///< [0x00]
-    MEMLink link; ///< [0x04]
-    MEMList childList; ///< [0x0C]
+    u32 signature; ///< [0x0]
+    MEMLink link; ///< [0x4]
+    MEMList childList; ///< [0xC]
     void * heapStart; ///< [0x18]
     void * heapEnd; ///< [0x1C]
     OSMutex mutex; ///< [0x20]

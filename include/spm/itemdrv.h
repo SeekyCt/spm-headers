@@ -98,7 +98,7 @@ typedef struct
     /** [0x00] 
         See ItemFlag enum */
     u32 flags;
-    char name[ITEM_NAME_MAX]; ///< [0x04]
+    char name[ITEM_NAME_MAX]; ///< [0x4]
     s16 type; ///< [0x10]
     s16 behaviour; ///< [0x12]
     Vec3 position; ///< [0x14]
@@ -130,10 +130,10 @@ SIZE_ASSERT(ItemEntry, 0x88)
 
 typedef struct
 {
-    bool active; ///< [0x00]
-    bool isBigCoin; ///< [0x01]
-    u8 pad_0x02[2]; ///< [0x02]
-    Vec3 position; ///< [0x04]
+    bool active; ///< [0x0]
+    bool isBigCoin; ///< [0x1]
+    u8 pad_0x02[2]; ///< [0x2]
+    Vec3 position; ///< [0x4]
     f32 fallSpeed; ///< [0x10]
     /** [0x14] 
         Sparkle effect */
@@ -146,12 +146,12 @@ SIZE_ASSERT(HappyCoinEntry, 0x1c)
 
 typedef struct
 {
-    bool active; ///< [0x00]
-    u8 pad_0x01[3]; ///< [0x01]
+    bool active; ///< [0x0]
+    u8 pad_0x01[3]; ///< [0x1]
     /** [0x04] 
         Data is HappyCoinEntry * entries[num] */
     SmartAllocation * entries;
-    s32 num; ///< [0x08]
+    s32 num; ///< [0x8]
     /** [0x0C] 
         AnimPose ID for the happy flower element overlaid onto Happy Coins */
     s32 flowerAnimPoseId;
@@ -167,8 +167,8 @@ typedef struct
     /** [0x04] 
         Array of num */
     ItemEntry * entries;
-    EffEntry * itemGetEff; ///< [0x08]
-    WinmgrSelect * invFullSelect; ///< [0x0C]
+    EffEntry * itemGetEff; ///< [0x8]
+    WinmgrSelect * invFullSelect; ///< [0xC]
     s32 winmgrEntryId; ///< [0x10]
     /** [0x14] 
         All unused vars? */

@@ -25,7 +25,7 @@ typedef void (DVDMgrCallback)(s32 result, DVDFileInfo * fileInfo);
 
 typedef struct
 {
-    char path[64]; ///< [0x00]
+    char path[64]; ///< [0x0]
     DVDFileInfo fileInfo; ///< [0x40]
     void * dest; ///< [0x7C]
     s32 lengthRemaining; ///< [0x80]

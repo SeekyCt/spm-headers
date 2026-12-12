@@ -7,10 +7,10 @@ CPP_WRAPPER(spm::evt_shop)
 
 typedef struct
 {
-    s32 type; ///< [0x00]
-    const char * npcName; ///< [0x04]
-    s32 * items;  ///< [0x08] [itemId, price, arg] repeated then [-1]
-    const char * case1Name; ///< [0x0C]
+    s32 type; ///< [0x0]
+    const char * npcName; ///< [0x4]
+    s32 * items;  ///< [0x8] [itemId, price, arg] repeated then [-1]
+    const char * case1Name; ///< [0xC]
     const char * case2Name; ///< [0x10]
 } EvtShopDef;
 SIZE_ASSERT(EvtShopDef, 0x14)
