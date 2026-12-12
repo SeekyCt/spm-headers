@@ -25,7 +25,7 @@ SIZE_ASSERT(ZunbabaSegmentAnimNames, 0x24)
 
 typedef struct
 {
-/* 0x000 */ u32 unused_0x0; // Might've been flags at one point
+    u32 unused_0x0;  ///< [0x000] Might've been flags at one point
     s32 segmentId; ///< [0x004]
     s32 segmentType; ///< [0x008]
     s32 animPoseId; ///< [0x00C]
@@ -37,7 +37,7 @@ SIZE_ASSERT(ZunbabaSegmentDef, 0x130)
 
 typedef struct
 {
-/* 0x00 */ u32 unused_0x0; // Might've been flags at one point
+    u32 unused_0x0;  ///< [0x00] Might've been flags at one point
     s32 segmentCount; ///< [0x04]
     ZunbabaSegmentDef * segments; ///< [0x08]
     u8 unknown_0x0c[0x7c - 0x0c]; ///< [0x0C]

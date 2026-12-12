@@ -32,13 +32,13 @@ typedef struct
     u8 unknown_0x8[0x10 - 0x8]; ///< [0x0008]
     s32 unknown_0x10; ///< [0x0010]
     u8 unknown_0x14[0x18 - 0x14]; ///< [0x0014]
-/* 0x0018 */ s64 openTime; // when the window was opened
+    s64 openTime;  ///< [0x0018] when the window was opened
     u8 unknown_0x20[0x30 - 0x20]; ///< [0x0020]
-/* 0x0030 */ s64 messageStartTime; // last time text was added
+    s64 messageStartTime;  ///< [0x0030] last time text was added
     s32 cellCount; ///< [0x0038]
     MsgCell cells[2560]; ///< [0x003C]
     u8 unknown_0x3c[0xf1fc - 0xf03c]; ///< [0xF03C]
-/* 0xF1FC */ MsgSpeakerFunc * mainFunc; // Called multiple times in msgMain with different states
+    MsgSpeakerFunc * mainFunc;  ///< [0xF1FC] Called multiple times in msgMain with different states
     u8 unknown_0xf200[0xf204 - 0xf200]; ///< [0xF200]
     char npcName[32]; ///< [0xF204]
     u8 unknown_0xf224[0xf228 - 0xf224]; ///< [0xF224]
@@ -53,8 +53,8 @@ typedef struct
     u8 talkVolume; ///< [0xF22C]
     u8 unknown_0xf22d[0xf24b - 0xf22d]; ///< [0xF22D]
     WindowEntry * window; ///< [0xF24C]
-/* 0xF250 */ s32 talkPoseTime; // frames remaining to be in the talking animation
-/* 0xF254 */ s32 isInTalkPose; // 1 if in talking animation, 0 otherwise
+    s32 talkPoseTime;  ///< [0xF250] frames remaining to be in the talking animation
+    s32 isInTalkPose;  ///< [0xF254] 1 if in talking animation, 0 otherwise
 } MsgSpeaker;
 SIZE_ASSERT(MsgSpeaker, 0xf258)
 
@@ -69,7 +69,7 @@ SIZE_ASSERT(MsgFile, 0x10)
 
 typedef struct
 {
-/* 0x00 */ MsgFile files[9]; // 0 is global.txt
+    MsgFile files[9];  ///< [0x00] 0 is global.txt
     s32 hoshi_2AnimPoseId; ///< [0x90]
     bool discReadFinished; ///< [0x94]
     bool parseFinished; ///< [0x95]

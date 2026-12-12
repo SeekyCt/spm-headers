@@ -51,14 +51,14 @@ typedef struct
     const char * hitName2d; ///< [0x0C]
     const char * hitName3d; ///< [0x10]
     const char * destMapName; ///< [0x14]
-/* 0x18 */ const char * destDoorName; // loading zone; door, pipe, etc.
+    const char * destDoorName;  ///< [0x18] loading zone; door, pipe, etc.
     u32 doorSfxIdx; ///< [0x1C]
 } MapDoorDesc;
 SIZE_ASSERT(MapDoorDesc, 0x20)
 
 typedef struct
 {
-/* 0x00 */ s32 scriptNumber; // DokanScriptNum
+    s32 scriptNumber;  ///< [0x00] DokanScriptNum
     u16 flags; ///< [0x04]
     u16 _pad_6; ///< [0x06]
     const char * name; ///< [0x08]
@@ -85,7 +85,7 @@ typedef struct
     s32 dokan_desc_num; ///< [0x2E0]
     s32 dokan2dCaseIds[16]; ///< [0x2E4]
     s32 dokan3dCaseIds[16]; ///< [0x324]
-/* 0x364 */ u32 dokanDescUnkBitmask; // some kind of bitmask, purpose unknown
+    u32 dokanDescUnkBitmask;  ///< [0x364] some kind of bitmask, purpose unknown
     Unk unknown_0x368; ///< [0x368]
     MapDoorDesc * mapDoorDescs; ///< [0x36C]
     s32 map_door_desc_num; ///< [0x370]

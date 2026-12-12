@@ -47,45 +47,45 @@ typedef s32 EvtVar;
 
 typedef struct _EvtEntry
 {
-/* 0x000 */ OSTime lifetime; // Time this script has been running & not paused
-/* 0x008 */ u8 flags; // Bit flags, see defines above
-/* 0x009 */ u8 curDataLength; // Number of pieces of data (4 bytes each) belonging to the current instruction
-/* 0x00A */ u8 curOpcode; // Opcode of the current instruction
-/* 0x00B */ u8 priority; // Priority for script to run (higher value -> earlier)
-/* 0x00C */ u8 type; // Type mask for stopping/starting
-/* 0x00D */ s8 blocked; // Keep re-exucuting the current instruction if true (decomp doesn't match as bool)
-/* 0x00E */ s8 doWhileDepth; // Number of do-while loops the current instruction is nested into
-/* 0x00F */ s8 switchDepth; // Number of switches the current instruction is nested into
-/* 0x010 */ EvtScriptCode * pCurInstruction; // Current instruction being executed
-/* 0x014 */ EvtScriptCode * pCurData; // Args for the current instruction being executed
-/* 0x018 */ s8 labelIds[MAX_EVT_JMPTBL]; // Each correspond to an address in the jump table
-/* 0x028 */ EvtScriptCode * jumptable[MAX_EVT_JMPTBL]; // Addresses for each label
-/* 0x068 */ struct _EvtEntry * parent; // Script that started this one as a child
-/* 0x06C */ struct _EvtEntry * childEntry; // Script started by this one, pausing this until it's finished
-/* 0x070 */ struct _EvtEntry * brotherEntry; // Script started by this one which will be stopped if this one is
+    OSTime lifetime;  ///< [0x000] Time this script has been running & not paused
+    u8 flags;  ///< [0x008] Bit flags, see defines above
+    u8 curDataLength;  ///< [0x009] Number of pieces of data (4 bytes each) belonging to the current instruction
+    u8 curOpcode;  ///< [0x00A] Opcode of the current instruction
+    u8 priority;  ///< [0x00B] Priority for script to run (higher value -> earlier)
+    u8 type;  ///< [0x00C] Type mask for stopping/starting
+    s8 blocked;  ///< [0x00D] Keep re-exucuting the current instruction if true (decomp doesn't match as bool)
+    s8 doWhileDepth;  ///< [0x00E] Number of do-while loops the current instruction is nested into
+    s8 switchDepth;  ///< [0x00F] Number of switches the current instruction is nested into
+    EvtScriptCode * pCurInstruction;  ///< [0x010] Current instruction being executed
+    EvtScriptCode * pCurData;  ///< [0x014] Args for the current instruction being executed
+    s8 labelIds[MAX_EVT_JMPTBL];  ///< [0x018] Each correspond to an address in the jump table
+    EvtScriptCode * jumptable[MAX_EVT_JMPTBL];  ///< [0x028] Addresses for each label
+    struct _EvtEntry * parent;  ///< [0x068] Script that started this one as a child
+    struct _EvtEntry * childEntry;  ///< [0x06C] Script started by this one, pausing this until it's finished
+    struct _EvtEntry * brotherEntry;  ///< [0x070] Script started by this one which will be stopped if this one is
     union
             {
                 s32 tempS[8];
                 u32 tempU[8];
                 f32 tempF[8];
             }; ///< [0x074] Temp values with meanings varying by instruction / user func
-/* 0x094 */ UserFunc * userFunc; // Function set & called by the user_func opcode
-/* 0x098 */ s32 lw[16]; // Local Work variables
-/* 0x0D8 */ u32 lf[3]; // Local Flag variables
-/* 0x0E4 */ EvtScriptCode * doWhileStartPtrs[8]; // Pointer to do opcodes for active while loops
-/* 0x104 */ s32 doWhileCounters[8]; // Counters for active while loops
-/* 0x124 */ s8 switchStates[8]; // Sates of active switch statements
-/* 0x12C */ s32 switchValues[8]; // Values passed into active switch statements
+    UserFunc * userFunc;  ///< [0x094] Function set & called by the user_func opcode
+    s32 lw[16];  ///< [0x098] Local Work variables
+    u32 lf[3];  ///< [0x0D8] Local Flag variables
+    EvtScriptCode * doWhileStartPtrs[8];  ///< [0x0E4] Pointer to do opcodes for active while loops
+    s32 doWhileCounters[8];  ///< [0x104] Counters for active while loops
+    s8 switchStates[8];  ///< [0x124] Sates of active switch statements
+    s32 switchValues[8];  ///< [0x12C] Values passed into active switch statements
     union 
             {
                 s32 * readAddr;
                 f32 * readfAddr;
             }; ///< [0x14C] Current addr for read/readf instructions
-/* 0x150 */ s32 * uw; // User Work variables pointer
-/* 0x154 */ u32 * uf; // User Flag variables pointer
-/* 0x158 */ s32 id; // Script id
-/* 0x15C */ f32 speed; // timeToRun given per frame
-/* 0x160 */ f32 timeToRun; // Number of instructions to execute this frame
+    s32 * uw;  ///< [0x150] User Work variables pointer
+    u32 * uf;  ///< [0x154] User Flag variables pointer
+    s32 id;  ///< [0x158] Script id
+    f32 speed;  ///< [0x15C] timeToRun given per frame
+    f32 timeToRun;  ///< [0x160] Number of instructions to execute this frame
     s32 casedrvId; ///< [0x164]
     void * ownerNPC; ///< [0x168]
     void * ownerMOBJ; ///< [0x16C]
@@ -97,21 +97,21 @@ typedef struct _EvtEntry
     f32 unknown_0x184; ///< [0x184]
     s32 msgPri; ///< [0x188]
     u8 unknown_0x18c[0x198 - 0x18c]; ///< [0x18C]
-/* 0x198 */ EvtScriptCode * scriptStart; // Pointer to the start of this script
-/* 0x19C */ const char * name; // debug thing, unused?
-/* 0x1A0 */ void * pPrevInstruction; // Pointer to last instruction executed
+    EvtScriptCode * scriptStart;  ///< [0x198] Pointer to the start of this script
+    const char * name;  ///< [0x19C] debug thing, unused?
+    void * pPrevInstruction;  ///< [0x1A0] Pointer to last instruction executed
     u8 unknown_0x1a4[0x1a8 - 0x1a4]; ///< [0x1A4]
 } EvtEntry;
 SIZE_ASSERT(EvtEntry, 0x1a8)
 
 typedef struct
 {
-/* 0x00 */ s32 entryCount; // Number of EvtEntry structs in the entries array
-/* 0x04 */ s32 gw[32]; // Global Work variables
-/* 0x84 */ u32 gf[3]; // Global Flag variables
-/* 0x90 */ EvtEntry * entries; // Entry array
+    s32 entryCount;  ///< [0x00] Number of EvtEntry structs in the entries array
+    s32 gw[32];  ///< [0x04] Global Work variables
+    u32 gf[3];  ///< [0x84] Global Flag variables
+    EvtEntry * entries;  ///< [0x90] Entry array
 /* 0x94 */ // Alignment padding 0x94-97
-/* 0xA0 */ OSTime time; // Time evtmgrMain last ran
+    OSTime time;  ///< [0xA0] Time evtmgrMain last ran
 } EvtWork;
 SIZE_ASSERT(EvtWork, 0xa0)
 

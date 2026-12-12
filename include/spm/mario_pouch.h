@@ -55,7 +55,7 @@ SIZE_ASSERT(PouchUnk, 0x20)
 */
 typedef struct
 {
-/* 0x000 */ u8 unknown_0x0[0x4 - 0x0]; // unused?
+    u8 unknown_0x0[0x4 - 0x0];  ///< [0x000] unused?
     s32 level; ///< [0x004]
     s32 attack; ///< [0x008]
     s32 hp; ///< [0x00C]
@@ -63,37 +63,37 @@ typedef struct
     s32 flipTimer; ///< [0x014]
     s32 xp; ///< [0x018]
     s32 coins; ///< [0x01C]
-/* 0x020 */ u16 keyItem[POUCH_KEY_ITEM_MAX]; // key items
-/* 0x060 */ u16 useItem[POUCH_USE_ITEM_MAX]; // usable items
-/* 0x074 */ u16 shopItem[POUCH_SHOP_ITEM_MAX]; // items stored by the player at a shop
+    u16 keyItem[POUCH_KEY_ITEM_MAX];  ///< [0x020] key items
+    u16 useItem[POUCH_USE_ITEM_MAX];  ///< [0x060] usable items
+    u16 shopItem[POUCH_SHOP_ITEM_MAX];  ///< [0x074] items stored by the player at a shop
     PouchCharOrPixlInfo characters[POUCH_CHAR_ITEM_MAX]; ///< [0x0B4]
     PouchCharOrPixlInfo pixls[POUCH_FAIRY_ITEM_MAX]; ///< [0x0C4]
     s32 shopPoints; ///< [0x104]
-/* 0x108 */ u32 shopPointRewardsCollected; // bit mask, index 1 << i
-/* 0x10C */ u8 catchCards[256]; // value is the amount currently owned, index is item id minus the first card item id (282)
+    u32 shopPointRewardsCollected;  ///< [0x108] bit mask, index 1 << i
+    u8 catchCards[256];  ///< [0x10C] value is the amount currently owned, index is item id minus the first card item id (282)
     u8 unknown_0x20c[0x30c - 0x20c]; ///< [0x20C]
 
             // where x is the item id minus the first treasure map item id (234):
-/* 0x30C */ u32 ownedMaps[2]; // maps currently in inventory, index [x / 32] & 1 << (x % 32)
-/* 0x314 */ u32 foundMaps[2]; // maps with rewards claimed, index [x / 32] & 1 << (x % 32)
+    u32 ownedMaps[2];  ///< [0x30C] maps currently in inventory, index [x / 32] & 1 << (x % 32)
+    u32 foundMaps[2];  ///< [0x314] maps with rewards claimed, index [x / 32] & 1 << (x % 32)
 
             // where x is the item id minus the first cooked item id (120):
-/* 0x31C */ u32 knownRecipes[3]; // flags indicating if a recipe was ever cooked/collected, index [x / 32] & 1 << (x % 32)
+    u32 knownRecipes[3];  ///< [0x31C] flags indicating if a recipe was ever cooked/collected, index [x / 32] & 1 << (x % 32)
 
             // where x is the item id minus the first card item id (282):
-/* 0x328 */ u32 knownCards[8]; // flags indicating if a card was ever collected, index [x / 32] & 1 << (x % 32)
+    u32 knownCards[8];  ///< [0x328] flags indicating if a card was ever collected, index [x / 32] & 1 << (x % 32)
 
-/* 0x348 */ s32 charmsRemaining; // Merlee charms remaining from current purchase
-/* 0x34C */ s32 killsBeforeNextCharm; // kills before the next Merlee charm triggers
+    s32 charmsRemaining;  ///< [0x348] Merlee charms remaining from current purchase
+    s32 killsBeforeNextCharm;  ///< [0x34C] kills before the next Merlee charm triggers
     Vec3 unknown_0x350; ///< [0x350]
     Vec3 unknown_0x35c; ///< [0x35C]
     PouchMinigameScore minigameScores[4][5]; ///< [0x368]
     PouchUnk unknown_0x548[2][5]; ///< [0x548]
     s32 arcadeTokens; ///< [0x688]
-/* 0x68C */ s32 totalCoinsCollected; // all-time coins collected
+    s32 totalCoinsCollected;  ///< [0x68C] all-time coins collected
     s32 maxJumpCombo; ///< [0x690]
     s32 maxStylishCombo; ///< [0x694]
-/* 0x698 */ s32 enemiesDefeated; // all-time enemies defeated
+    s32 enemiesDefeated;  ///< [0x698] all-time enemies defeated
     u8 unknown_0x69c[0x6a0 - 0x69c]; ///< [0x69C]
 } MarioPouchWork;
 SIZE_ASSERT(MarioPouchWork, 0x6a0)

@@ -57,11 +57,11 @@ typedef struct _FileEntry
     s8 fileType; ///< [0x01]
     s16 touchCnt; ///< [0x02]
     u8 unknown_0x4[0x20 - 0x4]; ///< [0x04]
-/* 0x20 */ char path[64]; // size is uncertain
+    char path[64];  ///< [0x20] size is uncertain
     u8 unknown_0x60[0xa0 - 0x60]; ///< [0x60]
     u32 length; ///< [0xA0]
-/* 0xA4 */ struct _SmartAllocation * sp; // smart pointer to file data
-/* 0xA8 */ struct _FileEntry * next; // next entry in free or allocated list
+    struct _SmartAllocation * sp;  ///< [0xA4] smart pointer to file data
+    struct _FileEntry * next;  ///< [0xA8] next entry in free or allocated list
     FilemgrCallback * readDoneCb; ///< [0xAC]
     DVDEntry * dvdEntry; ///< [0xB0]
 } FileEntry;
@@ -69,11 +69,11 @@ SIZE_ASSERT(FileEntry, 0xb4)
 
 typedef struct
 {
-/* 0x00 */ FileEntry * entries; // array of 1024 (FILE_ENTRY_MAX)
-/* 0x04 */ FileEntry * allocatedStart; // first item in the allocated linked list
-/* 0x08 */ FileEntry * allocatedEnd; // last item in the allocated linked list
-/* 0x0C */ FileEntry * freeStart; // first item in the free linked list
-/* 0x10 */ FileEntry * freeEnd; // last item in the allocated linked list
+    FileEntry * entries;  ///< [0x00] array of 1024 (FILE_ENTRY_MAX)
+    FileEntry * allocatedStart;  ///< [0x04] first item in the allocated linked list
+    FileEntry * allocatedEnd;  ///< [0x08] last item in the allocated linked list
+    FileEntry * freeStart;  ///< [0x0C] first item in the free linked list
+    FileEntry * freeEnd;  ///< [0x10] last item in the allocated linked list
 } FileWork;
 SIZE_ASSERT(FileWork, 0x14)
 

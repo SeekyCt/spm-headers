@@ -17,7 +17,7 @@ USING(wii::mtx::Vec3)
 
 typedef struct
 {
-/* 0x00 */ s32 instanceId; // ignored if 0
+    s32 instanceId;  ///< [0x00] ignored if 0
     Unk unknown_0x04; ///< [0x04]
     Unk unknown_0x08; ///< [0x08]
     Unk unknown_0x0c; ///< [0x0C]
@@ -25,14 +25,14 @@ typedef struct
     Unk unknown_0x50; ///< [0x50]
     Unk unknown_0x54; ///< [0x54]
     Unk unknown_0x58; ///< [0x58]
-/* 0x5C */ f32 gravityRotation; // degrees anti-clockwise about the z-axis
+    f32 gravityRotation;  ///< [0x5C] degrees anti-clockwise about the z-axis
 } MiscSetupDataV6;
 SIZE_ASSERT(MiscSetupDataV6, 0x60)
 
 typedef struct
 {
     Vec3 pos; ///< [0x00]
-/* 0x0C */ s32 type; // nTemplateNo, index into npcEnemyTemplates
+    s32 type;  ///< [0x0C] nTemplateNo, index into npcEnemyTemplates
     MiscSetupDataV6 misc; ///< [0x10]
 } SetupEnemyV6;
 SIZE_ASSERT(SetupEnemyV6, 0x70)
@@ -47,8 +47,8 @@ SIZE_ASSERT(SetupFileV6, 0x2bc4)
 
 typedef struct
 {
-/* 0x0 */ u16 flags; // 0x10 and 0x1 required to spawn, others unused
-/* 0x2 */ u16 type; // only 0 is supported, which is a coin
+    u16 flags;  ///< [0x0] 0x10 and 0x1 required to spawn, others unused
+    u16 type;  ///< [0x2] only 0 is supported, which is a coin
     Vec3 pos; ///< [0x4]
 } SetupItem;
 SIZE_ASSERT(SetupItem, 0x10)
@@ -57,15 +57,15 @@ typedef struct
 {
     SetupFileV6 main; ///< [0x0000]
     s32 itemCount; ///< [0x2BC4]
-/* 0x2BC8 */ s32 itemVersion; // 20051201
-/* 0x2BCC */ SetupItem items[1]; // itemCount items
+    s32 itemVersion;  ///< [0x2BC8] 20051201
+    SetupItem items[1];  ///< [0x2BCC] itemCount items
 } SetupFileV6WithItems;
 OFFSET_ASSERT(SetupFileV6WithItems, items, 0x2bcc)
 
 typedef struct
 {
-/* 0x0 */ u16 id; // only 0 is used
-/* 0x2 */ u16 itemTeplateId; // index into setupItemTemplates
+    u16 id;  ///< [0x0] only 0 is used
+    u16 itemTeplateId;  ///< [0x2] index into setupItemTemplates
 } SetupItemTemplate;
 SIZE_ASSERT(SetupItemTemplate, 0x4)
 

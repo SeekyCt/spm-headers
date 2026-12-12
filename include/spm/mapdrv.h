@@ -86,8 +86,8 @@ SIZE_ASSERT(MapFileHeader, 0x20)
 
 typedef struct
 {
-/* 0x0 */ u32 offset; // into main data
-/* 0x4 */ u32 nameOffset; // into string table
+    u32 offset;  ///< [0x0] into main data
+    u32 nameOffset;  ///< [0x4] into string table
 } MapFileChunk;
 SIZE_ASSERT(MapFileChunk, 0x8)
 
@@ -124,7 +124,7 @@ SIZE_ASSERT(MapFileLightEntry, 0x44)
 typedef struct
 {
     s32 count; ///< [0x0]
-/* 0x4 */ MapFileLightEntry * entries[1]; // array of length count
+    MapFileLightEntry * entries[1];  ///< [0x4] array of length count
 } MapFileLightTable;
 OFFSET_ASSERT(MapFileLightTable, entries, 0x4)
 
@@ -142,7 +142,7 @@ SIZE_ASSERT(MapFileMeshTrack, 0x5c)
 typedef struct
 {
     s32 count; ///< [0x0]
-/* 0x4 */ MapFileMeshTrack * tracks; // array of length count
+    MapFileMeshTrack * tracks;  ///< [0x4] array of length count
 } MapFileMeshTracks;
 SIZE_ASSERT(MapFileMeshTracks, 0x8)
 
@@ -181,8 +181,8 @@ typedef struct _MapObj
     u16 gxBboxTop; ///< [0x0FA]
     u16 gxBboxRight; ///< [0x0FC]
     u16 gxBboxBottom; ///< [0x0FE]
-/* 0x100 */ void * dl_buf[8]; // display list pointers
-/* 0x120 */ u32 dl_size[8]; // display list sizes
+    void * dl_buf[8];  ///< [0x100] display list pointers
+    u32 dl_size[8];  ///< [0x120] display list sizes
     u8 unknown_0x140[0x144 - 0x140]; ///< [0x140]
 } MapObj;
 SIZE_ASSERT(MapObj, 0x144)
@@ -203,7 +203,7 @@ typedef void (MapEntryUnloadCb)();
 // Internally referred to as a "kind"
 typedef struct
 {
-/* 0x000 */ s32 mapCount; // active MapEntry count (always 1?)
+    s32 mapCount;  ///< [0x000] active MapEntry count (always 1?)
     u16 flags; ///< [0x004]
     char name[16]; ///< [0x006]
     GXColor colour; ///< [0x016]
@@ -211,7 +211,7 @@ typedef struct
     GXColor blend2; ///< [0x01E]
     u8 unknown_0x22[0x24 - 0x22]; ///< [0x022]
     MapFileFog fogDefs[2]; ///< [0x024]
-/* 0x04C */ s32 loadStage; // used for mapLoad
+    s32 loadStage;  ///< [0x04C] used for mapLoad
     MapFileContext mapDatContext; ///< [0x050]
     void * mapDat; ///< [0x094]
     u32 mapDatSize; ///< [0x098]
@@ -231,15 +231,15 @@ typedef struct
     struct _HitObj * hitObjs; ///< [0x18C]
     s32 animCount; ///< [0x190]
     MapAnimObj * animData; ///< [0x194]
-/* 0x198 */ u32 dl_size; // display list size
-/* 0x19C */ void * dl_buf; // display list buffer
+    u32 dl_size;  ///< [0x198] display list size
+    void * dl_buf;  ///< [0x19C] display list buffer
     MapEntryUnloadCb * unloadCb; ///< [0x1A0]
 } MapEntry;
 SIZE_ASSERT(MapEntry, 0x1a4)
 
 typedef struct
 {
-/* 0x000 */ MapEntry entries[2]; // being an array is a TTYD leftover
+    MapEntry entries[2];  ///< [0x000] being an array is a TTYD leftover
     u8 unknown_0x348[0x34c - 0x348]; ///< [0x348]
 } MapWorkGroup;
 SIZE_ASSERT(MapWorkGroup, 0x34c)

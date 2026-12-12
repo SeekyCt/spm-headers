@@ -17,7 +17,7 @@ typedef struct
 {
     s32 type; ///< [0x00]
     Vec3 pos; ///< [0x04]
-/* 0x10 */ GXColor color; // idk man it's probably an rgba field
+    GXColor color;  ///< [0x10] idk man it's probably an rgba field
     s32 duration; ///< [0x14]
     u8 unknown_0x18[0x50 - 0x18]; ///< [0x18]
 } EffFire;

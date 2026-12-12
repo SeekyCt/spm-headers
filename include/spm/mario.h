@@ -75,7 +75,7 @@ typedef struct _MarioFairy
     */
     u16 flags; ///< [0x00]
     u8 id; ///< [0x02]
-/* 0x03 */ u8 slotId; // index in MarioWork's array this is stored at
+    u8 slotId;  ///< [0x03] index in MarioWork's array this is stored at
     void * data; ///< [0x04]
     MarioFairyFlagDeleteFunc * flagDeleteFunc; ///< [0x08]
     MarioFairyDeleteFunc * deleteFunc; ///< [0x0C]
@@ -113,8 +113,8 @@ typedef struct _MarioStatus
         Others unknown
     */
     u32 flags; ///< [0x00]
-/* 0x04 */ u32 type; // same values as MarioWork.statusFlags
-/* 0x08 */ f32 timer; // time remaining, counts down to 0 in increments of marioSpeedScale
+    u32 type;  ///< [0x04] same values as MarioWork.statusFlags
+    f32 timer;  ///< [0x08] time remaining, counts down to 0 in increments of marioSpeedScale
     void * userWork; ///< [0x0C]
     MarioStatusMainFunc * mainFunc; ///< [0x10]
     MarioStatusDeleteFunc * deleteFunc; ///< [0x14]
@@ -336,27 +336,27 @@ typedef struct
     */
     u8 effectFlags; ///< [0x0014]
     u8 unknown_0x15[0x1c - 0x15]; ///< [0x0015]
-/* 0x001C */ const char * curPoseName; // current animation name
+    const char * curPoseName;  ///< [0x001C] current animation name
     const char * paperPoseName; ///< [0x0020]
-/* 0x0024 */ s16 poseTime; // time in current animation
+    s16 poseTime;  ///< [0x0024] time in current animation
     u8 unknown_0x26[0x28 - 0x26]; ///< [0x0026]
     MarioAnimChangeHandler * animChangeHandler; ///< [0x0028]
-/* 0x002C */ u16 motionId; // see enum above
-/* 0x002E */ u16 prevMotionId; // see enum above
+    u16 motionId;  ///< [0x002C] see enum above
+    u16 prevMotionId;  ///< [0x002E] see enum above
     u8 unknown_0x30[0x34 - 0x30]; ///< [0x0030]
     u8 ctrl; ///< [0x0034] freeze the player when > 0 (for cutscenes, talking, etc)
     u8 keyOff; ///< [0x0035]
     u8 unknown_0x36[0x38 - 0x36]; ///< [0x0036]
-/* 0x0038 */ s8 character; // see enum above
+    s8 character;  ///< [0x0038] see enum above
     u8 unknown_0x39[0x3b - 0x39]; ///< [0x0039]
     u8 wallTimer; ///< [0x003B]
-/* 0x003C */ s32 subMotionId; // values vary by motion id
+    s32 subMotionId;  ///< [0x003C] values vary by motion id
     u8 unknown_0x40[0x44 - 0x40]; ///< [0x0040]
     f32 motTime; ///< [0x0044]
     f32 invincibilityTimer; ///< [0x0048]
     u8 unknown_0x4c[0x50 - 0x4c]; ///< [0x004C]
-/* 0x0050 */ f32 airTimer; // time in air
-/* 0x0054 */ f32 jumpPeakAirTime; // value of airTimer when reaching top of jump
+    f32 airTimer;  ///< [0x0050] time in air
+    f32 jumpPeakAirTime;  ///< [0x0054] value of airTimer when reaching top of jump
     u8 unknown_0x58[0x5c - 0x58]; ///< [0x0058]
     Vec3 position; ///< [0x005C]
     u8 unknown_0x68[0x8c - 0x68]; ///< [0x0068]
@@ -366,28 +366,28 @@ typedef struct
     Vec3 axisRotation; ///< [0x00B0]
     Vec3 scale; ///< [0x00BC]
     u8 unknown_0xc8[0xf8 - 0xc8]; ///< [0x00C8]
-/* 0x00F8 */ Vec3 lastJumpStartEndPos; // last position before a jump state occurs & upon landing, updates in mot_stay and jump init
-/* 0x0104 */ Vec3 lastFallPeakPos; // last position before beginning to fall
+    Vec3 lastJumpStartEndPos;  ///< [0x00F8] last position before a jump state occurs & upon landing, updates in mot_stay and jump init
+    Vec3 lastFallPeakPos;  ///< [0x0104] last position before beginning to fall
     u8 unknown_0x104[0x120 - 0x110]; ///< [0x0110]
     s32 camId; ///< [0x0120]
     u8 unknown_0x124[0x128 - 0x124]; ///< [0x0124]
     Vec3i framebufferPos; ///< [0x0128]
     u8 unknown_0x134[0x148 - 0x134]; ///< [0x0134]
-/* 0x0148 */ f32 xzSpeed; // current horizontal speed
-/* 0x014C */ f32 walkSpeed; // base walk speed
-/* 0x0150 */ f32 dashSpeed; // base dash speed
+    f32 xzSpeed;  ///< [0x0148] current horizontal speed
+    f32 walkSpeed;  ///< [0x014C] base walk speed
+    f32 dashSpeed;  ///< [0x0150] base dash speed
     f32 unknown_0x154; ///< [0x0154]
-/* 0x0158 */ f32 swimSpeed; // base swim speed
+    f32 swimSpeed;  ///< [0x0158] base swim speed
     f32 unknown_0x15C; ///< [0x015C]
-/* 0x0160 */ f32 lastGroundSpeed; // xzSpeed when last on ground
+    f32 lastGroundSpeed;  ///< [0x0160] xzSpeed when last on ground
     u8 unknown_0x164[0x168 - 0x164]; ///< [0x0164]
     f32 stickLateralMagnitude; ///< [0x0168]
     u8 unknown_0x16c[0x174 - 0x16c]; ///< [0x016C]
-/* 0x0174 */ f32 directionWorld; // degrees
-/* 0x0178 */ f32 directionView; // degrees
+    f32 directionWorld;  ///< [0x0174] degrees
+    f32 directionView;  ///< [0x0178] degrees
     u8 unknown_0x17c[0x180 - 0x17c]; ///< [0x017C]
-/* 0x0180 */ f32 dispDirectionCurrent; // rotation of the player's model about y axis, degrees
-/* 0x0184 */ f32 dispDirectionTarget; // dispDirectionCurrent transitions to this target value
+    f32 dispDirectionCurrent;  ///< [0x0180] rotation of the player's model about y axis, degrees
+    f32 dispDirectionTarget;  ///< [0x0184] dispDirectionCurrent transitions to this target value
     u8 unknown_0x188[0x194 - 0x188]; ///< [0x0188]
     f32 hitboxWidth; ///< [0x0194]
     f32 hitboxHeight; ///< [0x0198]
@@ -396,22 +396,22 @@ typedef struct
     u8 unknown_0x1a4[0x1b4 - 0x1a4]; ///< [0x01A4]
     f32 targetMovingAngle; ///< [0x01B4]
     u8 unknown_0x1b8[0x1bc - 0x1b8]; ///< [0x01B8]
-/* 0x01BC */ HitObj * hitObjBalloon; // Wall touching & interactable
-/* 0x01C0 */ HitObj * hitObjInteract; // Wall touching
-/* 0x01C4 */ HitObj * hitObjRide; // Floor standing on
-/* 0x01C8 */ HitObj * hitObjJumpFrom; // Floor last jumped from
-/* 0x01CC */ HitObj * hitObjPush; // Wall running into
-/* 0x01D0 */ HitObj * hitObjWall; // Wall walking into
-/* 0x01D4 */ HitObj * hitObjHead; // Ceiling being touched
-/* 0x01D8 */ HitObj * hitObjUnder; // Floor directly under
-/* 0x01DC */ HitObj * hitObjShadow; // Floor under where player shadow displays
-/* 0x01E0 */ HitObj * hitObjHammeredWall; // set for 1 frame and then clears
-/* 0x01E4 */ HitObj * hitObjLastHammeredWall; // Last hammered wall
-/* 0x01E8 */ HitObj * hitObjHammeredFloor; // Updates for 1 frame during hammer action on a floor and then clears, value taken directly from below
-/* 0x01EC */ HitObj * hitObjLastHammeredFloor; // Updates only when cudge is used (?)
-/* 0x01F0 */ HitObj * unused_0x1f0; // Likely an unused hitobj
-/* 0x01F4 */ HitObj * hitObjWallFront2D; // 2D wall in front of player
-/* 0x01F8 */ HitObj * hitObjWallBack2D; // 2D wall behind player
+    HitObj * hitObjBalloon;  ///< [0x01BC] Wall touching & interactable
+    HitObj * hitObjInteract;  ///< [0x01C0] Wall touching
+    HitObj * hitObjRide;  ///< [0x01C4] Floor standing on
+    HitObj * hitObjJumpFrom;  ///< [0x01C8] Floor last jumped from
+    HitObj * hitObjPush;  ///< [0x01CC] Wall running into
+    HitObj * hitObjWall;  ///< [0x01D0] Wall walking into
+    HitObj * hitObjHead;  ///< [0x01D4] Ceiling being touched
+    HitObj * hitObjUnder;  ///< [0x01D8] Floor directly under
+    HitObj * hitObjShadow;  ///< [0x01DC] Floor under where player shadow displays
+    HitObj * hitObjHammeredWall;  ///< [0x01E0] set for 1 frame and then clears
+    HitObj * hitObjLastHammeredWall;  ///< [0x01E4] Last hammered wall
+    HitObj * hitObjHammeredFloor;  ///< [0x01E8] Updates for 1 frame during hammer action on a floor and then clears, value taken directly from below
+    HitObj * hitObjLastHammeredFloor;  ///< [0x01EC] Updates only when cudge is used (?)
+    HitObj * unused_0x1f0;  ///< [0x01F0] Likely an unused hitobj
+    HitObj * hitObjWallFront2D;  ///< [0x01F4] 2D wall in front of player
+    HitObj * hitObjWallBack2D;  ///< [0x01F8] 2D wall behind player
     /*
         0 is MOBJ interact
         1 is Bowser fire interact
@@ -482,13 +482,13 @@ typedef struct
     Vec3 respawnPosition; ///< [0x03D8]
     u8 unknown_0x3e4[0x3ec - 0x3e4]; ///< [0x03E4]
     HitObj * hitObjRideArray[24]; ///< [0x03EC]
-/* 0x044C */ s32 numHitObjRideArray; // number of pointers in the array above
+    s32 numHitObjRideArray;  ///< [0x044C] number of pointers in the array above
     u8 unknown_0x450[0x694 - 0x450]; ///< [0x0450]
     HitObj * hitObjInteractArray[50]; ///< [0x0694]
-/* 0x075C */ s32 numHitObjInteractArray; // number of pointers in the array above
+    s32 numHitObjInteractArray;  ///< [0x075C] number of pointers in the array above
     u8 unknown_0x760[0x9b8 - 0x760]; ///< [0x0760]
     HitObj * hitObjHeadArray[20]; ///< [0x09B8]
-/* 0x0A08 */ s32 numHitObjHeadArray; // number of pointers in the array above
+    s32 numHitObjHeadArray;  ///< [0x0A08] number of pointers in the array above
     u8 unknown_0xa0c[0xafc - 0xa0c]; ///< [0x0A0C]
     HitObj * hitObjHammerWallArray[16]; ///< [0x0AFC]
     HitObj * hitObjHammerWallArray2[16]; ///< [0x0B3C]
@@ -507,11 +507,11 @@ typedef struct
     s32 jumpCombo; ///< [0x133C]
     s32 jumpComboScore; ///< [0x1340]
     u8 unknown_0x1344[0x1360 - 0x1344]; ///< [0x1344]
-/* 0x1360 */ s32 gravityType; // see enum above
+    s32 gravityType;  ///< [0x1360] see enum above
     // Unit vectors for each direction under current gravity
-/* 0x1364 */ Vec3 gravUnitRight; // positive x normally
-/* 0x1370 */ Vec3 gravUnitUp; // positive y normally
-/* 0x137C */ Vec3 gravUnitForward; // positive z normally
+    Vec3 gravUnitRight;  ///< [0x1364] positive x normally
+    Vec3 gravUnitUp;  ///< [0x1370] positive y normally
+    Vec3 gravUnitForward;  ///< [0x137C] positive z normally
     u8 unknown_0x1388[0x1480 - 0x1388]; ///< [0x1388]
     s32 nextCharacter; ///< [0x1480]
     s32 prevPixl; ///< [0x1484]
@@ -525,15 +525,15 @@ typedef struct
     s32 stylishSfxId; ///< [0x14A8]
     s32 stylishCombo; ///< [0x14AC]
     u8 unknown_0x14b0[0x14b4 - 0x14b0]; ///< [0x14B0]
-/* 0x14B4 */ f32 posLockTimer; // freezes the player in place for the stylish spin animation
+    f32 posLockTimer;  ///< [0x14B4] freezes the player in place for the stylish spin animation
     u8 unknown_0x14b8[0x14c0 - 0x14b8]; ///< [0x14B8]
     u32 acrobatJoystickFlags; ///< [0x14C0]
     u8 unknown_0x14c4[0x14dc - 0x14c4]; ///< [0x14C4]
     MarioAcrobatCallback * acrobatCb; ///< [0x14DC]
     s32 acrobatStage; ///< [0x14E0]
     u8 unknown_0x14e4[0x1550 - 0x14e4]; ///< [0x14E4]
-/* 0x1550 */ s32 pane; // row of the map on z-axis the player is in, -1 if no panes
-/* 0x1554 */ MarioPaneBoundary * paneBoundaries; // null if no panes
+    s32 pane;  ///< [0x1550] row of the map on z-axis the player is in, -1 if no panes
+    MarioPaneBoundary * paneBoundaries;  ///< [0x1554] null if no panes
     MarioPaneChangeFunc * paneChangeFunc; ///< [0x1558]
     Vec3 facingTarget; ///< [0x155C]
     u8 unknown_0x1568[0x156c - 0x1568]; ///< [0x1568]

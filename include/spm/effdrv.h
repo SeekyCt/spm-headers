@@ -37,9 +37,9 @@ SIZE_ASSERT(EffDataHeader, 0x40)
 
 typedef struct _EffEntry
 {
-/* 0x00 */ u16 flags; // EFF_FLAG defines
-/* 0x02 */ u16 type; // 0 or 1, groups entries for limits
-/* 0x04 */ s32 releaseType; // 0 or 1, groups entries for freeing (1 means 'in battle', unused TTYD leftover)
+    u16 flags;  ///< [0x00] EFF_FLAG defines
+    u16 type;  ///< [0x02] 0 or 1, groups entries for limits
+    s32 releaseType;  ///< [0x04] 0 or 1, groups entries for freeing (1 means 'in battle', unused TTYD leftover)
     s32 count; ///< [0x08]
     void * userWork; ///< [0x0C]
     EffFunc * mainFunc; ///< [0x10]
@@ -51,15 +51,15 @@ SIZE_ASSERT(EffEntry, 0x2c)
 
 typedef struct
 {
-/* 0x0 */ s32 curCount; // current number of active entries of this type
-/* 0x4 */ s32 maxCount; // maximum number of active entries of this type allowed
+    s32 curCount;  ///< [0x0] current number of active entries of this type
+    s32 maxCount;  ///< [0x4] maximum number of active entries of this type allowed
 } EffTypeStats;
 SIZE_ASSERT(EffTypeStats, 0x8)
 
 typedef struct
 {
     s32 entryCount; ///< [0x000]
-/* 0x004 */ EffEntry * entries; // array of entryCount length
+    EffEntry * entries;  ///< [0x004] array of entryCount length
     FileEntry * effectTpl; ///< [0x008]
     FileEntry * effectN64Tpl; ///< [0x00C]
     u8 unknown_0x10[0x11c - 0x10]; ///< [0x010]
@@ -79,14 +79,14 @@ enum EffTargetType {
 
 typedef struct
 {
-/* 0x00 */ s32 type; // EffTargetType
+    s32 type;  ///< [0x00] EffTargetType
     u8 unknown_0x04[0x1c - 0x04]; ///< [0x04]
 } EffTarget_Mario;
 SIZE_ASSERT(EffTarget_Mario, 0x1c)
 
 typedef struct
 {
-/* 0x00 */ s32 type; // EffTargetType
+    s32 type;  ///< [0x00] EffTargetType
     s32 npcId; ///< [0x04]
     NPCEntry * npcEntry; ///< [0x08]
     u8 unknown_0x08[0x1c - 0x0c]; ///< [0x0C]
@@ -95,15 +95,15 @@ SIZE_ASSERT(EffTarget_NPC, 0x1c)
 
 typedef struct
 {
-/* 0x00 */ s32 type; // EffTargetType
+    s32 type;  ///< [0x00] EffTargetType
     Vec3 pos; ///< [0x04]
-/* 0x10 */ Vec3 offset; // conjectural, untested
+    Vec3 offset;  ///< [0x10] conjectural, untested
 } EffTarget_Coord;
 SIZE_ASSERT(EffTarget_Coord, 0x1c)
 
 typedef struct
 {
-/* 0x00 */ s32 type; // EffTargetType
+    s32 type;  ///< [0x00] EffTargetType
     s32 fairyId; ///< [0x04]
     u8 unknown_0x08[0x1c - 0x08]; ///< [0x08]
 } EffTarget_Fairy;
@@ -111,7 +111,7 @@ SIZE_ASSERT(EffTarget_Fairy, 0x1c)
 
 typedef struct
 {
-/* 0x00 */ s32 type; // EffTargetType
+    s32 type;  ///< [0x00] EffTargetType
     u8 unknown_0x04[0x1c - 0x04]; ///< [0x04]
 } EffTarget_Guide;
 SIZE_ASSERT(EffTarget_Guide, 0x1c)

@@ -511,7 +511,7 @@ typedef struct _NPCPart
     u8 unknown_0x48[0x54 - 0x48]; ///< [0x048]
     NPCAnim m_Anim; ///< [0x054]
     u8 unknown_0x2a8[0x378 - 0x2a8]; ///< [0x2A8]
-/* 0x378 */ s32 attackPower; // initialised as 1, changed by onSpawnScript if needed
+    s32 attackPower;  ///< [0x378] initialised as 1, changed by onSpawnScript if needed
     u8 unknown_0x37c[0x388 - 0x37c]; ///< [0x37C]
     struct _NPCEntry * owner; ///< [0x388]
     struct _NPCPart * prevPart; ///< [0x38C]
@@ -548,17 +548,17 @@ SIZE_ASSERT(NPCDropItem, 0x8)
 typedef struct
 {
     const char * animPoseName; ///< [0x00]
-/* 0x04 */ NPCTribeAnimDef * animDefs; // list terminated by one with id -1
+    NPCTribeAnimDef * animDefs;  ///< [0x04] list terminated by one with id -1
     s32 catchCardItemId; ///< [0x08]
     s16 catchCardDefense; ///< [0x0C]
-/* 0x0E */ s16 height; // y
-/* 0x10 */ s16 width; // x
-/* 0x12 */ s16 length; // z
+    s16 height;  ///< [0x0E] y
+    s16 width;  ///< [0x10] x
+    s16 length;  ///< [0x12] z
     u8 unknown_0x14[0x18 - 0x14]; ///< [0x14]
     u8 maxHp; ///< [0x18]
     u8 partsCount; ///< [0x19]
 /* 0x1A */ // padding 0x1a-1b
-/* 0x1C */ NPCPartDef * partsList; // partsCount length
+    NPCPartDef * partsList;  ///< [0x1C] partsCount length
     const char * powBlockDeathSfx; ///< [0x20]
     const char * bowserFireDeathSfx; ///< [0x24]
     const char * boomerDeathSfx; ///< [0x28]
@@ -572,25 +572,25 @@ typedef struct
     s16 sleepySheepStunTime; ///< [0x40]
     s16 iceStormStunTime; ///< [0x42]
     s16 voltShroomStunTime; ///< [0x44]
-/* 0x46 */ u16 coinDropChance; // chance of dropping any coins at all, percentage
-/* 0x48 */ u16 coinDropBaseCount; // minimum amount of coins to drop, if any are dropping
-/* 0x4A */ u16 coinDropExtraChance; // chance for each extra coin to drop, percentage
-/* 0x4C */ u16 coinDropExtraMax; // maximum amount of extra coins to drop on top of base count
-/* 0x4E */ u16 dropItemChance; // chance of dropping any item, percentage
-/* 0x50 */ NPCDropItem * dropItemList; // terminated by an entry with id 0
-/* 0x54 */ s32 unknown_0x54; // Sets a value in npcEntry which is unused
+    u16 coinDropChance;  ///< [0x46] chance of dropping any coins at all, percentage
+    u16 coinDropBaseCount;  ///< [0x48] minimum amount of coins to drop, if any are dropping
+    u16 coinDropExtraChance;  ///< [0x4A] chance for each extra coin to drop, percentage
+    u16 coinDropExtraMax;  ///< [0x4C] maximum amount of extra coins to drop on top of base count
+    u16 dropItemChance;  ///< [0x4E] chance of dropping any item, percentage
+    NPCDropItem * dropItemList;  ///< [0x50] terminated by an entry with id 0
+    s32 unknown_0x54;  ///< [0x54] Sets a value in npcEntry which is unused
     f32 bounceEjection; ///< [0x58]
     f32 jumpEjection; ///< [0x5c]
     f32 unk_float; ///< [0x60]
-/* 0x64 */ u8 attackStrength; // only used for the tattle and turn-based combat, doesn't affect normal damage
-/* 0x65 */ u8 padding_0x65[0x68 - 0x65]; // padding
+    u8 attackStrength;  ///< [0x64] only used for the tattle and turn-based combat, doesn't affect normal damage
+    u8 padding_0x65[0x68 - 0x65];  ///< [0x65] padding
 } NPCTribe;
 SIZE_ASSERT(NPCTribe, 0x68)
 
 typedef struct _NPCEntry
 {
     s32 id; ///< [0x000]
-/* 0x004 */ s32 setupFileIndex; // 1-based index, 0 if not spawned from a setup file
+    s32 setupFileIndex;  ///< [0x004] 1-based index, 0 if not spawned from a setup file
     /*
         0x1 is active
         Others unknown
@@ -598,10 +598,10 @@ typedef struct _NPCEntry
     u32 flag8; ///< [0x008]
     u32 flagC; ///< [0x00C]
     u32 flag10; ///< [0x010]
-/* 0x014 */ s32 attackedDamageType; // clears after a few frames & copies to below field
+    s32 attackedDamageType;  ///< [0x014] clears after a few frames & copies to below field
     s32 lastAttackedDamageType; ///< [0x018]
     u8 unknown_0x1c[0x24 - 0x1c]; ///< [0x01C]
-/* 0x024 */ char name[32]; // name of this instance, npc_XXXXXXXX for template-spawned ones where XXXXXXXX is id in hex
+    char name[32];  ///< [0x024] name of this instance, npc_XXXXXXXX for template-spawned ones where XXXXXXXX is id in hex
     NPCAnim m_Anim; ///< [0x044]
     s32 cameraId; ///< [0x298]
     s32 offscreenId; ///< [0x29C]
@@ -611,23 +611,23 @@ typedef struct _NPCEntry
     u8 unknown_0x2f0[0x2f8 - 0x2f0]; ///< [0x2F0]
     NPCMoveMode moveMode; ///< [0x2F8]
     u8 unknown_0x2fc[0x348 - 0x2fc]; ///< [0x2FC]
-/* 0x348 */ EvtScriptCode * templateInitScript; // initScript from spawning SetupEnemyTemplate (unknown for non-templated NPCs)
+    EvtScriptCode * templateInitScript;  ///< [0x348] initScript from spawning SetupEnemyTemplate (unknown for non-templated NPCs)
     u8 unknown_0x34c[0x360 - 0x34c]; ///< [0x34C]
-/* 0x360 */ EvtScriptCode * templateMoveScript; // moveScript from spawning SetupEnemyTemplate4 (unknown for non-templated NPCs)
-/* 0x364 */ EvtScriptCode * templateOnHitScript; // onHitScript from spawning SetupEnemyTemplate4 (unknown for non-templated NPCs)
-/* 0x368 */ EvtScriptCode * templatePickupScript; // pickupScript from spawning SetupEnemyTemplate4 (unknown for non-templated NPCs)
-/* 0x36C */ EvtScriptCode * templateThrowScript; // throwScript from spawning SetupEnemyTemplate4 (unknown for non-templated NPCs)
-/* 0x370 */ EvtScriptCode * templateKouraKickScript; // kouraKickScript from spawning SetupEnemyTemplate4 (unknown for non-templated NPCs)
-/* 0x374 */ EvtScriptCode * templateDeathScript; // deathScript from spawning SetupEnemyTemplate4 (unknown for non-templated NPCs)
-/* 0x378 */ EvtScriptCode * templateAtkScript; // atkScript from spawning SetupEnemyTemplate4 (unknown for non-templated NPCs)
-/* 0x37C */ EvtScriptCode * templateMiscScript; // miscScript from spawning SetupEnemyTemplate4 (unknown for non-templated NPCs)
+    EvtScriptCode * templateMoveScript;  ///< [0x360] moveScript from spawning SetupEnemyTemplate4 (unknown for non-templated NPCs)
+    EvtScriptCode * templateOnHitScript;  ///< [0x364] onHitScript from spawning SetupEnemyTemplate4 (unknown for non-templated NPCs)
+    EvtScriptCode * templatePickupScript;  ///< [0x368] pickupScript from spawning SetupEnemyTemplate4 (unknown for non-templated NPCs)
+    EvtScriptCode * templateThrowScript;  ///< [0x36C] throwScript from spawning SetupEnemyTemplate4 (unknown for non-templated NPCs)
+    EvtScriptCode * templateKouraKickScript;  ///< [0x370] kouraKickScript from spawning SetupEnemyTemplate4 (unknown for non-templated NPCs)
+    EvtScriptCode * templateDeathScript;  ///< [0x374] deathScript from spawning SetupEnemyTemplate4 (unknown for non-templated NPCs)
+    EvtScriptCode * templateAtkScript;  ///< [0x378] atkScript from spawning SetupEnemyTemplate4 (unknown for non-templated NPCs)
+    EvtScriptCode * templateMiscScript;  ///< [0x37C] miscScript from spawning SetupEnemyTemplate4 (unknown for non-templated NPCs)
     u8 unknown_0x380[0x390 - 0x380]; ///< [0x380]
-/* 0x390 */ s32 onSpawnEvtId; // id of the EvtEntry running a templated npc's onSpawn scripts (unknown for non-templated NPCs)
+    s32 onSpawnEvtId;  ///< [0x390] id of the EvtEntry running a templated npc's onSpawn scripts (unknown for non-templated NPCs)
     s32 unkEvtId; ///< [0x394]
     u32 flags_398; ///< [0x398]
-/* 0x39C */ f32 tribeScaleY; // field 0xe of spawning NPCTribe cast to float
-/* 0x3A0 */ f32 tribeScaleX; // field 0x10 of spawning NPCTribe cast to float
-/* 0x3A4 */ f32 tribeScaleZ; // field 0x12 of spawning NPCTribe cast to float; not sure what this really is?
+    f32 tribeScaleY;  ///< [0x39C] field 0xe of spawning NPCTribe cast to float
+    f32 tribeScaleX;  ///< [0x3A0] field 0x10 of spawning NPCTribe cast to float
+    f32 tribeScaleZ;  ///< [0x3A4] field 0x12 of spawning NPCTribe cast to float; not sure what this really is?
     u8 unknown_0x3a8[0x3ac - 0x3a8]; ///< [0x3A8]
     f32 unknown_0x3ac; ///< [0x3AC]
     u8 unknown_0x3b0[0x400 - 0x3b0]; ///< [0x3B0]
@@ -644,36 +644,36 @@ typedef struct _NPCEntry
     u32 flag46C; ///< [0x46C]
     f32 gravity; ///< [0x470]
     u8 unknown_0x474[0x478 - 0x474]; ///< [0x474]
-/* 0x478 */ u32 tribeField0x54; // field 0x54 of spawning NPCTribe, unused
+    u32 tribeField0x54;  ///< [0x478] field 0x54 of spawning NPCTribe, unused
     u8 unknown_0x47c[0x49c - 0x47c]; ///< [0x47C]
-/* 0x49C */ s32 tribeId; // id of the NPCTribe this NPC was spawned with
-/* 0x4A0 */ s32 tribeId2; // seemingly just a copy of tribeId
+    s32 tribeId;  ///< [0x49C] id of the NPCTribe this NPC was spawned with
+    s32 tribeId2;  ///< [0x4A0] seemingly just a copy of tribeId
     u8 unknown_0x4a4[0x4d8 - 0x4a4]; ///< [0x4A4]
     f32 fleepStunTime; ///< [0x4D8]
     u8 unknown_0x4dc[0x4ec - 0x4dc]; ///< [0x4DC]
-/* 0x4EC */ u32 maxHp; // copied from spawning NPCTribe, 1 for NPCs not spawned by tribe
-/* 0x4F0 */ u32 hp; // copied from spawning NPCTribe, 1 for NPCs not spawned by tribe
+    u32 maxHp;  ///< [0x4EC] copied from spawning NPCTribe, 1 for NPCs not spawned by tribe
+    u32 hp;  ///< [0x4F0] copied from spawning NPCTribe, 1 for NPCs not spawned by tribe
     u8 unknown_0x4f4[0x508 - 0x4f4]; ///< [0x4F4]
     u32 axisMovementUnit; ///< [0x508]
     u8 unknown_0x50c[0x510 - 0x50c]; ///< [0x4F4]
     s32 unitWork[16]; ///< [0x510]
     u8 unknown_0x550[0x574 - 0x550]; ///< [0x550]
-/* 0x574 */ s32 dropItemId; // id of the item this npc would drop if killed (determined on spawn)
+    s32 dropItemId;  ///< [0x574] id of the item this npc would drop if killed (determined on spawn)
     u8 unknown_0x578[0x57c - 0x578]; ///< [0x578]
-/* 0x57C */ u32 templateField0x5C; // field 0x5c of spawning SetupEnemyTemplate (unknown for non-templated NPCs)
-/* 0x580 */ u32 templateField0x60; // field 0x60 of spawning SetupEnemyTemplate (unknown for non-templated NPCs)
-/* 0x584 */ u32 templateField0x64; // field 0x64 of spawning SetupEnemyTemplate (unknown for non-templated NPCs)
+    u32 templateField0x5C;  ///< [0x57C] field 0x5c of spawning SetupEnemyTemplate (unknown for non-templated NPCs)
+    u32 templateField0x60;  ///< [0x580] field 0x60 of spawning SetupEnemyTemplate (unknown for non-templated NPCs)
+    u32 templateField0x64;  ///< [0x584] field 0x64 of spawning SetupEnemyTemplate (unknown for non-templated NPCs)
     u8 unknown_0x588[0x618 - 0x588]; ///< [0x588]
-/* 0x618 */ f32 gravRotation; // degrees anti-clockwise about the z-axis
+    f32 gravRotation;  ///< [0x618] degrees anti-clockwise about the z-axis
     u8 unknown_0x61c[0x624 - 0x61c]; ///< [0x588]
     f32 stunTime; ///< [0x624]
     u8 unknown_0x628[0x63c - 0x628]; ///< [0x628]
-/* 0x63C */ f32 fireImmunityTime; // Won't register hits from Bowser's fire for this # of seconds (usually set to 1.0)
+    f32 fireImmunityTime;  ///< [0x63C] Won't register hits from Bowser's fire for this # of seconds (usually set to 1.0)
     u8 unknown_0x640[0x6e0 - 0x640]; ///< [0x640]
     const char * unkShellSfx; ///< [0x6E0]
     u8 unknown_0x6e4[0x714 - 0x6e4]; ///< [0x6E4]
-/* 0x714 */ NPCPart * parts; // made from tribe's NPCPartDef list, linked list
-/* 0x718 */ EvtScriptCode * templateField0x58; // field 0x58 from spawning SetupEnemyTemplate (unknown for non-templated NPCs)
+    NPCPart * parts;  ///< [0x714] made from tribe's NPCPartDef list, linked list
+    EvtScriptCode * templateField0x58;  ///< [0x718] field 0x58 from spawning SetupEnemyTemplate (unknown for non-templated NPCs)
     u8 unknown_0x71c[0x730 - 0x71c]; ///< [0x71C]
     _NPCEntry * master; ///< [0x730]
     _NPCEntry * slaves[4]; ///< [0x734]
@@ -691,7 +691,7 @@ typedef struct
     NPCEntry * entries; ///< [0x008]
     u8 unknown_0xc[0x14 - 0xc]; ///< [0x00C]
     s32 nextTemplateNpcId; ///< [0x014]
-/* 0x018 */ Unk * setupFile; // always updated to be v6 on load
+    Unk * setupFile;  ///< [0x018] always updated to be v6 on load
     u8 unknown_0x1c[0x728 - 0x1c]; ///< [0x01C]
     u8 unknown_0x728[0x400]; ///< [0x728]
     u8 unknown_0xb28[0xb48 - 0xb28]; ///< [0xB28]
@@ -716,15 +716,15 @@ typedef struct
     u8 unknown_0x1; ///< [0x01]
     u8 unknown_0x2; ///< [0x02]
     u8 unknown_0x3; ///< [0x03]
-/* 0x04 */ s32 instanceId; // left blank to be copied from SetupEnemy
+    s32 instanceId;  ///< [0x04] left blank to be copied from SetupEnemy
     u32 unknown_0x8; ///< [0x08]
     EnemyCanSpawnFunction * canSpawnFunction; ///< [0x0C]
     u8 unknown_0x10[0x14 - 0x10]; ///< [0x10]
     s32 tribeId; ///< [0x14]
-/* 0x18 */ const char * instanceName; // overrides instanceName of NPC spawned if not null
-/* 0x1C */ const char * japaneseName; // unused debug information?
-/* 0x20 */ Vec3 pos; // left blank to be copied from SetupEnemy
-/* 0x2C */ u32 flags; // ORd with NPCEntry's flags after spawning
+    const char * instanceName;  ///< [0x18] overrides instanceName of NPC spawned if not null
+    const char * japaneseName;  ///< [0x1C] unused debug information?
+    Vec3 pos;  ///< [0x20] left blank to be copied from SetupEnemy
+    u32 flags;  ///< [0x2C] ORd with NPCEntry's flags after spawning
     EvtScriptCode * onSpawnScript; ///< [0x30]
     EvtScriptCode * initScript; ///< [0x34]
     EvtScriptCode * moveScript; ///< [0x38]
@@ -736,7 +736,7 @@ typedef struct
     EvtScriptCode * miscScript; ///< [0x50]
     EvtScriptCode * kouraKickScript; ///< [0x54]
     NPCEntryUnkDef * unkDefinitionTable; ///< [0x58]
-/* 0x5C */ u8 unknown_0x5c[0x68 - 0x5c]; // all left blank to be copied from SetupEnemy
+    u8 unknown_0x5c[0x68 - 0x5c];  ///< [0x5C] all left blank to be copied from SetupEnemy
 } NPCEnemyTemplate;
 SIZE_ASSERT(NPCEnemyTemplate, 0x68)
 

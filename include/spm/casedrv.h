@@ -46,7 +46,7 @@ typedef struct
     const char * name; ///< [0x04]
     const char * name2; ///< [0x08]
     u8 unknown_0xc[0x10 - 0xc]; ///< [0x0C]
-/* 0x10 */ s32 lw[16]; // copied into script's LW on run
+    s32 lw[16];  ///< [0x10] copied into script's LW on run
     u8 unknown_0x50[0x54 - 0x50]; ///< [0x50]
     EvtScriptCode * script; ///< [0x54]
     s32 scriptPriority; ///< [0x58]
@@ -60,13 +60,13 @@ SIZE_ASSERT(CaseEntDef, 0x5c)
 
 typedef struct
 {
-/* 0x00 */ u16 flags; // CASE_FLAG defines
+    u16 flags;  ///< [0x00] CASE_FLAG defines
     u8 unknown_0x2[0x4 - 0x2]; ///< [0x02]
-/* 0x04 */ s32 type; // controls the action & type of HitObj required
+    s32 type;  ///< [0x04] controls the action & type of HitObj required
     char name[64]; ///< [0x08]
     char name2[64]; ///< [0x48]
     s32 id; ///< [0x88]
-/* 0x8C */ u32 def_0xc; // 0xc-f from CaseEntDef
+    u32 def_0xc;  ///< [0x8C] 0xc-f from CaseEntDef
     s32 lw[16]; ///< [0x90]
     s32 evtId; ///< [0xD0]
     EvtScriptCode * script; ///< [0xD4]
@@ -77,7 +77,7 @@ SIZE_ASSERT(CaseEntry, 0xdc)
 typedef struct
 {
     s32 n; ///< [0x0]
-/* 0x4 */ CaseEntry * entries; // array of n length
+    CaseEntry * entries;  ///< [0x4] array of n length
     u8 unknown_0x8[0x10 - 0x8]; ///< [0x8]
 } CaseWork;
 SIZE_ASSERT(CaseWork, 0x10)

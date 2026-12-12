@@ -39,7 +39,7 @@ typedef struct _FairyEntry
         Others unknown
     */
     u16 flag2; ///< [0x02]
-/* 0x04 */ s32 itemId; // 0 for extra entries
+    s32 itemId;  ///< [0x04] 0 for extra entries
     u8 unknown_0x8[0xc - 0x8]; ///< [0x08]
     s32 animPoseId; ///< [0x0C]
     const char * curAnimName; ///< [0x10]
@@ -62,7 +62,7 @@ typedef struct
 {
     u32 flags; ///< [0x000]
     FairyEntry entries[4]; ///< [0x004]
-/* 0x344 */ s32 max; // 4
+    s32 max;  ///< [0x344] 4
     s32 num; ///< [0x348]
     s32 numExtra; ///< [0x34C]
     s32 extraNo; ///< [0x350]

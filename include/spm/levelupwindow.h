@@ -15,7 +15,7 @@ USING(spm::dispdrv::DispCallback)
 
 typedef struct
 {
-/* 0x00 */ u8 unknown_0x0[0x4 - 0x0]; // Likely unused u16s
+    u8 unknown_0x0[0x4 - 0x0];  ///< [0x00] Likely unused u16s
     EffEntry * eff; ///< [0x04]
     s32 state; ///< [0x08]
     s32 pausewinId; ///< [0x0C]

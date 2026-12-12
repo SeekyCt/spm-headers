@@ -39,7 +39,7 @@ USING(wii::mem::MEMHeapHandle)
 typedef struct
 {
     s32 openingReplayTimer; ///< [0x00]
-/* 0x04 */ u32 unknown_0x4; // unused?
+    u32 unknown_0x4;  ///< [0x04] unused?
     void * arc; ///< [0x08]
     void * heap; ///< [0x0C]
     u32 heapSize; ///< [0x10]
@@ -50,7 +50,7 @@ typedef struct
     nw4r::lyt::Layout  * layout; ///< [0x2C]
     nw4r::lyt::Pane * pushu2Pane; ///< [0x30]
     nw4r::lyt::Pane * pushuBotanPane; ///< [0x30]
-/* 0x38 */ nw4r::lyt::AnimTransform * animations[2]; // 0 start, 1 loop
+    nw4r::lyt::AnimTransform * animations[2];  ///< [0x38] 0 start, 1 loop
     nw4r::lyt::DrawInfo drawInfo; ///< [0x40]
 #else
     u8 cpp_pad[0x94 - 0x28]; ///< [0x28]

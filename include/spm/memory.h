@@ -61,7 +61,7 @@ enum Heap
 #if MEMORY_C_VERSION >= 3
     HEAP_FONT,               // MEM2
 #endif
-/* 0x8 / 0x9 */ HEAP_MEM2_UNUSED   // MEM2
+    HEAP_MEM2_UNUSED    ///< [0x8 / 0x9] MEM2
 #else // == 1
     HEAP_MAIN,               // MEM1
     HEAP_MAP,                // MEM1
@@ -95,7 +95,7 @@ enum SmartAllocType
 
 typedef struct
 {
-/* 0x0 */ s32 type; // see enum above
+    s32 type;  ///< [0x0] see enum above
     s32 size; ///< [0x4]
 } HeapSize;
 SIZE_ASSERT(HeapSize, 0x8)
@@ -104,9 +104,9 @@ DECOMP_STATIC(HeapSize memory_size_table[HEAP_COUNT])
 
 typedef struct
 {
-/* 0x00 */ MEMHeapHandle heapHandle[HEAP_COUNT]; // pointer to the MEM library's heap struct
-/* 0x24 */ void * heapStart[HEAP_COUNT]; // pointer to the start of the heap
-/* 0x48 */ void * heapEnd[HEAP_COUNT]; // pointer to the end of the heap
+    MEMHeapHandle heapHandle[HEAP_COUNT];  ///< [0x00] pointer to the MEM library's heap struct
+    void * heapStart[HEAP_COUNT];  ///< [0x24] pointer to the start of the heap
+    void * heapEnd[HEAP_COUNT];  ///< [0x48] pointer to the end of the heap
 } MemWork;
 #ifdef SPM_KR0
 SIZE_ASSERT(MemWork, 0x78)
@@ -119,28 +119,28 @@ DECOMP_STATIC(MemWork * memory_wp)
 
 typedef struct _SmartAllocation
 {
-/* 0x00 */ void * data; // space on the smart heap for the user to put their data, may change during lifetime
-/* 0x04 */ size_t size; // size of the space for data on the smart heap
-/* 0x08 */ struct _FileEntry * fileEntry; // set if this allocation is being used for a file, gives special behaviour
-/* 0x0C */ u16 flag; // 1 for in use, 0 otherwise
-/* 0x0E */ u8 type; // used to group for de-allocation
-/* 0x0F */ u8 unknown_0xf; // padding?
-/* 0x10 */ size_t spaceAfter; // space after the data before the next allocated data (or the end of the heap)
-/* 0x14 */ struct _SmartAllocation * next; // next item in the allocated or free linked list
-/* 0x18 */ struct _SmartAllocation * prev; // previous item in the allocated or free linked list
+    void * data;  ///< [0x00] space on the smart heap for the user to put their data, may change during lifetime
+    size_t size;  ///< [0x04] size of the space for data on the smart heap
+    struct _FileEntry * fileEntry;  ///< [0x08] set if this allocation is being used for a file, gives special behaviour
+    u16 flag;  ///< [0x0C] 1 for in use, 0 otherwise
+    u8 type;  ///< [0x0E] used to group for de-allocation
+    u8 unknown_0xf;  ///< [0x0F] padding?
+    size_t spaceAfter;  ///< [0x10] space after the data before the next allocated data (or the end of the heap)
+    struct _SmartAllocation * next;  ///< [0x14] next item in the allocated or free linked list
+    struct _SmartAllocation * prev;  ///< [0x18] previous item in the allocated or free linked list
 } SmartAllocation;
 SIZE_ASSERT(SmartAllocation, 0x1c)
 
 typedef struct
 {
-/* 0x0000 */ void * heapStart; // pointer to the block of allocated memory to work with
+    void * heapStart;  ///< [0x0000] pointer to the block of allocated memory to work with
     SmartAllocation allocations[SMART_ALLOCATION_MAX]; ///< [0x0004]
-/* 0xE004 */ size_t heapStartSpace; // free space at the beginning of the heap
-/* 0xE008 */ SmartAllocation * allocatedStart; // first item in the allocated linked list
-/* 0xE00C */ SmartAllocation * allocatedEnd; // last item in the allocated linked list
-/* 0xE010 */ SmartAllocation * freeStart; // first item in free allocation linked list
-/* 0xE014 */ SmartAllocation * freeEnd; // last item in free allocation linked list
-/* 0xE018 */ u32 freedThisFrame; // number of allocations freed this frame
+    size_t heapStartSpace;  ///< [0xE004] free space at the beginning of the heap
+    SmartAllocation * allocatedStart;  ///< [0xE008] first item in the allocated linked list
+    SmartAllocation * allocatedEnd;  ///< [0xE00C] last item in the allocated linked list
+    SmartAllocation * freeStart;  ///< [0xE010] first item in free allocation linked list
+    SmartAllocation * freeEnd;  ///< [0xE014] last item in free allocation linked list
+    u32 freedThisFrame;  ///< [0xE018] number of allocations freed this frame
 } SmartWork;
 SIZE_ASSERT(SmartWork, 0xe01c)
 

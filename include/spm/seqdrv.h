@@ -25,12 +25,12 @@ enum SeqdrvSeq
 
 typedef struct _SeqWork
 {
-/* 0x00 */ s32 seq; // enum above, or -1 if none
-/* 0x04 */ s32 stage; // number used by the seq_ functions to track their progress
-/* 0x08 */ const char * p0; // parameter for seq function, only used in MapChange (map name)
-/* 0x0C */ const char * p1; // parameter for seq function, only used in MapChange (door name)
+    s32 seq;  ///< [0x00] enum above, or -1 if none
+    s32 stage;  ///< [0x04] number used by the seq_ functions to track their progress
+    const char * p0;  ///< [0x08] parameter for seq function, only used in MapChange (map name)
+    const char * p1;  ///< [0x0C] parameter for seq function, only used in MapChange (door name)
     u8 unknown_0x10[0x20 - 0x10]; ///< [0x10]
-/* 0x20 */ SeqFunc * afterFunc; // ran after every call to the main SeqFunc if not null
+    SeqFunc * afterFunc;  ///< [0x20] ran after every call to the main SeqFunc if not null
 } SeqWork;
 SIZE_ASSERT(SeqWork, 0x24)
 

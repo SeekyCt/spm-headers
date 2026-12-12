@@ -33,7 +33,7 @@ typedef struct _HitObj
 {
     u16 flags; ///< [0x000]
     u8 unknown_0x2[0x4 - 0x2]; ///< [0x002]
-/* 0x004 */ u32 attr; // unknown bitflags
+    u32 attr;  ///< [0x004] unknown bitflags
     MapFileJoint * joint; ///< [0x008]
     Mtx34 jointMtxWithParent; ///< [0x00C]
     Mtx34 jointMtx; ///< [0x03C]
@@ -42,7 +42,7 @@ typedef struct _HitObj
     Vec3 position;  ///< [0x0CC]
     s16 totalTri; ///< [0x0D8]
     s16 mapEntryIdx; ///< [0x0DA]
-/* 0x0DC */ Unk * tris; // array of totalTri length
+    Unk * tris;  ///< [0x0DC] array of totalTri length
     u8 unknown_0xe0[0xf0 - 0xe0]; ///< [0x0E0]
     Vec3 processedPosition; ///< [0x0F0]
     f32 unkDistance; ///< [0x0FC]
@@ -61,8 +61,8 @@ SIZE_ASSERT(HitObj, 0x114)
 typedef struct
 {
     u32 singleSided; ///< [0x00]
-/* 0x04 */ u32 user0; // from ttyd, unknown purpose
-/* 0x08 */ u32 user1; // ^
+    u32 user0;  ///< [0x04] from ttyd, unknown purpose
+    u32 user1;  ///< [0x08] ^
     Vec3 targetPos; ///< [0x0C]
     Vec3 targetDir; ///< [0x18]
     Vec3 hitPos; ///< [0x24]

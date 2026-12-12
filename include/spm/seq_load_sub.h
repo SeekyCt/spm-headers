@@ -39,9 +39,9 @@ typedef struct {
     u32 flags; ///< [0x00]
     u32 state; ///< [0x04]
     FileEntry * fileselTpl; ///< [0x08]
-/* 0x0C */ s32 curSelection; // 0-3 savefiles, 4-6 erase/copy/back
+    s32 curSelection;  ///< [0x0C] 0-3 savefiles, 4-6 erase/copy/back
     s32 colorIntplProgress; ///< [0x10]
-/* 0x14 */ s32 prevSelection; // Never used ingame, but definitely written to
+    s32 prevSelection;  ///< [0x14] Never used ingame, but definitely written to
     Vec2 destCursorPos; ///< [0x18]
     Vec2 cursorPos; ///< [0x20]
     u8 unknown_0x28[0x2C - 0x28]; ///< [0x28]
@@ -50,7 +50,7 @@ typedef struct {
     s32 saveCopyFrom; ///< [0x34]
     s32 saveCopyTo; ///< [0x38]
     u8 unknown_0x3C[0x44 - 0x3C]; ///< [0x3C]
-/* 0x44 */ char * headerMsgName; // not constant
+    char * headerMsgName;  ///< [0x44] not constant
     GXColor lastBgGradientTop; ///< [0x48]
     GXColor lastBgGradientBottom; ///< [0x4C]
     GXColor bgGradientTop; ///< [0x50]

@@ -20,7 +20,7 @@ typedef void (WinmgrFunc)(struct _WinmgrEntry * entry);
 typedef struct
 {
     Unk unknown_0x0; ///< [0x00]
-/* 0x04 */ s32 type; // unknown
+    s32 type;  ///< [0x04] unknown
     u32 cameraId; ///< [0x08]
     Vec2i pos; ///< [0x0C]
     Vec2i scale; ///< [0x14]
@@ -32,8 +32,8 @@ SIZE_ASSERT(WindowDesc, 0x28)
 
 typedef struct
 {
-/* 0x0 */ u16 entryCount; // number of winmgr entries to create
-/* 0x4 */ WindowDesc * descs; // array of entryCount
+    u16 entryCount;  ///< [0x0] number of winmgr entries to create
+    WindowDesc * descs;  ///< [0x4] array of entryCount
 } WinmgrSelectDesc;
 SIZE_ASSERT(WinmgrSelectDesc, 0x8)
 
@@ -47,7 +47,7 @@ typedef struct
     s16 itemId; ///< [0x0]
     u8 unknown_0x2[0x4 - 0x2]; ///< [0x2]
     s32 animPoseId; ///< [0x4]
-/* 0x8 */ u32 cost; // possibly only used by the Flipside Arcade
+    u32 cost;  ///< [0x8] possibly only used by the Flipside Arcade
 } WinmgrSelectItem;
 SIZE_ASSERT(WinmgrSelectItem, 0xc)
 
@@ -57,18 +57,18 @@ typedef struct
     u32 flag4; ///< [0x04]
     s32 typeOrItemTable; ///< [0x08]
     s32 state; ///< [0x0C]
-/* 0x10 */ s32 selectedItemIdx; // index into item table currently hovered over
+    s32 selectedItemIdx;  ///< [0x10] index into item table currently hovered over
     s32 scrollIdx; ///< [0x14]
     Vec2 pos; ///< [0x18]
     f32 scrollProgress; ///< [0x20]
-/* 0x24 */ s32 entryCount; // number of winmgr entries
-/* 0x28 */ s32 entryIds[3]; // winmgr entry ids
-/* 0x34 */ s32 pausewinId; // id for pausewin entry drawing background box
+    s32 entryCount;  ///< [0x24] number of winmgr entries
+    s32 entryIds[3];  ///< [0x28] winmgr entry ids
+    s32 pausewinId;  ///< [0x34] id for pausewin entry drawing background box
     WinmgrSelectItem * items; ///< [0x38]
     s32 itemCount; ///< [0x3C]
     s32 extraItem; ///< [0x40]
-/* 0x44 */ s32 currentDsPage; // current Dining Specializer page, if applicable
-/* 0x48 */ s32 numDsPages; // number of pages accessible
+    s32 currentDsPage;  ///< [0x44] current Dining Specializer page, if applicable
+    s32 numDsPages;  ///< [0x48] number of pages accessible
     s32 dsPageIds[8]; ///< [0x4C]
 } WinmgrSelect;
 SIZE_ASSERT(WinmgrSelect, 0x6c)
@@ -77,16 +77,16 @@ typedef struct
 {
     u16 flags; ///< [0x00]
     s16 pad_0x02; ///< [0x02]
-/* 0x04 */ s32 numSlots; // # of slots displayed in the header; i.e. 4 for "2323", 8 for "41262816"
+    s32 numSlots;  ///< [0x04] # of slots displayed in the header; i.e. 4 for "2323", 8 for "41262816"
     s32 endKeyPressed; ///< [0x08]
     s32 headerWinEntryId; ///< [0x0C]
     s32 padWinEntryId; ///< [0x10]
     Vec2i pos; ///< [0x14]
-/* 0x1C */ s32 digitsInputted; // # of keys pressed
-/* 0x20 */ char input[32]; // Keypad input stored here, then copied to a global char[32] array if END pressed/all slots filled
+    s32 digitsInputted;  ///< [0x1C] # of keys pressed
+    char input[32];  ///< [0x20] Keypad input stored here, then copied to a global char[32] array if END pressed/all slots filled
     s32 columns; ///< [0x40]
     s32 rows; ///< [0x44]
-/* 0x48 */ const char **keyDefs; // Pointer to a char * array of size keyDefNum
+    const char **keyDefs;  ///< [0x48] Pointer to a char * array of size keyDefNum
     s32 keyDefNum; ///< [0x4C]
 } WinmgrKeypad;
 SIZE_ASSERT(WinmgrKeypad, 0x50)
@@ -117,8 +117,8 @@ SIZE_ASSERT(WinmgrEntry, 0x34)
 
 typedef struct
 {
-/* 0x0 */ s32 entryCount; // 0x20
-/* 0x4 */ WinmgrEntry * entries; // array of entryCount
+    s32 entryCount;  ///< [0x0] 0x20
+    WinmgrEntry * entries;  ///< [0x4] array of entryCount
 } WinmgrWork;
 SIZE_ASSERT(WinmgrWork, 0x8)
 

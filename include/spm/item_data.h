@@ -15,16 +15,16 @@ typedef struct
     const char * itemName; ///< [0x00]
     s16 iconId; ///< [0x04]
 /* 0x06 */ // padding 0x6-7
-/* 0x08 */ const char * animPoseName; // Used for pixls and cards
-/* 0x0C */ const char * animName; // Used for pixls and cards
+    const char * animPoseName;  ///< [0x08] Used for pixls and cards
+    const char * animName;  ///< [0x0C] Used for pixls and cards
     const char * nameMsg; ///< [0x10]
     const char * descMsg; ///< [0x14]
     u16 buyPrice; ///< [0x18]
     u16 sellPrice; ///< [0x1A]
     s16 hpGain; ///< [0x1C]
     s16 xpGain; ///< [0x1E]
-/* 0x20 */ u8 cardBagChance; // weight for showing up in a card bag, if available
-/* 0x21 */ u8 cardShopChance; // weight for showing up in Flopside's card shop, if available
+    u8 cardBagChance;  ///< [0x20] weight for showing up in a card bag, if available
+    u8 cardShopChance;  ///< [0x21] weight for showing up in Flopside's card shop, if available
     /*
         GSW(0)  -> seq indicator
         000-010 -> 0
@@ -82,8 +82,8 @@ typedef struct
         Others unused
     */
     u8 dispFlags; ///< [0x27]
-/* 0x28 */ s16 tribe; // For the NPCs on cards
-/* 0x2A */ s16 sortValue; // For sorting in shops, higher value -> lower on the list
+    s16 tribe;  ///< [0x28] For the NPCs on cards
+    s16 sortValue;  ///< [0x2A] For sorting in shops, higher value -> lower on the list
 } ItemData;
 SIZE_ASSERT(ItemData, 0x2c)
 

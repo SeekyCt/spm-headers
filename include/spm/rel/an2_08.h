@@ -41,7 +41,7 @@ typedef struct RpgWork {
     RpgMenu* menus; ///< [0x08]
     RpgNPC rpgNpcInfo[3]; ///< [0x0C]
     s32 statusEffects; ///< [0x54]
-/* 0x58 */ s32 statusEffectsTimer[15]; // The amount of time in turns until a status effect wears off
+    s32 statusEffectsTimer[15];  ///< [0x58] The amount of time in turns until a status effect wears off
     s32 totalScore; ///< [0x94]
 } RpgWork; //sizeof 0x98
 SIZE_ASSERT(RpgWork, 0x98)

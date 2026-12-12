@@ -13,7 +13,7 @@ USING(wii::os::OSMutex)
 
 typedef struct _MEMAllocation
 {
-/* 0x0 */ u16 magic; // 'UD' / 'FR'
+    u16 magic;  ///< [0x0] 'UD' / 'FR'
     u16 flags; ///< [0x2]
     u32 size; ///< [0x4]
     struct _MEMAllocation * prev; ///< [0x8]
@@ -23,7 +23,7 @@ SIZE_ASSERT(MEMAllocation, 0x10)
 
 typedef struct _MEMEXPHeap
 {
-/* 0x00 */ u32 magic; // 'EXPH'
+    u32 magic;  ///< [0x00] 'EXPH'
     struct _MEMEXPHeap * prevHeap; ///< [0x04]
     struct _MEMEXPHeap * nextHeap; ///< [0x08]
     u8 unknown_0xc[0x18 -  0xc]; ///< [0x0C]

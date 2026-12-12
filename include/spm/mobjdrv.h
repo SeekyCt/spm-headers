@@ -81,11 +81,11 @@ typedef struct _MobjEntry
     u8 unknown_0x21c[0x230 - 0x21c]; ///< [0x21C]
     void * userWork; ///< [0x230]
     u8 unknown_0x234[0x23c - 0x234]; ///< [0x234]
-/* 0x23C */ s32 evtId; // id of the EvtEntry from mobjRunEvent
-/* 0x240 */ MobjUpdateFunc * updateFunction; // runs every frame in mobjMain
-/* 0x244 */ EvtScriptCode * interactScript; // ran when the player interacts with the object
-/* 0x248 */ EvtScriptCode * afterInteractScript; // usage varies by MOBJ
-/* 0x24C */ s32 state; // values vary by MOBJ
+    s32 evtId;  ///< [0x23C] id of the EvtEntry from mobjRunEvent
+    MobjUpdateFunc * updateFunction;  ///< [0x240] runs every frame in mobjMain
+    EvtScriptCode * interactScript;  ///< [0x244] ran when the player interacts with the object
+    EvtScriptCode * afterInteractScript;  ///< [0x248] usage varies by MOBJ
+    s32 state;  ///< [0x24C] values vary by MOBJ
     s32 unknown_0x250; ///< [0x250]
     s32 collectedVar; ///< [0x254]
     u8 unknown_0x258[0x2a8 - 0x258]; ///< [0x258]
@@ -101,10 +101,10 @@ SIZE_ASSERT(MobjOtherEntry, 0x18)
 
 typedef struct
 {
-/* 0x00 */ s32 entryCountMax; // 0x100
-/* 0x04 */ MobjEntry * entries; // array of entryCountMax length
+    s32 entryCountMax;  ///< [0x00] 0x100
+    MobjEntry * entries;  ///< [0x04] array of entryCountMax length
     u8 unknown_0x8[0x10 - 0x8]; ///< [0x08]
-/* 0x10 */ MobjOtherEntry * otherEntries; // array of entryCountMax length
+    MobjOtherEntry * otherEntries;  ///< [0x10] array of entryCountMax length
     bool unkFlag; ///< [0x14]
     u8 unknown_0x15[0x18 - 0x15]; ///< [0x15]
 } MobjWork;

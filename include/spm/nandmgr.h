@@ -75,22 +75,22 @@ SIZE_ASSERT(SaveFile, 0x25b8)
 typedef struct
 {
     u32 flag; ///< [0x000]
-/* 0x004 */ void * openingBuffer; // used by NANDSafeOpenAsync
-/* 0x008 */ size_t openingBufferSize; // 0x4000
+    void * openingBuffer;  ///< [0x004] used by NANDSafeOpenAsync
+    size_t openingBufferSize;  ///< [0x008] 0x4000
     u8 unknown_0xc[0x10 - 0xc]; ///< [0x00C]
-/* 0x010 */ SaveFile * saves; // array of 4
-/* 0x014 */ void * tempSaveFile; // NAND_TEMP_SAVE_FILE_SIZE bytes
+    SaveFile * saves;  ///< [0x010] array of 4
+    void * tempSaveFile;  ///< [0x014] NAND_TEMP_SAVE_FILE_SIZE bytes
     char homedir[64]; ///< [0x018]
     NANDFileInfo fileInfo; ///< [0x058]
     NANDCommandBlock commandBlock; ///< [0x0E4]
     NANDBanner * banner; ///< [0x19C]
-/* 0x1A0 */ u32 bannerSize; // omits unused iconTextures
+    u32 bannerSize;  ///< [0x1A0] omits unused iconTextures
     void * tempBanner; ///< [0x1A4]
     u32 answer; ///< [0x1A8]
-/* 0x1AC */ u32 task; // used by task main functions to track progress
+    u32 task;  ///< [0x1AC] used by task main functions to track progress
     s32 stage; ///< [0x1B0]
     s32 code; ///< [0x1B4]
-/* 0x1B8 */ s32 saveId; // slot of save file to work on
+    s32 saveId;  ///< [0x1B8] slot of save file to work on
 #ifdef SPM_KR0
     wchar16_t * unknown_0x1c0; ///< [0x1C0]
     wchar16_t * unknown_0x1c4; ///< [0x1C0]

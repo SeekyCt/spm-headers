@@ -495,10 +495,10 @@ SIZE_ASSERT(IconEntry, 0x4c)
 
 typedef struct
 {
-/* 0x00 */ s32 num; // 0x100
-/* 0x04 */ IconEntry * entries; // array of num
-/* 0x08 */ FileEntry * wiconTpl; // wicon.tpl from dvd root
-/* 0x0C */ FileEntry * wiconBin; // wicon.bin from dvd root
+    s32 num;  ///< [0x00] 0x100
+    IconEntry * entries;  ///< [0x04] array of num
+    FileEntry * wiconTpl;  ///< [0x08] wicon.tpl from dvd root
+    FileEntry * wiconBin;  ///< [0x0C] wicon.bin from dvd root
 } IconWork;
 SIZE_ASSERT(IconWork, 0x10)
 

@@ -35,15 +35,15 @@ typedef struct
     u16 flags; ///< [0x90]
     u16 priority; ///< [0x92]
     s16 openP3; ///< [0x94]
-/* 0x96 */ u8 unknown_0x96[0x98 - 0x96]; // possibly padding?
+    u8 unknown_0x96[0x98 - 0x96];  ///< [0x96] possibly padding?
     s32 entrynum; ///< [0x98]
 } DVDEntry;
 SIZE_ASSERT(DVDEntry, 0x9c)
 
 typedef struct
 {
-/* 0x0 */ DVDEntry * entries; // array of num
-/* 0x4 */ s32 num; // 0x200
+    DVDEntry * entries;  ///< [0x0] array of num
+    s32 num;  ///< [0x4] 0x200
 } DVDWork;
 SIZE_ASSERT(DVDWork, 0x8)
 

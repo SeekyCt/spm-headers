@@ -9,7 +9,7 @@ typedef struct
 {
     s32 type; ///< [0x00]
     const char * npcName; ///< [0x04]
-/* 0x08 */ s32 * items; // [itemId, price, arg] repeated then [-1]
+    s32 * items;  ///< [0x08] [itemId, price, arg] repeated then [-1]
     const char * case1Name; ///< [0x0C]
     const char * case2Name; ///< [0x10]
 } EvtShopDef;

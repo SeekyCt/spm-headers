@@ -54,7 +54,7 @@ typedef struct _WindowEntry
     Vec2 scale; ///< [0x14]
     u8 unknown_0x1c[0x20 - 0x1c]; ///< [0x1C]
     s64 lastUpdateTime; ///< [0x20]
-/* 0x28 */ SmartAllocation * speakerSp; // smart pointer to MsgSpeaker
+    SmartAllocation * speakerSp;  ///< [0x28] smart pointer to MsgSpeaker
     u8 unknown_0x2c[0x30 - 0x2c]; ///< [0x2C]
     Vec3 speakerPos; ///< [0x30]
     WindowFunc * mainFunc; ///< [0x3C]

@@ -36,8 +36,8 @@ DECOMP_STATIC(DispCallback * dispdrv_currentCallbackPtr)
 
 typedef struct
 {
-/* 0x0 */ u32 left; // offset to left side of screen
-/* 0x4 */ u32 top; // offset from top of screen
+    u32 left;  ///< [0x0] offset to left side of screen
+    u32 top;  ///< [0x4] offset from top of screen
     u32 width; ///< [0x8]
     u32 height; ///< [0xC]
 } DispScissor;
