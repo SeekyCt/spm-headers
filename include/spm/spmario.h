@@ -7,8 +7,8 @@
 
 #include <common.h>
 #include <spm/swdrv.h>
-#include <wii/os.h>
 #include <wii/mtx.h>
+#include <wii/os.h>
 
 CPP_WRAPPER(spm::spmario)
 
@@ -58,7 +58,8 @@ typedef struct
     u8 lsw[1024]; ///< [0xD84]
     SwCoinEntry coinEntries[32]; ///< [0x1184]
     u8 unknown_0x1a84[0x1b00 - 0x1a84]; ///< [0x1A84]
-    bool disableRumble[4];  ///< [0x1B00] overrides to force off wpadmgr's enableRumble, index controller id
+    bool disableRumble[4];  ///< [0x1B00] overrides to force off wpadmgr's enableRumble, index
+                            ///< controller id
     u8 unknown_0x1b04[0x1b08 - 0x1b04]; ///< [0x1B04]
 } SpmarioGlobals;
 SIZE_ASSERT(SpmarioGlobals, 0x1b08)

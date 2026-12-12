@@ -1,8 +1,8 @@
 #include <common.h>
 #include <spm/camdrv.h>
 #include <spm/effdrv.h>
-#include <wii/mtx.h>
 #include <wii/gx.h>
+#include <wii/mtx.h>
 
 CPP_WRAPPER(spm::item_exe)
 
@@ -11,7 +11,8 @@ USING(spm::effdrv::EffEntry)
 USING(spm::effdrv::EffTargetUnion)
 USING(wii::mtx::Vec3)
 
-struct EffItemExe {
+struct EffItemExe
+{
     bool field0_0x0; ///< [0x0]
     u8 padding_0x1[0x4 - 0x1]; ///< [0x1]
     s32 effSubDatId; ///< [0x4]

@@ -26,7 +26,7 @@ typedef struct _MEMEXPHeap
     u32 magic;  ///< [0x0] 'EXPH'
     struct _MEMEXPHeap * prevHeap; ///< [0x4]
     struct _MEMEXPHeap * nextHeap; ///< [0x8]
-    u8 unknown_0xc[0x18 -  0xc]; ///< [0xC]
+    u8 unknown_0xc[0x18 - 0xc]; ///< [0xC]
     void * start; ///< [0x18]
     void * end; ///< [0x1C]
     u8 unknown_0x20[0x3c - 0x20]; ///< [0x20]
@@ -54,13 +54,15 @@ typedef struct
 } MEMAllocator;
 SIZE_ASSERT(MEMAllocator, 0x10)
 
-typedef struct {
+typedef struct
+{
     void * prevObject; ///< [0x0]
     void * nextObject; ///< [0x4]
 } MEMLink;
 SIZE_ASSERT(MEMLink, 0x8)
 
-typedef struct {
+typedef struct
+{
     void * headObject; ///< [0x0]
     void * tailObject; ///< [0x4]
     u16 numObjects; ///< [0x8]

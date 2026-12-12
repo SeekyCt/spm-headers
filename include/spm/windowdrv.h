@@ -19,7 +19,7 @@ USING(wii::mtx::Vec3)
 
 struct _WindowEntry;
 
-typedef void (WindowFunc)(struct _WindowEntry * entry);
+typedef void(WindowFunc)(struct _WindowEntry * entry);
 
 typedef struct _WindowEntry
 {
@@ -130,8 +130,8 @@ void windowDispGX_ItemBox(Unk, GXColor colour, f32 x, f32 y, f32 width, f32 heig
 /*
     Draws a solid colour rectangle with a black border
 */
-void windowDispGX2_Waku_col(Mtx34 mtx, u32 gxTexMapId, GXColor colour, f32 x, f32 y,
-                            f32 width, f32 height, f32 curve);
+void windowDispGX2_Waku_col(Mtx34 mtx, u32 gxTexMapId, GXColor colour, f32 x, f32 y, f32 width,
+                            f32 height, f32 curve);
 
 /*
     Checks flag & 2 for a window

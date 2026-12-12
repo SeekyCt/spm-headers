@@ -1,12 +1,13 @@
 #pragma once
 
 #include <common.h>
-#include <spm/evtmgr.h>
 #include <evt_cmd.h>
+#include <spm/evtmgr.h>
 
 CPP_WRAPPER(spm::an2_08)
 
-typedef struct RpgNPC {
+typedef struct RpgNPC
+{
     s32 flags; ///< [0x0]
     s32 stunTime; ///< [0x4]
     s32 maxHp; ///< [0x8]
@@ -16,13 +17,15 @@ typedef struct RpgNPC {
 } RpgNPC;
 SIZE_ASSERT(RpgNPC, 0x18)
 
-typedef struct RpgMenuOption {
+typedef struct RpgMenuOption
+{
     const char * name; ///< [0x0]
     s32 index; ///< [0x4]
 } RpgMenuOption;
 SIZE_ASSERT(RpgMenuOption, 0x8)
 
-typedef struct RpgMenu {
+typedef struct RpgMenu
+{
     u16 flags; ///< [0x0]
     u16 __pad_02; ///< [0x2]
     f32 unk_04; ///< [0x4]
@@ -35,18 +38,20 @@ typedef struct RpgMenu {
 } RpgMenu;
 SIZE_ASSERT(RpgMenu, 0x9c)
 
-typedef struct RpgWork {
+typedef struct RpgWork
+{
     s32 flags; ///< [0x0]
     s32 num; ///< [0x4]
-    RpgMenu* menus; ///< [0x8]
+    RpgMenu * menus; ///< [0x8]
     RpgNPC rpgNpcInfo[3]; ///< [0xC]
     s32 statusEffects; ///< [0x54]
-    s32 statusEffectsTimer[15];  ///< [0x58] The amount of time in turns until a status effect wears off
+    s32 statusEffectsTimer[15]; ///< [0x58] The amount of time in turns until a status effect wears
+                                ///< off
     s32 totalScore; ///< [0x94]
-} RpgWork; //sizeof 0x98
+} RpgWork; // sizeof 0x98
 SIZE_ASSERT(RpgWork, 0x98)
 
-DECOMP_STATIC(RpgWork *rpgdrv_wp)
+DECOMP_STATIC(RpgWork * rpgdrv_wp)
 DECOMP_STATIC(const char * lbl_80def2c8[4])
 
 EVT_DECLARE(begin_rpg_parent_evt)
@@ -63,8 +68,9 @@ EVT_DECLARE(rpg_snd_miss_evt)
 EVT_DECLARE(rpg_snd_hit_evt)
 
 UNKNOWN_FUNCTION(func_80c6c908)
-s32 rpgHandleMenu(s32 type, RpgMenuOption* options);
-u32 func_80c6cccc(double param_1,double param_2,double param_3,double param_4, s32 type, u16 param_6);
+s32 rpgHandleMenu(s32 type, RpgMenuOption * options);
+u32 func_80c6cccc(double param_1, double param_2, double param_3, double param_4, s32 type,
+                  u16 param_6);
 UNKNOWN_FUNCTION(func_80c6ce24)
 void rpg_screen_draw();
 

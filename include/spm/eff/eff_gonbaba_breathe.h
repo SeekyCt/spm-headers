@@ -1,7 +1,7 @@
 #include <common.h>
 #include <spm/effdrv.h>
-#include <wii/mtx.h>
 #include <wii/gx.h>
+#include <wii/mtx.h>
 
 CPP_WRAPPER(spm::eff_gonbaba)
 

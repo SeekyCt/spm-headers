@@ -22,7 +22,7 @@ USING(wii::mtx::Vec3i)
 USING(wii::mtx::Mtx34)
 
 // Returns an override for the name
-typedef const char * (MarioAnimChangeHandler)(const char * newAnimName);
+typedef const char *(MarioAnimChangeHandler) (const char * newAnimName);
 
 enum PlayerCharacter
 {
@@ -53,17 +53,17 @@ SIZE_ASSERT(MarioJumpFallPara, 0x34)
 /*
     Called every frame, fairy is deleted when true is returned
 */
-typedef bool (MarioFairyFlagDeleteFunc)(void * data, bool deletionHint);
+typedef bool(MarioFairyFlagDeleteFunc)(void * data, bool deletionHint);
 
 /*
     Called when deleted, unless deleted from flag delete func
 */
-typedef void (MarioFairyDeleteFunc)(void * data, void * param);
+typedef void(MarioFairyDeleteFunc)(void * data, void * param);
 
 /*
     Called every frame, commands unknown
 */
-typedef void (MarioFairyMainFunc)(void * data, s32 command);
+typedef void(MarioFairyMainFunc)(void * data, s32 command);
 
 typedef struct _MarioFairy
 {
@@ -93,18 +93,18 @@ struct _MarioStatus;
         1 start
         2 restart?
 */
-typedef bool (MarioStatusMainFunc)(struct _MarioStatus * status, Vec3 * iconPos, s32 command);
+typedef bool(MarioStatusMainFunc)(struct _MarioStatus * status, Vec3 * iconPos, s32 command);
 
 /*
     Returns true if it should be deleted, false otherwise
     Return is ignored except in marioStatusDeleteAll
-*/ 
-typedef bool (MarioStatusDeleteFunc)(struct _MarioStatus * status, s32 level); 
+*/
+typedef bool(MarioStatusDeleteFunc)(struct _MarioStatus * status, s32 level);
 
 /*
     Called on map change
 */
-typedef void (MarioStatusMapChangeFunc)(struct _MarioStatus * status);
+typedef void(MarioStatusMapChangeFunc)(struct _MarioStatus * status);
 
 typedef struct _MarioStatus
 {
@@ -139,7 +139,7 @@ enum MarioGravityType
         1 update
         2 end
 */
-typedef void (MarioAcrobatCallback)(s32 command);
+typedef void(MarioAcrobatCallback)(s32 command);
 
 typedef struct
 {
@@ -151,7 +151,7 @@ SIZE_ASSERT(MarioPaneBoundary, 0x8)
 /*
     Returns true if the pane change is allowed
 */
-typedef bool (MarioPaneChangeFunc)(s32 newPane);
+typedef bool(MarioPaneChangeFunc)(s32 newPane);
 
 #define MOT_STAY 0x00 // Standing still
 #define MOT_WALK 0x01 // Walking slowly
@@ -276,7 +276,6 @@ typedef bool (MarioPaneChangeFunc)(s32 newPane);
 // Paper pose on
 #define MARIO_DISP_FLAG_PAPER 0x40000000
 
-
 typedef struct
 {
     /*
@@ -366,28 +365,29 @@ typedef struct
     Vec3 axisRotation; ///< [0xB0]
     Vec3 scale; ///< [0xBC]
     u8 unknown_0xc8[0xf8 - 0xc8]; ///< [0xC8]
-    Vec3 lastJumpStartEndPos;  ///< [0xF8] last position before a jump state occurs & upon landing, updates in mot_stay and jump init
-    Vec3 lastFallPeakPos;  ///< [0x104] last position before beginning to fall
+    Vec3 lastJumpStartEndPos; ///< [0xF8] last position before a jump state occurs & upon landing,
+                              ///< updates in mot_stay and jump init
+    Vec3 lastFallPeakPos; ///< [0x104] last position before beginning to fall
     u8 unknown_0x104[0x120 - 0x110]; ///< [0x110]
     s32 camId; ///< [0x120]
     u8 unknown_0x124[0x128 - 0x124]; ///< [0x124]
     Vec3i framebufferPos; ///< [0x128]
     u8 unknown_0x134[0x148 - 0x134]; ///< [0x134]
-    f32 xzSpeed;  ///< [0x148] current horizontal speed
-    f32 walkSpeed;  ///< [0x14C] base walk speed
-    f32 dashSpeed;  ///< [0x150] base dash speed
+    f32 xzSpeed; ///< [0x148] current horizontal speed
+    f32 walkSpeed; ///< [0x14C] base walk speed
+    f32 dashSpeed; ///< [0x150] base dash speed
     f32 unknown_0x154; ///< [0x154]
-    f32 swimSpeed;  ///< [0x158] base swim speed
+    f32 swimSpeed; ///< [0x158] base swim speed
     f32 unknown_0x15C; ///< [0x15C]
-    f32 lastGroundSpeed;  ///< [0x160] xzSpeed when last on ground
+    f32 lastGroundSpeed; ///< [0x160] xzSpeed when last on ground
     u8 unknown_0x164[0x168 - 0x164]; ///< [0x164]
     f32 stickLateralMagnitude; ///< [0x168]
     u8 unknown_0x16c[0x174 - 0x16c]; ///< [0x16C]
-    f32 directionWorld;  ///< [0x174] degrees
-    f32 directionView;  ///< [0x178] degrees
+    f32 directionWorld; ///< [0x174] degrees
+    f32 directionView; ///< [0x178] degrees
     u8 unknown_0x17c[0x180 - 0x17c]; ///< [0x17C]
-    f32 dispDirectionCurrent;  ///< [0x180] rotation of the player's model about y axis, degrees
-    f32 dispDirectionTarget;  ///< [0x184] dispDirectionCurrent transitions to this target value
+    f32 dispDirectionCurrent; ///< [0x180] rotation of the player's model about y axis, degrees
+    f32 dispDirectionTarget; ///< [0x184] dispDirectionCurrent transitions to this target value
     u8 unknown_0x188[0x194 - 0x188]; ///< [0x188]
     f32 hitboxWidth; ///< [0x194]
     f32 hitboxHeight; ///< [0x198]
@@ -396,22 +396,23 @@ typedef struct
     u8 unknown_0x1a4[0x1b4 - 0x1a4]; ///< [0x1A4]
     f32 targetMovingAngle; ///< [0x1B4]
     u8 unknown_0x1b8[0x1bc - 0x1b8]; ///< [0x1B8]
-    HitObj * hitObjBalloon;  ///< [0x1BC] Wall touching & interactable
-    HitObj * hitObjInteract;  ///< [0x1C0] Wall touching
-    HitObj * hitObjRide;  ///< [0x1C4] Floor standing on
-    HitObj * hitObjJumpFrom;  ///< [0x1C8] Floor last jumped from
-    HitObj * hitObjPush;  ///< [0x1CC] Wall running into
-    HitObj * hitObjWall;  ///< [0x1D0] Wall walking into
-    HitObj * hitObjHead;  ///< [0x1D4] Ceiling being touched
-    HitObj * hitObjUnder;  ///< [0x1D8] Floor directly under
-    HitObj * hitObjShadow;  ///< [0x1DC] Floor under where player shadow displays
-    HitObj * hitObjHammeredWall;  ///< [0x1E0] set for 1 frame and then clears
-    HitObj * hitObjLastHammeredWall;  ///< [0x1E4] Last hammered wall
-    HitObj * hitObjHammeredFloor;  ///< [0x1E8] Updates for 1 frame during hammer action on a floor and then clears, value taken directly from below
-    HitObj * hitObjLastHammeredFloor;  ///< [0x1EC] Updates only when cudge is used (?)
-    HitObj * unused_0x1f0;  ///< [0x1F0] Likely an unused hitobj
-    HitObj * hitObjWallFront2D;  ///< [0x1F4] 2D wall in front of player
-    HitObj * hitObjWallBack2D;  ///< [0x1F8] 2D wall behind player
+    HitObj * hitObjBalloon; ///< [0x1BC] Wall touching & interactable
+    HitObj * hitObjInteract; ///< [0x1C0] Wall touching
+    HitObj * hitObjRide; ///< [0x1C4] Floor standing on
+    HitObj * hitObjJumpFrom; ///< [0x1C8] Floor last jumped from
+    HitObj * hitObjPush; ///< [0x1CC] Wall running into
+    HitObj * hitObjWall; ///< [0x1D0] Wall walking into
+    HitObj * hitObjHead; ///< [0x1D4] Ceiling being touched
+    HitObj * hitObjUnder; ///< [0x1D8] Floor directly under
+    HitObj * hitObjShadow; ///< [0x1DC] Floor under where player shadow displays
+    HitObj * hitObjHammeredWall; ///< [0x1E0] set for 1 frame and then clears
+    HitObj * hitObjLastHammeredWall; ///< [0x1E4] Last hammered wall
+    HitObj * hitObjHammeredFloor; ///< [0x1E8] Updates for 1 frame during hammer action on a floor
+                                  ///< and then clears, value taken directly from below
+    HitObj * hitObjLastHammeredFloor; ///< [0x1EC] Updates only when cudge is used (?)
+    HitObj * unused_0x1f0; ///< [0x1F0] Likely an unused hitobj
+    HitObj * hitObjWallFront2D; ///< [0x1F4] 2D wall in front of player
+    HitObj * hitObjWallBack2D; ///< [0x1F8] 2D wall behind player
     /*
         0 is MOBJ interact
         1 is Bowser fire interact
@@ -452,11 +453,11 @@ typedef struct
         Known as "MultiVal" in TTYD
     */
     union ///< [0x368]
-             {
-                 u32 motTempU[7];
-                 s32 motTempS[7];
-                 f32 motTempF[7];
-             };
+    {
+        u32 motTempU[7];
+        s32 motTempS[7];
+        f32 motTempF[7];
+    };
     u8 unknown_0x384[0x3a4 - 0x384]; ///< [0x384]
     /*
         Info on entity caught with Thoreau
@@ -467,11 +468,11 @@ typedef struct
         3 MOBJ
     */
     union ///< [0x3A4]
-             {
-                 NPCEntry * npc;
-                 FairyEntry * fairy;
-                 MobjEntry * mobj;
-             } caught;
+    {
+        NPCEntry * npc;
+        FairyEntry * fairy;
+        MobjEntry * mobj;
+    } caught;
     s32 catchType; ///< [0x3A8]
     u8 unknown_0x3ac[0x3c4 - 0x3ac]; ///< [0x3AC]
     f32 unknown_0x3c4; ///< [0x3C4]
@@ -482,13 +483,13 @@ typedef struct
     Vec3 respawnPosition; ///< [0x3D8]
     u8 unknown_0x3e4[0x3ec - 0x3e4]; ///< [0x3E4]
     HitObj * hitObjRideArray[24]; ///< [0x3EC]
-    s32 numHitObjRideArray;  ///< [0x44C] number of pointers in the array above
+    s32 numHitObjRideArray; ///< [0x44C] number of pointers in the array above
     u8 unknown_0x450[0x694 - 0x450]; ///< [0x450]
     HitObj * hitObjInteractArray[50]; ///< [0x694]
-    s32 numHitObjInteractArray;  ///< [0x75C] number of pointers in the array above
+    s32 numHitObjInteractArray; ///< [0x75C] number of pointers in the array above
     u8 unknown_0x760[0x9b8 - 0x760]; ///< [0x760]
     HitObj * hitObjHeadArray[20]; ///< [0x9B8]
-    s32 numHitObjHeadArray;  ///< [0xA08] number of pointers in the array above
+    s32 numHitObjHeadArray; ///< [0xA08] number of pointers in the array above
     u8 unknown_0xa0c[0xafc - 0xa0c]; ///< [0xA0C]
     HitObj * hitObjHammerWallArray[16]; ///< [0xAFC]
     HitObj * hitObjHammerWallArray2[16]; ///< [0xB3C]
@@ -507,11 +508,11 @@ typedef struct
     s32 jumpCombo; ///< [0x133C]
     s32 jumpComboScore; ///< [0x1340]
     u8 unknown_0x1344[0x1360 - 0x1344]; ///< [0x1344]
-    s32 gravityType;  ///< [0x1360] see enum above
+    s32 gravityType; ///< [0x1360] see enum above
     // Unit vectors for each direction under current gravity
-    Vec3 gravUnitRight;  ///< [0x1364] positive x normally
-    Vec3 gravUnitUp;  ///< [0x1370] positive y normally
-    Vec3 gravUnitForward;  ///< [0x137C] positive z normally
+    Vec3 gravUnitRight; ///< [0x1364] positive x normally
+    Vec3 gravUnitUp; ///< [0x1370] positive y normally
+    Vec3 gravUnitForward; ///< [0x137C] positive z normally
     u8 unknown_0x1388[0x1480 - 0x1388]; ///< [0x1388]
     s32 nextCharacter; ///< [0x1480]
     s32 prevPixl; ///< [0x1484]
@@ -525,15 +526,15 @@ typedef struct
     s32 stylishSfxId; ///< [0x14A8]
     s32 stylishCombo; ///< [0x14AC]
     u8 unknown_0x14b0[0x14b4 - 0x14b0]; ///< [0x14B0]
-    f32 posLockTimer;  ///< [0x14B4] freezes the player in place for the stylish spin animation
+    f32 posLockTimer; ///< [0x14B4] freezes the player in place for the stylish spin animation
     u8 unknown_0x14b8[0x14c0 - 0x14b8]; ///< [0x14B8]
     u32 acrobatJoystickFlags; ///< [0x14C0]
     u8 unknown_0x14c4[0x14dc - 0x14c4]; ///< [0x14C4]
     MarioAcrobatCallback * acrobatCb; ///< [0x14DC]
     s32 acrobatStage; ///< [0x14E0]
     u8 unknown_0x14e4[0x1550 - 0x14e4]; ///< [0x14E4]
-    s32 pane;  ///< [0x1550] row of the map on z-axis the player is in, -1 if no panes
-    MarioPaneBoundary * paneBoundaries;  ///< [0x1554] null if no panes
+    s32 pane; ///< [0x1550] row of the map on z-axis the player is in, -1 if no panes
+    MarioPaneBoundary * paneBoundaries; ///< [0x1554] null if no panes
     MarioPaneChangeFunc * paneChangeFunc; ///< [0x1558]
     Vec3 facingTarget; ///< [0x155C]
     u8 unknown_0x1568[0x156c - 0x1568]; ///< [0x1568]
@@ -558,7 +559,7 @@ extern const char * marioCharPoseNames[4][2]; // indices are character id, norma
 
 extern const char * marioCharBackPoseNames[4][2];
 
-typedef void (MarioMotFunc)(MarioWork * mp);
+typedef void(MarioMotFunc)(MarioWork * mp);
 
 typedef struct
 {
@@ -567,7 +568,8 @@ typedef struct
 } MarioMotFuncs;
 SIZE_ASSERT(MarioMotFuncs, 0x8)
 
-DECOMP_STATIC(s64 mario_mainLastRunTime) // used to adjust marioGameSpeedScale for lag
+// used to adjust marioGameSpeedScale for lag
+DECOMP_STATIC(s64 mario_mainLastRunTime)
 
 /*
     In normal gameplay, this is 1.0 for every frame
@@ -722,7 +724,6 @@ bool marioPoseInit();
     Initialises marioWork
 */
 void marioInit();
-
 
 /*
     Re-initialises marioWork on map unload

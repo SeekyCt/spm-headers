@@ -1,8 +1,8 @@
 #pragma once
 
 #include <common.h>
-#include <wii/gx.h>
 #include <spm/filemgr.h>
+#include <wii/gx.h>
 
 CPP_WRAPPER(spm::sptexture)
 
@@ -26,7 +26,7 @@ extern void * sptexture_image;
 void sptextureInit();
 UNKNOWN_FUNCTION(sptextureSetUnusedBool)
 void sptextureMain();
-void sptextureGet(u32 id, GXTexObj *dest);
+void sptextureGet(u32 id, GXTexObj * dest);
 UNKNOWN_FUNCTION(sptextureIsLoaded)
 
 CPP_WRAPPER_END()

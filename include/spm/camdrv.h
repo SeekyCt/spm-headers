@@ -5,9 +5,9 @@
 #pragma once
 
 #include <common.h>
-#include <wii/os.h>
 #include <wii/gx.h>
 #include <wii/mtx.h>
+#include <wii/os.h>
 
 CPP_WRAPPER(spm::camdrv)
 
@@ -18,7 +18,7 @@ USING(wii::mtx::Mtx44)
 USING(wii::os::OSTime)
 
 struct _CamEntry;
-typedef void (CamDispFunc)(struct _CamEntry * entry);
+typedef void(CamDispFunc)(struct _CamEntry * entry);
 
 #define CAMFLAG_16_9 0x10000000
 #define CAMFLAG_LoadBin 0x1
@@ -57,7 +57,7 @@ typedef struct _CamEntry
     f32 viewport[6]; ///< [0x20]
     f32 projection[7]; ///< [0x38]
     Mtx34 viewMtx; ///< [0x54]
-    u8 unknown_0x84[0x94-0x84]; ///< [0x84]
+    u8 unknown_0x84[0x94 - 0x84]; ///< [0x84]
     Mtx44 projMtx; ///< [0x94]
     u8 unknown_0xd4[0xf0 - 0xd4]; ///< [0xD4]
     f32 top; ///< [0xF0]
@@ -75,7 +75,8 @@ typedef struct _CamEntry
     f32 aspect; ///< [0x18C]
     f32 near; ///< [0x190]
     f32 far; ///< [0x194]
-    s32 isOrthoToggle; ///< [0x198] overwrites isOrthro every frame, change this if you want to make the world look 3d, not isOrthro
+    s32 isOrthoToggle; ///< [0x198] overwrites isOrthro every frame, change this if you want to make
+                       ///< the world look 3d, not isOrthro
     u8 unknown_0x19c[0x20c - 0x19c]; ///< [0x19C]
     Vec3 zoomStartPos; ///< [0x20C]
     Vec3 zoomStartTarget; ///< [0x218]
@@ -114,14 +115,14 @@ void camInit();
 /*
     Creates a perspective camera
 */
-CamEntry * camEntryPersp(f32 fovY, f32 aspect, f32 near, f32 far, f32 param_5,
-                         f32 param_6, s32 cam_no, CamDispFunc * callback);
+CamEntry * camEntryPersp(f32 fovY, f32 aspect, f32 near, f32 far, f32 param_5, f32 param_6,
+                         s32 cam_no, CamDispFunc * callback);
 
 /*
     Creates an orthographic camera
 */
-CamEntry * camEntryOrtho(f32 top, f32 bottom, f32 left, f32 right, f32 near,
-                         f32 far, s32 cam_no, CamDispFunc * callback);
+CamEntry * camEntryOrtho(f32 top, f32 bottom, f32 left, f32 right, f32 near, f32 far, s32 cam_no,
+                         CamDispFunc * callback);
 
 UNKNOWN_FUNCTION(func_800550f8)
 

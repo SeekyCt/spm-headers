@@ -2,8 +2,8 @@
 
 #include <common.h>
 #include <evt_cmd.h>
-#include <spm/npcdrv.h>
 #include <spm/evtmgr.h>
+#include <spm/npcdrv.h>
 
 CPP_WRAPPER(spm::npc_tile)
 

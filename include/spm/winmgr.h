@@ -5,8 +5,8 @@
 #pragma once
 
 #include <common.h>
-#include <wii/mtx.h>
 #include <wii/gx.h>
+#include <wii/mtx.h>
 
 CPP_WRAPPER(spm::winmgr)
 
@@ -15,7 +15,7 @@ USING(wii::mtx::Vec2i)
 USING(wii::gx::GXColor)
 
 struct _WinmgrEntry;
-typedef void (WinmgrFunc)(struct _WinmgrEntry * entry);
+typedef void(WinmgrFunc)(struct _WinmgrEntry * entry);
 
 typedef struct
 {
@@ -77,21 +77,23 @@ typedef struct
 {
     u16 flags; ///< [0x0]
     s16 pad_0x02; ///< [0x2]
-    s32 numSlots;  ///< [0x4] # of slots displayed in the header; i.e. 4 for "2323", 8 for "41262816"
+    s32 numSlots; ///< [0x4] # of slots displayed in the header; i.e. 4 for "2323", 8 for "41262816"
     s32 endKeyPressed; ///< [0x8]
     s32 headerWinEntryId; ///< [0xC]
     s32 padWinEntryId; ///< [0x10]
     Vec2i pos; ///< [0x14]
-    s32 digitsInputted;  ///< [0x1C] # of keys pressed
-    char input[32];  ///< [0x20] Keypad input stored here, then copied to a global char[32] array if END pressed/all slots filled
+    s32 digitsInputted; ///< [0x1C] # of keys pressed
+    char input[32]; ///< [0x20] Keypad input stored here, then copied to a global char[32] array if
+                    ///< END pressed/all slots filled
     s32 columns; ///< [0x40]
     s32 rows; ///< [0x44]
-    const char **keyDefs;  ///< [0x48] Pointer to a char * array of size keyDefNum
+    const char ** keyDefs; ///< [0x48] Pointer to a char * array of size keyDefNum
     s32 keyDefNum; ///< [0x4C]
 } WinmgrKeypad;
 SIZE_ASSERT(WinmgrKeypad, 0x50)
 
-typedef struct _WinmgrEntry{
+typedef struct _WinmgrEntry
+{
     /*
         8 is scheduled for deletion
         1 is active
@@ -107,18 +109,18 @@ typedef struct _WinmgrEntry{
     Vec2i scale; ///< [0x20]
     WindowDesc * desc; ///< [0x28]
     union ///< [0x2C]
-           {
-                WinmgrSelect *select;
-                WinmgrKeypad *keypad;
-           };
+    {
+        WinmgrSelect * select;
+        WinmgrKeypad * keypad;
+    };
     s32 priority; ///< [0x30]
 } WinmgrEntry;
 SIZE_ASSERT(WinmgrEntry, 0x34)
 
 typedef struct
 {
-    s32 entryCount;  ///< [0x0] 0x20
-    WinmgrEntry * entries;  ///< [0x4] array of entryCount
+    s32 entryCount; ///< [0x0] 0x20
+    WinmgrEntry * entries; ///< [0x4] array of entryCount
 } WinmgrWork;
 SIZE_ASSERT(WinmgrWork, 0x8)
 
@@ -187,7 +189,7 @@ void winMgrSetPriority(s32 id, s32 priority);
 /*
     Creates an item selection window
 
-    Type values: 
+    Type values:
         0 is keyItem selection
         1 is useItem selection
         2 is useItem sale
@@ -195,7 +197,7 @@ void winMgrSetPriority(s32 id, s32 priority);
         4 is shopItem pickup
         5 is card selection
         6 is card sale
-        7 is recipes selection 
+        7 is recipes selection
     Type can also be a pointer to a list of s32 item ids terminated by -1 (uses type 0's properties)
 
     Extra item is added at the start of the list
@@ -208,7 +210,6 @@ WinmgrSelect * winMgrSelectEntry(s32 type, s32 extraItem, u32 flags);
     0 means undecided
 */
 s32 winMgrSelect(WinmgrSelect * select);
-
 
 /*
     Deletes a selection window
@@ -234,7 +235,7 @@ void select_disp2(WinmgrEntry * entry);
 
 /*
     Unused function to display "msg_window_item_cancel"
-    This message is defined twice, as either a go back with 1 or 
+    This message is defined twice, as either a go back with 1 or
     select with 2 instruction
     Seems to have originally been intended for recipe selection
 */

@@ -32,7 +32,6 @@ EVT_DECLARE_USER_FUNC(evt_snd_get_bgm_name, 2)
 // evt_snd_sfxon(const char * name)
 EVT_DECLARE_USER_FUNC(evt_snd_sfxon, 1)
 
-
 UNKNOWN_FUNCTION(func_800d2834)
 UNKNOWN_FUNCTION(func_800d2894)
 

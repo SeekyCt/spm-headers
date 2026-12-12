@@ -119,28 +119,31 @@ DECOMP_STATIC(MemWork * memory_wp)
 
 typedef struct _SmartAllocation
 {
-    void * data;  ///< [0x0] space on the smart heap for the user to put their data, may change during lifetime
+    void * data;  ///< [0x0] space on the smart heap for the user to put their data, may change
+                  ///< during lifetime
     size_t size;  ///< [0x4] size of the space for data on the smart heap
-    struct _FileEntry * fileEntry;  ///< [0x8] set if this allocation is being used for a file, gives special behaviour
-    u16 flag;  ///< [0xC] 1 for in use, 0 otherwise
-    u8 type;  ///< [0xE] used to group for de-allocation
-    u8 unknown_0xf;  ///< [0xF] padding?
-    size_t spaceAfter;  ///< [0x10] space after the data before the next allocated data (or the end of the heap)
-    struct _SmartAllocation * next;  ///< [0x14] next item in the allocated or free linked list
-    struct _SmartAllocation * prev;  ///< [0x18] previous item in the allocated or free linked list
+    struct _FileEntry * fileEntry; ///< [0x8] set if this allocation is being used for a file, gives
+                                   ///< special behaviour
+    u16 flag; ///< [0xC] 1 for in use, 0 otherwise
+    u8 type; ///< [0xE] used to group for de-allocation
+    u8 unknown_0xf; ///< [0xF] padding?
+    size_t spaceAfter; ///< [0x10] space after the data before the next allocated data (or the end
+                       ///< of the heap)
+    struct _SmartAllocation * next; ///< [0x14] next item in the allocated or free linked list
+    struct _SmartAllocation * prev; ///< [0x18] previous item in the allocated or free linked list
 } SmartAllocation;
 SIZE_ASSERT(SmartAllocation, 0x1c)
 
 typedef struct
 {
-    void * heapStart;  ///< [0x0] pointer to the block of allocated memory to work with
+    void * heapStart; ///< [0x0] pointer to the block of allocated memory to work with
     SmartAllocation allocations[SMART_ALLOCATION_MAX]; ///< [0x4]
-    size_t heapStartSpace;  ///< [0xE004] free space at the beginning of the heap
-    SmartAllocation * allocatedStart;  ///< [0xE008] first item in the allocated linked list
-    SmartAllocation * allocatedEnd;  ///< [0xE00C] last item in the allocated linked list
-    SmartAllocation * freeStart;  ///< [0xE010] first item in free allocation linked list
-    SmartAllocation * freeEnd;  ///< [0xE014] last item in free allocation linked list
-    u32 freedThisFrame;  ///< [0xE018] number of allocations freed this frame
+    size_t heapStartSpace; ///< [0xE004] free space at the beginning of the heap
+    SmartAllocation * allocatedStart; ///< [0xE008] first item in the allocated linked list
+    SmartAllocation * allocatedEnd; ///< [0xE00C] last item in the allocated linked list
+    SmartAllocation * freeStart; ///< [0xE010] first item in free allocation linked list
+    SmartAllocation * freeEnd; ///< [0xE014] last item in free allocation linked list
+    u32 freedThisFrame; ///< [0xE018] number of allocations freed this frame
 } SmartWork;
 SIZE_ASSERT(SmartWork, 0xe01c)
 
@@ -177,7 +180,7 @@ void smartInit();
 /*
     Frees all allocations of a certain type
     Freeing type 3 also frees type 4
-*/  
+*/
 void smartAutoFree(s32 type);
 
 /*

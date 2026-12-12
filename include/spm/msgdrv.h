@@ -15,7 +15,7 @@ USING(spm::memory::SmartAllocation)
 USING(spm::windowdrv::WindowEntry)
 USING(wii::dvd::DVDFileInfo)
 
-typedef void (MsgSpeakerFunc)(s32 state, SmartAllocation * speakerSp);
+typedef void(MsgSpeakerFunc)(s32 state, SmartAllocation * speakerSp);
 
 typedef struct
 {
@@ -38,7 +38,7 @@ typedef struct
     s32 cellCount; ///< [0x38]
     MsgCell cells[2560]; ///< [0x3C]
     u8 unknown_0x3c[0xf1fc - 0xf03c]; ///< [0xF03C]
-    MsgSpeakerFunc * mainFunc;  ///< [0xF1FC] Called multiple times in msgMain with different states
+    MsgSpeakerFunc * mainFunc; ///< [0xF1FC] Called multiple times in msgMain with different states
     u8 unknown_0xf200[0xf204 - 0xf200]; ///< [0xF200]
     char npcName[32]; ///< [0xF204]
     u8 unknown_0xf224[0xf228 - 0xf224]; ///< [0xF224]
@@ -53,8 +53,8 @@ typedef struct
     u8 talkVolume; ///< [0xF22C]
     u8 unknown_0xf22d[0xf24b - 0xf22d]; ///< [0xF22D]
     WindowEntry * window; ///< [0xF24C]
-    s32 talkPoseTime;  ///< [0xF250] frames remaining to be in the talking animation
-    s32 isInTalkPose;  ///< [0xF254] 1 if in talking animation, 0 otherwise
+    s32 talkPoseTime; ///< [0xF250] frames remaining to be in the talking animation
+    s32 isInTalkPose; ///< [0xF254] 1 if in talking animation, 0 otherwise
 } MsgSpeaker;
 SIZE_ASSERT(MsgSpeaker, 0xf258)
 
@@ -63,13 +63,13 @@ typedef struct
     u32 size; ///< [0x0]
     const char * contents; ///< [0x4]
     s32 messageCount; ///< [0x8]
-    SmartAllocation *messages; ///< [0xC]
+    SmartAllocation * messages; ///< [0xC]
 } MsgFile;
 SIZE_ASSERT(MsgFile, 0x10)
 
 typedef struct
 {
-    MsgFile files[9];  ///< [0x0] 0 is global.txt
+    MsgFile files[9]; ///< [0x0] 0 is global.txt
     s32 hoshi_2AnimPoseId; ///< [0x90]
     bool discReadFinished; ///< [0x94]
     bool parseFinished; ///< [0x95]
@@ -82,8 +82,8 @@ DECOMP_STATIC(MsgWork msgdrv_work)
 
 typedef struct
 {
-    const char *nameOffset; ///< [0x0]
-    const char *contentsOffset; ///< [0x4]
+    const char * nameOffset; ///< [0x0]
+    const char * contentsOffset; ///< [0x4]
 } MsgEntry;
 SIZE_ASSERT(MsgEntry, 0x8)
 
@@ -105,8 +105,10 @@ typedef struct
 } MsgTalkSfxGroup;
 SIZE_ASSERT(MsgTalkSfxGroup, 0x10)
 
-DECOMP_STATIC(MsgTalkSfxGroup * msgdrv_talkSfxGroups[14]) // index MsgSpeaker.talkSfxGroup
-DECOMP_STATIC(const char * msgdrv_skipSfx[16]) //  index MsgSpeaker.talkSfxGroup
+// index MsgSpeaker.talkSfxGroup
+DECOMP_STATIC(MsgTalkSfxGroup * msgdrv_talkSfxGroups[14])
+//  index MsgSpeaker.talkSfxGroup
+DECOMP_STATIC(const char * msgdrv_skipSfx[16])
 
 typedef struct
 {
@@ -114,10 +116,12 @@ typedef struct
     const char * closeName; ///< [0x4]
 } MsgOpenCloseSfxGroup;
 SIZE_ASSERT(MsgOpenCloseSfxGroup, 0x8)
-DECOMP_STATIC(MsgOpenCloseSfxGroup msgdrv_openCloseSfxGroups[32]) // index WindowEntry.type
+// index WindowEntry.type
+DECOMP_STATIC(MsgOpenCloseSfxGroup msgdrv_openCloseSfxGroups[32])
 
 // "msg/XX"
-DECOMP_STATIC(const char * msgdrv_language_dir[8]) // index gp->language
+// index gp->language
+DECOMP_STATIC(const char * msgdrv_language_dir[8])
 
 /*
     Closes file and sets discReadFinished

@@ -18,7 +18,7 @@ USING(spm::seqdrv::_SeqWork)
 
 #define SEQ_COUNT 6
 
-typedef void (SeqFunc)(struct _SeqWork *);
+typedef void(SeqFunc)(struct _SeqWork *);
 
 typedef struct
 {

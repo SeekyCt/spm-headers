@@ -24,7 +24,7 @@ enum FairyExtraNo
 struct _FairyEntry;
 
 // Returns an override for the name
-typedef const char * (FairyAnimChangeHandler)(struct _FairyEntry * fairy, const char * newAnimName);
+typedef const char *(FairyAnimChangeHandler) (struct _FairyEntry * fairy, const char * newAnimName);
 
 typedef struct _FairyEntry
 {
@@ -155,7 +155,7 @@ UNKNOWN_FUNCTION(func_8011ea48)
 */
 void fairyEnterRunMode(FairyEntry * fairy, s32 runMode);
 void fairyIdEnterRunMode(s32 id, s32 runMode);
-    // Less checks & clears flag2 0x1 instead of setting
+// Less checks & clears flag2 0x1 instead of setting
 void fairyEnterRunModeAlt(FairyEntry * fairy, s32 RunMode);
 void fairyIdEnterRunMode0(s32 id);
 void fairyIdEnterRunMode1(s32 id);
@@ -186,7 +186,7 @@ s32 fairyGetNumExtra();
 UNKNOWN_FUNCTION(func_8011f39c)
 UNKNOWN_FUNCTION(func_8011f3b0)
 
-void func_8011f45c(double param_1, FairyEntry *fairy, Vec3 *position);
+void func_8011f45c(double param_1, FairyEntry * fairy, Vec3 * position);
 
 UNKNOWN_FUNCTION(func_8011f534)
 

@@ -15,6 +15,7 @@ USING(spm::evtmgr::EvtEntry)
 USING(spm::mobjdrv::MobjEntry)
 
 // evt_mobj_sui handles switches, specifically those with a distinctive yellow stand
+// clang-format off
 enum MobjSuiType
 {
     MOBJ_SUI_BLUE,        // Blue Switch
@@ -36,6 +37,7 @@ enum MobjSuiType
     MOBJ_SUI_STG3_PINK,   // 3-3 Switch in the pink state, toggles to light blue on hit
     MOBJ_SUI_STG3_BLUE_2D // 2D-only Blue Switch, like type 0x04 but with the tile texture
 };
+// clang-format on
 
 // evt_mobj_blk handles blocks
 enum MobjBlkType
@@ -148,7 +150,8 @@ s32 mobj_sui_stg3(MobjEntry * mobj);
 
 // evt_mobj_sui(s32 type, const char * instanceName, f32 x, f32 y, f32 z,
 //              EvtScriptCode * hitScript, EvtVar/bool inactive, void * stg3SuiNames)
-// stg3SuiNames is an instanceName array exclusively used for sui types 15/16 (Pink/Blue) to toggle other switches with types 15/16
+// stg3SuiNames is an instanceName array exclusively used for sui types 15/16 (Pink/Blue) to toggle
+// other switches with types 15/16
 EVT_DECLARE_USER_FUNC(evt_mobj_sui, 8)
 
 UNKNOWN_FUNCTION(mobj_jump_kumo)
@@ -166,15 +169,16 @@ UNKNOWN_FUNCTION(mobj_hunmer_blk)
 //              EvtScriptCode * interactScript, EvtVar inactive)
 EVT_DECLARE_USER_FUNC(evt_mobj_hunmer_blk, 7)
 
-s32 mobj_zyo(MobjEntry *entry);
+s32 mobj_zyo(MobjEntry * entry);
 UNKNOWN_FUNCTION(func_800f5a48)
 
 // evt_mobj_zyo(const char * name, s32 lockItemId, f32 x, f32 y, f32 z, f32 yRotation,
 //              EvtScriptCode * interactScript, EvtScriptCode * openScript, EvtVar inactive)
-// The interactScript normally handles window selection logic (although this is NOT hardcoded), openScript handles what happens after the lock is opened.
+// The interactScript normally handles window selection logic (although this is NOT hardcoded),
+// openScript handles what happens after the lock is opened.
 EVT_DECLARE_USER_FUNC(evt_mobj_zyo, 9)
 
-s32 mobj_thako(MobjEntry *entry);
+s32 mobj_thako(MobjEntry * entry);
 
 // evt_mobj_thako(s32 type, const char * name, f32 x, f32 y, f32 z, EvtScriptCode * interactScript,
 //              EvtScriptCode * openScript, s32 item, EvtVar/bool opened)
@@ -207,17 +211,17 @@ EVT_DECLARE_USER_FUNC(evt_mobj_arrow, 5)
 */
 UNKNOWN_FUNCTION(mobj_blk_decideItem)
 
-s32 mobj_blk(MobjEntry *entry);
-s32 mobj_blk_multicoin(MobjEntry *entry);
-s32 mobj_blk_breakable(MobjEntry *entry);
-s32 mobj_blk_used(MobjEntry *entry);
-s32 mobj_blk_ladder(MobjEntry *entry);
-s32 mobj_blk_flip(MobjEntry *entry);
-s32 mobj_blk_switch(MobjEntry *entry);
-s32 mobj_blk_throwable(MobjEntry *entry);
-s32 mobj_blk_colour(MobjEntry *entry);
+s32 mobj_blk(MobjEntry * entry);
+s32 mobj_blk_multicoin(MobjEntry * entry);
+s32 mobj_blk_breakable(MobjEntry * entry);
+s32 mobj_blk_used(MobjEntry * entry);
+s32 mobj_blk_ladder(MobjEntry * entry);
+s32 mobj_blk_flip(MobjEntry * entry);
+s32 mobj_blk_switch(MobjEntry * entry);
+s32 mobj_blk_throwable(MobjEntry * entry);
+s32 mobj_blk_colour(MobjEntry * entry);
 s32 mobj_blk_gravity(MobjEntry * entry);
-s32 mobj_blk_bleck_switch(MobjEntry *entry);
+s32 mobj_blk_bleck_switch(MobjEntry * entry);
 
 /*
     Spawns a block mobj (question, brick & variants)
@@ -262,7 +266,8 @@ UNKNOWN_FUNCTION(mobj_hip_kui)
 // evt_mobj_hip_kui(s32 type, const char * instanceName, f32 x, f32 y, f32 z,
 //              EvtScriptCode * descendScript, EvtScriptCode * ascendScript, bool state
 // type 0 is a medium height post, 1 is tall. state is 1 when ground pounded, else 0
-// descendScript activates when ground pounding a post from up --> down; ascendScript activates down --> up
+// descendScript activates when ground pounding a post from up --> down; ascendScript activates down
+// --> up
 EVT_DECLARE_USER_FUNC(evt_mobj_hip_kui, 8)
 
 UNKNOWN_FUNCTION(mobj_kaze)

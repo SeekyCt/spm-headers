@@ -14,20 +14,22 @@ enum EffSpmExplosionType
 };
 
 /*
-    Several variables in evt_eff are casted as multiple types and used as one or the other, depending on which effType is named.
-        Args 11-14 are *never* used meaningfully.
+    Several variables in evt_eff are casted as multiple types and used as one or the other,
+   depending on which effType is named. Args 11-14 are *never* used meaningfully.
 
-    effType is passed through effGetSet to search for EffSet ids, which are searched casewise to run an effentry function
-        Different variables are used for different purposes for each one.
+    effType is passed through effGetSet to search for EffSet ids, which are searched casewise to run
+   an effentry function Different variables are used for different purposes for each one.
 
     spm_explosion:
-        evt_eff(const char * instanceName, const char * effType, u32 variant, f32 x, f32 y, f32 z, f32 scale)
+        evt_eff(const char * instanceName, const char * effType, u32 variant, f32 x, f32 y, f32 z,
+   f32 scale)
 
     spm_recovery:
         evt_eff(const char * instanceName, const char * effType, f32 x, f32 y, f32 z, s32 hp)
 
     kemuri_test:
-        evt_eff(const char * instanceName, const char * effType, u32 variant, f32 x, f32 y, f32 z, f32 scale)
+        evt_eff(const char * instanceName, const char * effType, u32 variant, f32 x, f32 y, f32 z,
+   f32 scale)
 */
 EVT_DECLARE_USER_FUNC(evt_eff, 14)
 
@@ -42,7 +44,6 @@ UNKNOWN_FUNCTION(func_800e61b0)
 UNKNOWN_FUNCTION(func_800e61e0)
 UNKNOWN_FUNCTION(func_800e6210)
 EVT_UNKNOWN_USER_FUNC(func_800e6250)
-
 
 EVT_DECLARE_USER_FUNC(evt_eff_sundale_support, 3)
 

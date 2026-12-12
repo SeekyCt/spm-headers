@@ -9,7 +9,7 @@ CPP_WRAPPER(spm::hud)
 
 USING(wii::mtx::Vec2)
 
-typedef void (CountdownDoneCb)();
+typedef void(CountdownDoneCb)();
 
 typedef struct
 {

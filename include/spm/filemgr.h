@@ -49,7 +49,7 @@ enum FileState
 };
 
 struct _FileEntry;
-typedef void (FilemgrCallback)(struct _FileEntry * entry);
+typedef void(FilemgrCallback)(struct _FileEntry * entry);
 
 typedef struct _FileEntry
 {
@@ -133,8 +133,8 @@ DECOMP_STATIC(void filemgr_dvdReadDoneCallback(s32 result, DVDFileInfo * fileInf
     Loads a file asynchronously
     Returns a null pointer if the file isn't loaded yet
 */
-ATTRIBUTE_FORMAT(printf, 3, 4)
-FileEntry * fileAsyncf(s32 fileType, FilemgrCallback * readDoneCb, const char * format, ...);
+ATTRIBUTE_FORMAT(printf, 3, 4) FileEntry * fileAsyncf(s32 fileType, FilemgrCallback * readDoneCb,
+                                                      const char * format, ...);
 FileEntry * fileAsync(const char * path, s32 fileType, FilemgrCallback * readDoneCb);
 
 CPP_WRAPPER_END()

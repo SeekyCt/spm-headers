@@ -70,30 +70,33 @@ typedef struct
     PouchCharOrPixlInfo pixls[POUCH_FAIRY_ITEM_MAX]; ///< [0xC4]
     s32 shopPoints; ///< [0x104]
     u32 shopPointRewardsCollected;  ///< [0x108] bit mask, index 1 << i
-    u8 catchCards[256];  ///< [0x10C] value is the amount currently owned, index is item id minus the first card item id (282)
+    u8 catchCards[256]; ///< [0x10C] value is the amount currently owned, index is item id minus the
+                        ///< first card item id (282)
     u8 unknown_0x20c[0x30c - 0x20c]; ///< [0x20C]
 
-            // where x is the item id minus the first treasure map item id (234):
-    u32 ownedMaps[2];  ///< [0x30C] maps currently in inventory, index [x / 32] & 1 << (x % 32)
-    u32 foundMaps[2];  ///< [0x314] maps with rewards claimed, index [x / 32] & 1 << (x % 32)
+    // where x is the item id minus the first treasure map item id (234):
+    u32 ownedMaps[2]; ///< [0x30C] maps currently in inventory, index [x / 32] & 1 << (x % 32)
+    u32 foundMaps[2]; ///< [0x314] maps with rewards claimed, index [x / 32] & 1 << (x % 32)
 
-            // where x is the item id minus the first cooked item id (120):
-    u32 knownRecipes[3];  ///< [0x31C] flags indicating if a recipe was ever cooked/collected, index [x / 32] & 1 << (x % 32)
+    // where x is the item id minus the first cooked item id (120):
+    u32 knownRecipes[3]; ///< [0x31C] flags indicating if a recipe was ever cooked/collected, index
+                         ///< [x / 32] & 1 << (x % 32)
 
-            // where x is the item id minus the first card item id (282):
-    u32 knownCards[8];  ///< [0x328] flags indicating if a card was ever collected, index [x / 32] & 1 << (x % 32)
+    // where x is the item id minus the first card item id (282):
+    u32 knownCards[8]; ///< [0x328] flags indicating if a card was ever collected, index [x / 32] &
+                       ///< 1 << (x % 32)
 
-    s32 charmsRemaining;  ///< [0x348] Merlee charms remaining from current purchase
-    s32 killsBeforeNextCharm;  ///< [0x34C] kills before the next Merlee charm triggers
+    s32 charmsRemaining; ///< [0x348] Merlee charms remaining from current purchase
+    s32 killsBeforeNextCharm; ///< [0x34C] kills before the next Merlee charm triggers
     Vec3 unknown_0x350; ///< [0x350]
     Vec3 unknown_0x35c; ///< [0x35C]
     PouchMinigameScore minigameScores[4][5]; ///< [0x368]
     PouchUnk unknown_0x548[2][5]; ///< [0x548]
     s32 arcadeTokens; ///< [0x688]
-    s32 totalCoinsCollected;  ///< [0x68C] all-time coins collected
+    s32 totalCoinsCollected; ///< [0x68C] all-time coins collected
     s32 maxJumpCombo; ///< [0x690]
     s32 maxStylishCombo; ///< [0x694]
-    s32 enemiesDefeated;  ///< [0x698] all-time enemies defeated
+    s32 enemiesDefeated; ///< [0x698] all-time enemies defeated
     u8 unknown_0x69c[0x6a0 - 0x69c]; ///< [0x69C]
 } MarioPouchWork;
 SIZE_ASSERT(MarioPouchWork, 0x6a0)

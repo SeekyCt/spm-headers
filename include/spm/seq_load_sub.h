@@ -1,10 +1,9 @@
 #pragma once
 
 #include <common.h>
-#include <spm/seqdrv.h>
 #include <spm/evtmgr.h>
 #include <spm/filemgr.h>
-#include <wii/mtx.h>
+#include <spm/seqdrv.h>
 #include <wii/gx.h>
 #include <wii/mtx.h>
 
@@ -24,8 +23,8 @@ USING(wii::mtx::Vec2)
 #define SEQ_LOAD_BTN_COPY 5
 #define SEQ_LOAD_BTN_BACK 6
 
-
-typedef struct {
+typedef struct
+{
     u8 nextSelLeft; ///< [0x0]
     u8 nextSelRight; ///< [0x1]
     u8 nextSelUp; ///< [0x2]
@@ -35,7 +34,8 @@ typedef struct {
 } SeqLoadButtonDef;
 SIZE_ASSERT(SeqLoadButtonDef, 0x10)
 
-typedef struct {
+typedef struct
+{
     u32 flags; ///< [0x0]
     u32 state; ///< [0x4]
     FileEntry * fileselTpl; ///< [0x8]

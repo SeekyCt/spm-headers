@@ -6,8 +6,8 @@
 #pragma once
 
 #include <common.h>
-#include <wii/os.h>
 #include <wii/gx.h>
+#include <wii/os.h>
 
 CPP_WRAPPER(wii::tpl)
 

@@ -21,25 +21,25 @@ typedef struct
     u32 flags;
     s32 type;
     s32 field2_0x8;
-    const char *name;
-    const char *openCase1Name;
-    const char *openCase2Name;
-    const char *closeCase1Name;
-    const char *closeCase2Name;
-    const char *field8_0x20;
-    const char *field9_0x24;
-    const char *field10_0x28;
-    const char *mapGrpName;
-    const char *hitGrpName1;
-    const char *hitGrpName2;
-    const char *field14_0x38;
-    const char *field15_0x3c;
-    EvtScriptCode *interactScript;
-    const char **npcNameList;
-    const char **mobjNameList;
-    const char **itemNameList;
-    EvtScriptCode *initScript;
-    EvtScriptCode *moveScript;
+    const char * name;
+    const char * openCase1Name;
+    const char * openCase2Name;
+    const char * closeCase1Name;
+    const char * closeCase2Name;
+    const char * field8_0x20;
+    const char * field9_0x24;
+    const char * field10_0x28;
+    const char * mapGrpName;
+    const char * hitGrpName1;
+    const char * hitGrpName2;
+    const char * field14_0x38;
+    const char * field15_0x3c;
+    EvtScriptCode * interactScript;
+    const char ** npcNameList;
+    const char ** mobjNameList;
+    const char ** itemNameList;
+    EvtScriptCode * initScript;
+    EvtScriptCode * moveScript;
 } DoorDesc;
 SIZE_ASSERT(DoorDesc, 0x58)
 
@@ -181,14 +181,15 @@ EVT_DECLARE(evt_door_enter_dokan_up_evt)
 EVT_DECLARE(evt_door_enter_dokan_left_evt)
 EVT_DECLARE(evt_door_enter_dokan_right_evt)
 
-/* These are really just parts of evt_door_enter_dokan_left_same_map_evt and evt_door_enter_dokan_right_same_map_evt, but they seem to be called unconventionally */
+/* These are really just parts of evt_door_enter_dokan_left_same_map_evt and
+ * evt_door_enter_dokan_right_same_map_evt, but they seem to be called unconventionally */
 EVT_DECLARE(lbl_80414a80)
 EVT_DECLARE(lbl_80414ad0)
 EVT_DECLARE(lbl_80414b88)
 EVT_DECLARE(lbl_80415154)
 EVT_DECLARE(lbl_804151a4)
 EVT_DECLARE(lbl_8041525c)
-        
+
 DECOMP_STATIC(EvtDoorWork * evt_door_wp)
 
 CPP_WRAPPER_END()

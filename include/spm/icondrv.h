@@ -20,7 +20,7 @@ USING(wii::mtx::Mtx34)
 
 // TODO: port
 #if !(defined SPM_JP0) && !(defined SPM_JP1) && !(defined SPM_KR0)
-enum IconId 
+enum IconId
 {
     ICON_BTN_WII_REMOTE,
     ICON_BTN_1_UP,
@@ -204,13 +204,13 @@ enum IconId
     ICON_HUD_COINS_FR, // Pie`ces
     ICON_HUD_COINS_SP, // Monedas
     ICON_HUD_COINS_IT, // Monete
-#else 
+#else
     ICON_HUD_HP,
     ICON_HUD_SCORE_JP,
     ICON_HUD_COINS_JP,
     ICON_HUD_SCORE_US,
     ICON_HUD_COINS_US,
-#endif 
+#endif
     ICON_UNK_WIDE_GRAY_BOX,
     ICON_UNK_SMALL_GRAY_SQUARE,
     ICON_UNK_SMALL_MAGENTA_SQUARE,
@@ -435,7 +435,7 @@ enum IconId
     ICON_MG_LUIGI_LIVES,
     ICON_MG_PEACH_LIVES,
     ICON_MG_BOWSER_LIVES,
-#if defined(SPM_US0) || defined(SPM_US1) || defined (SPM_US2)
+#if defined(SPM_US0) || defined(SPM_US1) || defined(SPM_US2)
     ICON_UNK_PINK_CIRCLE,
     ICON_UNK_BLUE_CIRCLE,
 #endif

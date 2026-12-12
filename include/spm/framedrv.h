@@ -1,9 +1,9 @@
 #pragma once
 
 #include <common.h>
+#include <spm/camdrv.h>
 #include <wii/gx.h>
 #include <wii/mtx.h>
-#include <spm/camdrv.h>
 
 CPP_WRAPPER(spm::framedrv)
 
@@ -43,25 +43,26 @@ typedef struct
     f32 unknown_0x04;
     s32 grpIndices;
     s32 unknown_0x0c;
-    void * grpIndexMap; // probably a pointer to a struct, members unknown; total allocated size is (grpIndices * 2)
+    void * grpIndexMap; // probably a pointer to a struct, members unknown; total allocated size is
+                        // (grpIndices * 2)
 } FrameWireSub;
 SIZE_ASSERT(FrameWireSub, 0x14)
 
 typedef struct
 {
-    u16 flags;  ///< [0x0] see defines above
-    u16 type;  ///< [0x2] FrameType
+    u16 flags; ///< [0x0] see defines above
+    u16 type; ///< [0x2] FrameType
     char instanceName[16]; ///< [0x4]
     s32 animPoseId; ///< [0x14]
     char animPoseName[32]; ///< [0x18]
     char animDef[32]; ///< [0x38]
-    Vec2 screenPos;  ///< [0x58] origin @ center of screen
-    Vec2 size;  ///< [0x60] (length, height)
+    Vec2 screenPos; ///< [0x58] origin @ center of screen
+    Vec2 size; ///< [0x60] (length, height)
     Vec2 destScreenPos; ///< [0x68]
     Vec2 destSize; ///< [0x70]
-    Vec2i lineScissorScreenPos;  ///< [0x78] origin @ top-left corner of screen
+    Vec2i lineScissorScreenPos; ///< [0x78] origin @ top-left corner of screen
     Vec2i lineScissorDestSize; ///< [0x80]
-    s32 drawState;  ///< [0x88] functionality depends on frame type
+    s32 drawState; ///< [0x88] functionality depends on frame type
     s32 drawIntplProgress; ///< [0x8C]
     u32 unused_0x90; ///< [0x90]
     GXColor color; ///< [0x94]
@@ -69,7 +70,7 @@ typedef struct
     s32 lineWidth; ///< [0x9C]
     s32 offscreenId; ///< [0xA0]
     char offscreenName[16]; ///< [0xA4]
-    void * offscreenCb;  ///< [0xB4] initiates offscreen ID @ relevant drivers & clears them
+    void * offscreenCb; ///< [0xB4] initiates offscreen ID @ relevant drivers & clears them
     Vec3 rotation; ///< [0xB8]
     Vec3 evtWorldPos; ///< [0xC4]
     Vec3 wireWorldPos; ///< [0xD0]
@@ -79,7 +80,7 @@ typedef struct
     f32 drawSpeed; ///< [0xE8]
     Vec3 wireDrawRotation; ///< [0xEC]
     CameraId wireCamId; ///< [0xF8]
-    FrameWireSub * wireSubs[1];  ///< [0xFC] pointer to a VLA of size wireSubCount
+    FrameWireSub * wireSubs[1]; ///< [0xFC] pointer to a VLA of size wireSubCount
     s32 wireSubCount; ///< [0x100]
 } FrameEntry;
 SIZE_ASSERT(FrameEntry, 0x104)
@@ -127,40 +128,51 @@ void frameOffscreenGX(s32 p1);
 
 /*
     Creates a frame of type Offscreen
-    Screen position parameters have an origin at the top-left corner of the screen, with positive X going right and positive Y going down
-    Offscreen frames are used for flipboxes that have bound offscreen/img entries, e.g. flipping, switching char/pixl, respawning, using Fleep
+    Screen position parameters have an origin at the top-left corner of the screen, with positive X
+   going right and positive Y going down Offscreen frames are used for flipboxes that have bound
+   offscreen/img entries, e.g. flipping, switching char/pixl, respawning, using Fleep
 */
-FrameEntry * frameOffscreenEntry(const char * instanceName, const char * animPoseName, const char * animDef, f32 scrPosX, f32 scrPosY, f32 destWidth, f32 destHeight);
+FrameEntry * frameOffscreenEntry(const char * instanceName, const char * animPoseName,
+                                 const char * animDef, f32 scrPosX, f32 scrPosY, f32 destWidth,
+                                 f32 destHeight);
 
 /*
     Creates a frame of type Wire
-    The draw scale parameter handles the size of anim def drawing, in case the model is scaled up at runtime; position parameter is a world position
-    Wire frames are used for drawing lines around a model's animation definition, e.g. Mega Star animation
+    The draw scale parameter handles the size of anim def drawing, in case the model is scaled up at
+   runtime; position parameter is a world position Wire frames are used for drawing lines around a
+   model's animation definition, e.g. Mega Star animation
 */
-FrameEntry * frameWireEntry(const char * instanceName, const char * animPoseName, const char * animDef, Vec3 * position, f32 drawScale);
+FrameEntry * frameWireEntry(const char * instanceName, const char * animPoseName,
+                            const char * animDef, Vec3 * position, f32 drawScale);
 
 /*
     Creates a frame of type Line
-    Screen position parameters have an origin at the top-left corner of the screen, with positive X going right and positive Y going down
-    Line frames are used for drawing boxes that don't need offscreen entries but maybe necessitate a dispScissor, e.g. item events, Thoreau grab, Dottie shrink/grow
+    Screen position parameters have an origin at the top-left corner of the screen, with positive X
+   going right and positive Y going down Line frames are used for drawing boxes that don't need
+   offscreen entries but maybe necessitate a dispScissor, e.g. item events, Thoreau grab, Dottie
+   shrink/grow
 */
-FrameEntry * frameLineEntry(const char * instanceName, f32 scrPosX, f32 scrPosY, f32 destWidth, f32 destHeight);
+FrameEntry * frameLineEntry(const char * instanceName, f32 scrPosX, f32 scrPosY, f32 destWidth,
+                            f32 destHeight);
 
 /*
-    Creates a FrameLine entry and assigns it the FRAME_LINE_THOREAU_GRAB flag; used exclusively in mot_grab
+    Creates a FrameLine entry and assigns it the FRAME_LINE_THOREAU_GRAB flag; used exclusively in
+   mot_grab
 */
-void frameLineGrabEntry(const char * instanceName, f32 scrPosX, f32 scrPosY, f32 destWidth, f32 destHeight);
+void frameLineGrabEntry(const char * instanceName, f32 scrPosX, f32 scrPosY, f32 destWidth,
+                        f32 destHeight);
 
 /*
     Creates a frame of type Evt
     Position parameter is a world position
-    Evt frames are almost exclusively used for spinning devices, but they can also be used as an alternative to a line frame that doesn't need a dispScissor, e.g. pre-2 Peach frame
+    Evt frames are almost exclusively used for spinning devices, but they can also be used as an
+   alternative to a line frame that doesn't need a dispScissor, e.g. pre-2 Peach frame
 */
 void frameEvtEntry(const char * instanceName, Vec3 * position, f32 width, f32 height);
 
 /*
-    Updates the screen position of an offscreen-type frame and its img entry if the frame is no longer being drawn
-    Pos origin at top-left
+    Updates the screen position of an offscreen-type frame and its img entry if the frame is no
+   longer being drawn Pos origin at top-left
 */
 void frameOffscreenUpdateScreenPos(const char * instanceName, f32 scrPosX, f32 scrPosY);
 
@@ -171,7 +183,8 @@ void frameBindOffscreenEntry(const char * instanceName, const char * offsInstanc
 
 /*
     Binds a callback function to an offscreen-type frame
-    This function is called to initiate the offscreen ID at any relevant drivers so that an image entry can capture their visual data, and called again to clear them when necessary
+    This function is called to initiate the offscreen ID at any relevant drivers so that an image
+   entry can capture their visual data, and called again to clear them when necessary
 */
 void frameOffscreenSetCallback(const char * instanceName, void * callback);
 

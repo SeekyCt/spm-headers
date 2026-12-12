@@ -20,7 +20,7 @@ USING(spm::mapdrv::MapFileJoint)
 USING(wii::mtx::Vec3)
 
 struct _MobjEntry;
-typedef s32 (MobjUpdateFunc)(struct _MobjEntry * entry);
+typedef s32(MobjUpdateFunc)(struct _MobjEntry * entry);
 
 typedef struct
 {
@@ -72,10 +72,10 @@ typedef struct _MobjEntry
     Vec3 translation; ///< [0x200]
     s32 offscreenId; ///< [0x20C]
     union ///< [0x210]
-            {
-                MobjDropItem * items;
-                s32 item;
-            };
+    {
+        MobjDropItem * items;
+        s32 item;
+    };
     u8 unknown_0x214[0x218 - 0x214]; ///< [0x214]
     ItemEntry * itemEntry; ///< [0x218]
     u8 unknown_0x21c[0x230 - 0x21c]; ///< [0x21C]
@@ -203,5 +203,5 @@ const char * mobjGetModelName(MobjEntry * mobj);
 UNKNOWN_FUNCTION(func_8002eb60)
 void func_8002ed80();
 void func_8002ed90();
- 
+
 CPP_WRAPPER_END()

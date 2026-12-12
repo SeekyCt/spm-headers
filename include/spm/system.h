@@ -7,7 +7,6 @@
 #include <common.h>
 #include <stdlib.h>
 #include <wii/mtx.h>
-#include <wii/mtx.h>
 
 CPP_WRAPPER(spm::system)
 
@@ -32,7 +31,7 @@ enum IntplMode
     INTPL_MODE_COS_IN
 };
 
-typedef f32 (IntplUserFunc)(s32, s32, f32, f32);
+typedef f32(IntplUserFunc)(s32, s32, f32, f32);
 
 /*
     The '_NM' variant takes no message
@@ -92,8 +91,8 @@ const char * getMapdataDvdRoot();
     Assertion failure handlers
 */
 s32 NORETURN __assert(const char * filename, s32 line, const char * assertion);
-s32 NORETURN ATTRIBUTE_FORMAT(printf, 4, 5) __assert2(
-    const char * filename, s32 line, const char * assertion, const char * message, ...);
+s32 NORETURN ATTRIBUTE_FORMAT(printf, 4, 5)
+__assert2(const char * filename, s32 line, const char * assertion, const char * message, ...);
 
 /*
     Rounds a float to an int

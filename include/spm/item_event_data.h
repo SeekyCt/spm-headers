@@ -52,7 +52,8 @@ DECOMP_STATIC(ItemEventWork * item_event_data_wp)
 EvtScriptCode * getItemUseEvt(s32 itemId);
 
 /*
-    Returns the name of the use message for an item in the table, or nulll if the item isn't in there
+    Returns the name of the use message for an item in the table, or nulll if the item isn't in
+   there
 */
 const char * getItemUseMsg(s32 itemId);
 
@@ -133,6 +134,5 @@ EVT_DECLARE_USER_FUNC(evt_itemdata_get_return_pipe_info, 2)
 EVT_DECLARE(default_item_use_evt)
 EVT_DECLARE(item_data_map_darken_evt)
 EVT_DECLARE(item_data_map_lighten_evt)
-
 
 CPP_WRAPPER_END()

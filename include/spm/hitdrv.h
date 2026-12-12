@@ -47,10 +47,10 @@ typedef struct _HitObj
     Vec3 processedPosition; ///< [0xF0]
     f32 unkDistance; ///< [0xFC]
     union ///< [0x100]
-            {
-                _MobjEntry * mobj;
-                MapObj * mapObj;
-            } owner;
+    {
+        _MobjEntry * mobj;
+        MapObj * mapObj;
+    } owner;
     struct _HitObj * parent; ///< [0x104]
     struct _HitObj * child; ///< [0x108]
     struct _HitObj * nextSibling; ///< [0x10C]
@@ -154,8 +154,8 @@ UNKNOWN_FUNCTION(func_8006e160)
 UNKNOWN_FUNCTION(func_8006e400)
 
 UNKNOWN_FUNCTION(hitCheckVecFilter)
-bool hitCheckFilter(f32, f32, f32, f32, f32, f32, void *, f32 *, f32 *,
-                    f32 *, f32 *, f32 *, f32 *, f32 *);
+bool hitCheckFilter(f32, f32, f32, f32, f32, f32, void *, f32 *, f32 *, f32 *, f32 *, f32 *, f32 *,
+                    f32 *);
 
 UNKNOWN_FUNCTION(func_8006ef1c)
 

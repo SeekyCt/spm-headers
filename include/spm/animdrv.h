@@ -1,12 +1,12 @@
 #pragma once
 
 #include <common.h>
-#include <wii/gx.h>
-#include <wii/mtx.h>
-#include <wii/os.h>
 #include <spm/evtmgr.h>
 #include <spm/filemgr.h>
 #include <spm/memory.h>
+#include <wii/gx.h>
+#include <wii/mtx.h>
+#include <wii/os.h>
 
 CPP_WRAPPER(spm::animdrv)
 
@@ -18,7 +18,7 @@ USING(spm::filemgr::FileEntry)
 USING(spm::filemgr::FilemgrCallback)
 USING(spm::memory::SmartAllocation)
 
-typedef void (AnimPoseDisplayCb)(void * param, s32 animGroupIdx, s32 param_3);
+typedef void(AnimPoseDisplayCb)(void * param, s32 animGroupIdx, s32 param_3);
 
 typedef struct
 {

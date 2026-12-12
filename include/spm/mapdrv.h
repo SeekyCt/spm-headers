@@ -198,7 +198,7 @@ typedef struct
 } MapAnimObj;
 SIZE_ASSERT(MapAnimObj, 0x28)
 
-typedef void (MapEntryUnloadCb)();
+typedef void(MapEntryUnloadCb)();
 
 // Internally referred to as a "kind"
 typedef struct
@@ -315,8 +315,7 @@ MapObj * _mapEnt(MapFileJoint * joint, MapObj * parent, Mtx34 mtx, s32 mapEntryI
 /*
     Creates MapObjs for a joint and its children
 */
-MapObj * mapEntrySub(MapFileJoint * joint, MapObj * parent, Mtx34 mtx, bool isRoot,
-                     s32 mapEntryId);
+MapObj * mapEntrySub(MapFileJoint * joint, MapObj * parent, Mtx34 mtx, bool isRoot, s32 mapEntryId);
 
 /*
     Creates the display list for a map entry
@@ -329,7 +328,6 @@ UNKNOWN_FUNCTION(func_800808f0)
     Gets a MapAnimObj by name
 */
 MapAnimObj * mapSearchAnimObj(const char * animName);
-
 
 /*
     Checks the progress of an animation
@@ -414,7 +412,7 @@ void mapDispMapObj_off(s8 cameraId, void * param);
 void mapDispMapGrp_off(s8 cameraId, void * param);
 
 /*
-    Renders a MapObj without a material (and its children)    
+    Renders a MapObj without a material (and its children)
 */
 void _mapDispMapObj_NoMaterial(s8 cameraId, MapObj * obj);
 void _mapDispMapGrp_NoMaterial(s8 cameraId, MapObj * obj);

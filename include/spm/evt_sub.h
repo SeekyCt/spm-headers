@@ -5,8 +5,8 @@
 
 CPP_WRAPPER(spm::evt_sub)
 
-DECOMP_STATIC(const char *keypadKeysJP[12])
-DECOMP_STATIC(const char *keypadKeys[12])
+DECOMP_STATIC(const char * keypadKeysJP[12])
+DECOMP_STATIC(const char * keypadKeys[12])
 DECOMP_STATIC(char keypadInputStorage[32])
 
 UNKNOWN_FUNCTION(func_800d378c)
@@ -37,11 +37,10 @@ UNKNOWN_FUNCTION(func_800d45ac)
 UNKNOWN_FUNCTION(func_800d45dc)
 UNKNOWN_FUNCTION(func_800d46a4)
 
-//evt_sub_set_game_speed(float newSpeed)
+// evt_sub_set_game_speed(float newSpeed)
 EVT_DECLARE_USER_FUNC(evt_sub_set_game_speed, 1)
 
 EVT_DECLARE_USER_FUNC(evt_sub_get_mapname, -1)
-
 
 // Returns the door/bero name
 // evt_sub_get_entername(&char* ret)

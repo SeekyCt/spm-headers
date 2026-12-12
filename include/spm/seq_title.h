@@ -5,8 +5,8 @@
 #include <wii/mem.h>
 
 #ifdef __cplusplus
-#include <nw4r/lyt/arcResourceAccessor.hpp>
 #include <nw4r/lyt/animation.hpp>
+#include <nw4r/lyt/arcResourceAccessor.hpp>
 #include <nw4r/lyt/drawInfo.hpp>
 #include <nw4r/lyt/layout.hpp>
 #endif
@@ -47,7 +47,7 @@ typedef struct
     MEMAllocator allocator; ///< [0x18]
 #ifdef __cplusplus
     nw4r::lyt::ArcResourceAccessor * arcResAccessor; ///< [0x28]
-    nw4r::lyt::Layout  * layout; ///< [0x2C]
+    nw4r::lyt::Layout * layout; ///< [0x2C]
     nw4r::lyt::Pane * pushu2Pane; ///< [0x30]
     nw4r::lyt::Pane * pushuBotanPane; ///< [0x30]
     nw4r::lyt::AnimTransform * animations[2];  ///< [0x38] 0 start, 1 loop

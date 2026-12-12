@@ -4,7 +4,6 @@
 
 CPP_WRAPPER(spm::mario_status)
 
-
 #define STATUS_POISION 0x1
 #define STATUS_SLOW 0x2
 #define STATUS_NO_SKILLS 0x4
@@ -21,7 +20,6 @@ CPP_WRAPPER(spm::mario_status)
 #define STATUS_PAL_PILLS 0x4000
 #define STATUS_GHOST_SHROOM 0x8000
 #define STATUS_DANGEROUS_DELIGHT 0x10000
-
 
 void marioStatusApplyStatuses(s32 status, s32 lv);
 

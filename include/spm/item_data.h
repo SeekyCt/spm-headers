@@ -59,7 +59,7 @@ typedef struct
         387-404 -> 83
         405-420 -> 84
         421+    -> 90
-        
+
         If GSW(0) is high enough to give an indicator above or equal to this,
         the weights for card bags and the card shop are multiplied by 10
     */

@@ -17,7 +17,7 @@ USING(wii::dvd::DVDFileInfo)
     #define DVDMGR_C_VERSION 1
 #endif
 
-typedef void (DVDMgrCallback)(s32 result, DVDFileInfo * fileInfo);
+typedef void(DVDMgrCallback)(s32 result, DVDFileInfo * fileInfo);
 
 #define MAX_DVD_ENTRY 0x200
 
@@ -79,7 +79,7 @@ DECOMP_STATIC(void dvdmgr__cb(s32 result, DVDFileInfo * fileInfo))
     Read from a file asynchronously
 */
 void DVDMgrReadAsync(DVDEntry * entry, void * dest, s32 length, s32 offset,
-                    DVDMgrCallback * callback);
+                     DVDMgrCallback * callback);
 
 /*
     Close a an entry

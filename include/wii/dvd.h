@@ -19,7 +19,7 @@ typedef enum
 } DVDResult;
 
 struct _DVDCommandBlock;
-typedef void (DVDCBCallback)(s32 code, struct _DVDCommandBlock * block);
+typedef void(DVDCBCallback)(s32 code, struct _DVDCommandBlock * block);
 
 typedef struct _DVDCommandBlock
 {
@@ -42,7 +42,7 @@ typedef struct _DVDFileInfo
 } DVDFileInfo;
 SIZE_ASSERT(DVDFileInfo, 0x3c)
 
-typedef void (DVDFICallback)(s32 code, struct _DVDFileInfo * fileInfo);
+typedef void(DVDFICallback)(s32 code, struct _DVDFileInfo * fileInfo);
 
 typedef struct
 {
@@ -89,7 +89,6 @@ DECOMP_STATIC(char * FstStringStart)
 DECOMP_STATIC(FstEntry * FstStart)
 DECOMP_STATIC(u32 PauseFlag)
 DECOMP_STATIC(u32 executing)
-
 
 UNKNOWN_FUNCTION(__DVDFSInit)
 s32 DVDConvertPathToEntrynum(const char * path);

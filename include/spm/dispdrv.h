@@ -14,7 +14,7 @@ USING(wii::mtx::Vec3)
 #define DISP_ZOFFSET 100000.0
 #define MAX_SCISSOR_NO 32
 
-typedef void (DispCallback)(s32 cameraId, void * param);
+typedef void(DispCallback)(s32 cameraId, void * param);
 
 typedef struct
 {

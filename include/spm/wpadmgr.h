@@ -1,5 +1,5 @@
 /*
-    wpadmgr handles controller inputs & vibration 
+    wpadmgr handles controller inputs & vibration
 
     The game reads up to 16 KPADStatuses for each controller but only ever seems to use the latest
 */
@@ -31,9 +31,10 @@ typedef struct
     u32 unknown_0x34[4]; ///< [0x34]
     bool enableRumble[4];  ///< [0x44] index controller id, controller vibrates when true
     bool rumblePrev[4];  ///< [0x48] rumble enable flags from previous frame
-    Vec2 pointingPos[4];  ///< [0x4C] wii remote pointer positions controller input states, major index controller id, minor index age (latest is 0)
+    Vec2 pointingPos[4];  ///< [0x4C] wii remote pointer positions controller input states, major
+                         ///< index controller id, minor index age (latest is 0)
     KPADStatus statuses[4][WPAD_STATUS_COUNT]; ///< [0x6C]
-    s32 kpadReadRet[4];  ///< [0x216C] last return from KPADRead for each controller
+    s32 kpadReadRet[4]; ///< [0x216C] last return from KPADRead for each controller
     KPADStatus pastStatuses[4][60]; ///< [0x217C]
     u32 unknown_0x9d3c[4]; ///< [0x9D3C]
     s32 unknown_0x9d4c[4]; ///< [0x9D4C]
@@ -94,7 +95,7 @@ void wpadRumbleOff(s32 controller);
 bool wpadGetRumbleStatus(s32 controller);
 
 /*
-    Returns a bitmask of all buttons that are down on a controller 
+    Returns a bitmask of all buttons that are down on a controller
 */
 u32 wpadGetButtonsHeld(s32 controller);
 

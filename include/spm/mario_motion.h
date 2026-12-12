@@ -25,7 +25,8 @@ UNKNOWN_FUNCTION(marioGetJumpParaDef)
 UNKNOWN_FUNCTION(func_801442b4)
 UNKNOWN_FUNCTION(func_801444d0)
 f32 marioCalcFramesToPeak(f32 param_1, f32 param_2, f32 param_3, f32 param_4);
-f32 marioCalcFramesToTerminalVel(f32 initJumpYSpeed, f32 jumpAccel, f32 param_3, f32 param_4, f32 terminalVelocity);
+f32 marioCalcFramesToTerminalVel(f32 initJumpYSpeed, f32 jumpAccel, f32 param_3, f32 param_4,
+                                 f32 terminalVelocity);
 f32 marioSetJumpParaDirect(f32 param_1, f32 param_2, f32 param_3, f32 param_4);
 UNKNOWN_FUNCTION(func_80144cf4)
 UNKNOWN_FUNCTION(func_80144de4)
@@ -103,7 +104,7 @@ UNKNOWN_FUNCTION(func_8014be7c)
 UNKNOWN_FUNCTION(mot_34)
 UNKNOWN_FUNCTION(mot_34_post)
 
-int boomerFuseMain(void* boomerWork);
+int boomerFuseMain(void * boomerWork);
 
 extern MarioMotFuncs marioMotTbl[78]; // index motion id
 

@@ -6,8 +6,8 @@
 
 #include <common.h>
 #include <evt_cmd.h>
-#include <spm/npcdrv.h>
 #include <spm/evtmgr.h>
+#include <spm/npcdrv.h>
 #include <wii/mtx.h>
 
 CPP_WRAPPER(spm::npc_zunbaba)

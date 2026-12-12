@@ -75,22 +75,22 @@ SIZE_ASSERT(SaveFile, 0x25b8)
 typedef struct
 {
     u32 flag; ///< [0x0]
-    void * openingBuffer;  ///< [0x4] used by NANDSafeOpenAsync
-    size_t openingBufferSize;  ///< [0x8] 0x4000
+    void * openingBuffer; ///< [0x4] used by NANDSafeOpenAsync
+    size_t openingBufferSize; ///< [0x8] 0x4000
     u8 unknown_0xc[0x10 - 0xc]; ///< [0xC]
-    SaveFile * saves;  ///< [0x10] array of 4
-    void * tempSaveFile;  ///< [0x14] NAND_TEMP_SAVE_FILE_SIZE bytes
+    SaveFile * saves; ///< [0x10] array of 4
+    void * tempSaveFile; ///< [0x14] NAND_TEMP_SAVE_FILE_SIZE bytes
     char homedir[64]; ///< [0x18]
     NANDFileInfo fileInfo; ///< [0x58]
     NANDCommandBlock commandBlock; ///< [0xE4]
     NANDBanner * banner; ///< [0x19C]
-    u32 bannerSize;  ///< [0x1A0] omits unused iconTextures
+    u32 bannerSize; ///< [0x1A0] omits unused iconTextures
     void * tempBanner; ///< [0x1A4]
     u32 answer; ///< [0x1A8]
-    u32 task;  ///< [0x1AC] used by task main functions to track progress
+    u32 task; ///< [0x1AC] used by task main functions to track progress
     s32 stage; ///< [0x1B0]
     s32 code; ///< [0x1B4]
-    s32 saveId;  ///< [0x1B8] slot of save file to work on
+    s32 saveId; ///< [0x1B8] slot of save file to work on
 #ifdef SPM_KR0
     wchar16_t * unknown_0x1c0; ///< [0x1C0]
     wchar16_t * unknown_0x1c4; ///< [0x1C0]
@@ -138,23 +138,23 @@ void nandCheck();
 
 #ifndef NANDMGR_MERGE_WRITE_BANNER
 /*
-    Starts banner.bin being written to NAND asynchronously 
+    Starts banner.bin being written to NAND asynchronously
 */
 void nandWriteBanner();
 #endif
 
 /*
-    Starts all save files being written to NAND asynchronously 
+    Starts all save files being written to NAND asynchronously
 */
 void nandWriteAllSaves();
 
 /*
-    Starts a save file being written to NAND asynchronously 
+    Starts a save file being written to NAND asynchronously
 */
 void nandWriteSave(s32 saveId);
 
 /*
-    Starts writing banner.bin to and reading all save files from NAND asynchronously 
+    Starts writing banner.bin to and reading all save files from NAND asynchronously
 */
 void nandWriteBannerLoadAllSaves();
 

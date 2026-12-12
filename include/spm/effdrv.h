@@ -5,8 +5,8 @@
 #pragma once
 
 #include <common.h>
-#include <spm/filemgr.h>
 #include <spm/camdrv.h>
+#include <spm/filemgr.h>
 #include <spm/npcdrv.h>
 #include <wii/gx.h>
 #include <wii/mtx.h>
@@ -21,7 +21,7 @@ USING(wii::mtx::Vec3)
 USING(spm::camdrv::CameraId)
 
 struct _EffEntry;
-typedef void (EffFunc)(struct _EffEntry * entry);
+typedef void(EffFunc)(struct _EffEntry * entry);
 
 /*
     effdata.dat file header
@@ -39,7 +39,8 @@ typedef struct _EffEntry
 {
     u16 flags;  ///< [0x0] EFF_FLAG defines
     u16 type;  ///< [0x2] 0 or 1, groups entries for limits
-    s32 releaseType;  ///< [0x4] 0 or 1, groups entries for freeing (1 means 'in battle', unused TTYD leftover)
+    s32 releaseType; ///< [0x4] 0 or 1, groups entries for freeing (1 means 'in battle', unused TTYD
+                     ///< leftover)
     s32 count; ///< [0x8]
     void * userWork; ///< [0xC]
     EffFunc * mainFunc; ///< [0x10]
@@ -51,15 +52,15 @@ SIZE_ASSERT(EffEntry, 0x2c)
 
 typedef struct
 {
-    s32 curCount;  ///< [0x0] current number of active entries of this type
-    s32 maxCount;  ///< [0x4] maximum number of active entries of this type allowed
+    s32 curCount; ///< [0x0] current number of active entries of this type
+    s32 maxCount; ///< [0x4] maximum number of active entries of this type allowed
 } EffTypeStats;
 SIZE_ASSERT(EffTypeStats, 0x8)
 
 typedef struct
 {
     s32 entryCount; ///< [0x0]
-    EffEntry * entries;  ///< [0x4] array of entryCount length
+    EffEntry * entries; ///< [0x4] array of entryCount length
     FileEntry * effectTpl; ///< [0x8]
     FileEntry * effectN64Tpl; ///< [0xC]
     u8 unknown_0x10[0x11c - 0x10]; ///< [0x10]
@@ -68,7 +69,8 @@ typedef struct
 } EffWork;
 SIZE_ASSERT(EffWork, 0x134)
 
-enum EffTargetType {
+enum EffTargetType
+{
     TARGET_NULL,
     TARGET_MARIO,
     TARGET_NPC,
@@ -79,14 +81,14 @@ enum EffTargetType {
 
 typedef struct
 {
-    s32 type;  ///< [0x0] EffTargetType
+    s32 type; ///< [0x0] EffTargetType
     u8 unknown_0x04[0x1c - 0x04]; ///< [0x4]
 } EffTarget_Mario;
 SIZE_ASSERT(EffTarget_Mario, 0x1c)
 
 typedef struct
 {
-    s32 type;  ///< [0x0] EffTargetType
+    s32 type; ///< [0x0] EffTargetType
     s32 npcId; ///< [0x4]
     NPCEntry * npcEntry; ///< [0x8]
     u8 unknown_0x08[0x1c - 0x0c]; ///< [0xC]
@@ -95,15 +97,15 @@ SIZE_ASSERT(EffTarget_NPC, 0x1c)
 
 typedef struct
 {
-    s32 type;  ///< [0x0] EffTargetType
+    s32 type; ///< [0x0] EffTargetType
     Vec3 pos; ///< [0x4]
-    Vec3 offset;  ///< [0x10] conjectural, untested
+    Vec3 offset; ///< [0x10] conjectural, untested
 } EffTarget_Coord;
 SIZE_ASSERT(EffTarget_Coord, 0x1c)
 
 typedef struct
 {
-    s32 type;  ///< [0x0] EffTargetType
+    s32 type; ///< [0x0] EffTargetType
     s32 fairyId; ///< [0x4]
     u8 unknown_0x08[0x1c - 0x08]; ///< [0x8]
 } EffTarget_Fairy;
@@ -111,7 +113,7 @@ SIZE_ASSERT(EffTarget_Fairy, 0x1c)
 
 typedef struct
 {
-    s32 type;  ///< [0x0] EffTargetType
+    s32 type; ///< [0x0] EffTargetType
     u8 unknown_0x04[0x1c - 0x04]; ///< [0x4]
 } EffTarget_Guide;
 SIZE_ASSERT(EffTarget_Guide, 0x1c)
@@ -184,19 +186,20 @@ void effSoftDelete(EffEntry * entry);
 */
 EffEntry * effNameToPtr(const char * name);
 
-EffEntry * eff_item_thunder(float x, float y, float z, s32 param_4, s32 param_5, s32 param_6, s32 param_7, s32 param_8);
+EffEntry * eff_item_thunder(float x, float y, float z, s32 param_4, s32 param_5, s32 param_6,
+                            s32 param_7, s32 param_8);
 
 EffEntry * eff_robo_vacuum(float x, float y, float z);
 
-void robo_vacuum_set_target(EffEntry * entry, int evtId, char *npcName);
+void robo_vacuum_set_target(EffEntry * entry, int evtId, char * npcName);
 
-void effSetTargetNPC(EffTargetUnion *target, int evtId, char *npcName);
+void effSetTargetNPC(EffTargetUnion * target, int evtId, char * npcName);
 
 void effRoboVacuumMain(EffEntry * entry);
 
 void effRoboVacuumDisp(CameraId id, EffEntry * entry);
 
-EffEntry * damageEffect(float x, float y, float z,int param_4, s32 damage);
+EffEntry * damageEffect(float x, float y, float z, int param_4, s32 damage);
 
 UNKNOWN_FUNCTION(func_80061c28)
 UNKNOWN_FUNCTION(func_80061cd0)
@@ -220,7 +223,7 @@ UNKNOWN_FUNCTION(func_8006339c)
 UNKNOWN_FUNCTION(func_800633fc)
 UNKNOWN_FUNCTION(func_800633fc)
 
-EffEntry* func_800a82c0(s32 type);
-void func_800a315c(EffEntry* entry, int blob, char name);
+EffEntry * func_800a82c0(s32 type);
+void func_800a315c(EffEntry * entry, int blob, char name);
 
 CPP_WRAPPER_END()

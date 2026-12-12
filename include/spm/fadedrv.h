@@ -1,15 +1,16 @@
 #pragma once
 
 #include <common.h>
-#include <wii/mtx.h>
 #include <wii/gx.h>
+#include <wii/mtx.h>
 
 CPP_WRAPPER(spm::fadedrv)
 
 USING(wii::mtx::Vec3)
 USING(wii::gx::GXColor)
 
-typedef struct {
+typedef struct
+{
     u16 flags; ///< [0x0]
     u8 unknown_0x2[0x4 - 0x2]; ///< [0x2]
     s32 transitionType; ///< [0x4]
@@ -30,7 +31,8 @@ typedef struct {
 } FadeEntry;
 SIZE_ASSERT(FadeEntry, 0x90)
 
-typedef struct {
+typedef struct
+{
     u8 unknown_0x0[0x8]; ///< [0x0]
     FadeEntry entries[4]; ///< [0x8]
     u8 unknown_0x248[0x24c - 0x248]; ///< [0x248]

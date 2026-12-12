@@ -49,7 +49,7 @@ SIZE_ASSERT(OSThread, 0x318)
 extern OSThread * FIXED_ADDR(OS_CURRENT_THREAD, 0x800000e4e);
 extern OSThreadQueue FIXED_ADDR(OS_THREAD_QUEUE, 0x800000dc);
 
-typedef void * (ThreadFunc)(void *);
+typedef void *(ThreadFunc) (void *);
 
 #define OS_THREAD_DETACHED 1
 
@@ -81,7 +81,7 @@ UNKNOWN_FUNCTION(SelectThread)
 UNKNOWN_FUNCTION(__OSReschedule)
 void OSYieldThread();
 BOOL OSCreateThread(OSThread * thread, ThreadFunc * func, void * funcParam, void * stackTop,
-                   u32 stackSize, s32 priority, u16 attr);
+                    u32 stackSize, s32 priority, u16 attr);
 void OSExitThread(void * val);
 void OSCancelThread(OSThread * thread);
 BOOL OSJoinThread(OSThread * thread, void ** outVal);

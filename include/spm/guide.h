@@ -17,7 +17,7 @@ USING(wii::mtx::Vec3)
 #define GUIDE_FLAG0_DISABLE 0x80
 
 // Returns an override for the name
-typedef const char * (GuideAnimChangeHandler)(const char * newAnimName);
+typedef const char *(GuideAnimChangeHandler) (const char * newAnimName);
 
 typedef struct
 {
@@ -54,7 +54,7 @@ SIZE_ASSERT(GuideWork, 0xb4)
 
 DECOMP_STATIC(GuideWork guide_work)
 
-typedef void (GuideRunModeFunc)(GuideWork * work);
+typedef void(GuideRunModeFunc)(GuideWork * work);
 
 DECOMP_STATIC(GuideRunModeFunc * guide_runModeMainFuncs[6])
 
@@ -65,7 +65,7 @@ GuideWork * guideGetWork();
 
 /*
     Clears guideWork and sets animPoseId to -1
-*/  
+*/
 void guideInit();
 
 /*

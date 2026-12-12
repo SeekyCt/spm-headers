@@ -12,7 +12,7 @@ USING(spm::evtmgr::EvtEntry)
 
 UNKNOWN_FUNCTION(_intplGetFloat)
 
-NPCEntry * evtNpcNameToPtr_NoAssert(EvtEntry* evtEntry, const char * name);
+NPCEntry * evtNpcNameToPtr_NoAssert(EvtEntry * evtEntry, const char * name);
 NPCEntry * evtNpcNameToPtr(EvtEntry * entry, const char * name);
 
 // evt_npc_get_position(const char * name, f32& x, f32& y, f32& z)
@@ -85,7 +85,6 @@ EVT_DECLARE_USER_FUNC(evt_npc_stats_set_up, 2)
 // evt_npc_entry(const char * instanceName, const char * animPoseName, s32 instanceId)
 EVT_DECLARE_USER_FUNC(evt_npc_entry, 3)
 
-
 UNKNOWN_FUNCTION(func_80102fe4)
 EVT_DECLARE_USER_FUNC(evt_npc_add_flip_part, 1)
 EVT_DECLARE_USER_FUNC(evt_npc_set_anim, 3)
@@ -120,7 +119,6 @@ UNKNOWN_FUNCTION(func_80103d20)
 
 // evt_npc_set_unitwork(const char * name, s32 idx, s32 ret)
 EVT_DECLARE_USER_FUNC(evt_npc_get_unitwork, 3)
-
 
 // evt_npc_set_unitwork(const char * name, s32 idx, s32 val)
 EVT_DECLARE_USER_FUNC(evt_npc_set_unitwork, 3)
@@ -234,7 +232,6 @@ UNKNOWN_FUNCTION(func_80107ac8)
 UNKNOWN_FUNCTION(func_80107b34)
 UNKNOWN_FUNCTION(func_80107b80)
 
-
 // evt_npc_set_camid(const char * name, s32 camId)
 EVT_DECLARE_USER_FUNC(evt_npc_set_camid, 2)
 
@@ -298,7 +295,7 @@ UNKNOWN_FUNCTION(func_80109b10)
 UNKNOWN_FUNCTION(bowserNpcDispCb)
 UNKNOWN_FUNCTION(func_80109ca0)
 
-s32 oChunksNpcDispCb(void *param_1, s32 param_2);
+s32 oChunksNpcDispCb(void * param_1, s32 param_2);
 
 EVT_DECLARE_USER_FUNC(evt_npc_set_disp_callback, 2)
 

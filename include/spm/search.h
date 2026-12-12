@@ -18,6 +18,6 @@ SIZE_ASSERT(SearchWork, 0x4a8)
 
 DECOMP_STATIC(SearchWork * search_wp)
 
-const char *searchGetNpcMsg(NPCEntry *npc);
+const char * searchGetNpcMsg(NPCEntry * npc);
 
 CPP_WRAPPER_END()

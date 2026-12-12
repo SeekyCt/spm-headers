@@ -14,8 +14,8 @@ USING(spm::memory::SmartAllocation)
 USING(spm::pausewin::PausewinEntry)
 
 struct _AcEntry;
-typedef void (AcFunc)(struct _AcEntry * entry);
-typedef void (AcDispFunc)(s8 camId, struct _AcEntry * entry);
+typedef void(AcFunc)(struct _AcEntry * entry);
+typedef void(AcDispFunc)(s8 camId, struct _AcEntry * entry);
 
 // Require wii remote pointed at screen
 #define AC_FLAG_POINTER 4

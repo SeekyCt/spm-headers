@@ -11,11 +11,13 @@ EVT_DECLARE_USER_FUNC(evt_frame_delete, 1)
 // evt_frame_offscreen_draw_flag_onoff(bool onOff, const char * instanceName)
 EVT_DECLARE_USER_FUNC(evt_frame_offscreen_draw_flag_onoff, 2)
 
-// evt_frame_offscreen_entry(const char * instanceName, const char * animPoseName, const char * animDef,
+// evt_frame_offscreen_entry(const char * instanceName, const char * animPoseName, const char *
+// animDef,
 //     u32 screenX, u32 screenY, u32 width, u32 height)
 EVT_DECLARE_USER_FUNC(evt_frame_offscreen_entry, 7)
 
-// evt_frame_bind_offscreen(const char * instanceName, const char * offsInstanceName, void * callback)
+// evt_frame_bind_offscreen(const char * instanceName, const char * offsInstanceName, void *
+// callback)
 EVT_DECLARE_USER_FUNC(evt_frame_bind_offscreen, 3)
 
 // evt_frame_set_img_anim(const char * instanceName, const char * animDef)
@@ -47,7 +49,8 @@ EVT_DECLARE_USER_FUNC(evt_frame_set_wire_line_width, 2)
 EVT_DECLARE_USER_FUNC(evt_frame_set_wire_draw_rotation, 4)
 
 // evt_frame_evt_entry(const char * instanceName, f32 x, f32 y, f32 z, f32 width, f32 height)
-//     [this is for a frame entry of type evt, not an evt entry of type frame. don't get it twisted bucko]
+//     [this is for a frame entry of type evt, not an evt entry of type frame. don't get it twisted
+//     bucko]
 EVT_DECLARE_USER_FUNC(evt_frame_evt_entry, 6)
 
 // evt_frame_set_rotation(const char * instanceName, f32 xRot, f32 yRot, f32 zRot)

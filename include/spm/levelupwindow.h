@@ -1,10 +1,10 @@
 #pragma once
 
 #include <common.h>
-#include <spm/effdrv.h>
 #include <spm/camdrv.h>
-#include <spm/pausewin.h>
 #include <spm/dispdrv.h>
+#include <spm/effdrv.h>
+#include <spm/pausewin.h>
 
 CPP_WRAPPER(spm::levelupwindow)
 
@@ -29,7 +29,8 @@ SIZE_ASSERT(LevelUpWindowWork, 0x20)
 DECOMP_STATIC(LevelUpWindowWork * levelupwindow_wp)
 DECOMP_STATIC(LevelUpWindowWork levelUpWindowWork)
 
-// Controls how long levelupwindow_wp->state is at 2 before either switching to state 3 or the window closing
+// Controls how long levelupwindow_wp->state is at 2 before either switching to state 3 or the
+// window closing
 DECOMP_STATIC(s32 levelUpWindowState2Timer)
 
 void levelUpWindowInit();

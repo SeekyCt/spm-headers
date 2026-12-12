@@ -42,34 +42,40 @@ USING(wii::mtx::Vec3)
 
 enum FLAG_ENUM ItemFlag
 {
-    ITEM_FLAG_ACTIVE = (1 << 0), /* Slot used  */
+    ITEM_FLAG_ACTIVE = (1 << 0), ///< Slot used
     ITEM_FLAG_UNCOLLECTABLE = (1 << 1),
-    ITEM_FLAG_DISPLAY_ANIMPOSE_COLLECTED = (1 << 2), /* Changes animpose camid to backdrop when pouch item collected */
+    ITEM_FLAG_DISPLAY_ANIMPOSE_COLLECTED = (1 << 2), ///< Changes animpose camid to backdrop when
+                                                     ///< pouch item collected
     ITEM_FLAG_COLLECT = (1 << 3),
-    ITEM_FLAG_BLK_STAY_STILL = (1 << 4), /* Will not move & only spin after spawning from a block (e.g. Happy Flower) */
-    ITEM_FLAG_SPAWNED_2D = (1 << 5), /* Movement tends toward X axis (Not meaningful for some action types) */
-    ITEM_FLAG_SPAWNED_3D = (1 << 6), /* ^ but Z axis */
+    ITEM_FLAG_BLK_STAY_STILL = (1 << 4), ///< Will not move & only spin after spawning from a block
+                                         ///< (e.g. Happy Flower)
+    ITEM_FLAG_SPAWNED_2D = (1 << 5), ///< Movement tends toward X axis (Not meaningful for some
+                                     ///< action types)
+    ITEM_FLAG_SPAWNED_3D = (1 << 6), ///< ^ but Z axis
     ITEM_FLAG_BACKGROUND = (1 << 7),
     ITEM_FLAG_FLICKER = (1 << 8),
-    ITEM_FLAG_PERISHABLE = (1 << 9), /* Can perish based on item->perishTime */
-    ITEM_FLAG_LOW_PRIO = (1 << 10), /* Can be despawned to free itementry space if there's an overflow */
+    ITEM_FLAG_PERISHABLE = (1 << 9), ///< Can perish based on item->perishTime
+    ITEM_FLAG_LOW_PRIO = (1 << 10), ///< Can be despawned to free itementry space if there's an
+                                    ///< overflow
     ITEM_FLAG_INVISIBLE = (1 << 11),
     ITEM_FLAG_SPIN = (1 << 12),
     ITEM_FLAG_ASCENDING_FROM_BLK = (1 << 13),
     ITEM_FLAG_HAPPY_COIN = (1 << 14),
     ITEM_FLAG_NO_XP_GAIN = (1 << 15),
-    ITEM_FLAG_BLK_REVERSE_MOVE_DIR = (1 << 16), /* Never assigned, trig flag */
-    ITEM_FLAG_LEAP_UNCOLLECTABLE = (1 << 17), /* Clears when a leaping pouchitem bounces on a floor or ceiling */
-    ITEM_FLAG_CAUGHT = (1 << 18), /* Caught by Thoreau */
-    ITEM_FLAG_DISABLE_CATCH = (1 << 19), /* Prevents an item from being grabbed by Thoreau */
+    ITEM_FLAG_BLK_REVERSE_MOVE_DIR = (1 << 16), ///< Never assigned, trig flag
+    ITEM_FLAG_LEAP_UNCOLLECTABLE = (1 << 17), ///< Clears when a leaping pouchitem bounces on a
+                                              ///< floor or ceiling
+    ITEM_FLAG_CAUGHT = (1 << 18), ///< Caught by Thoreau
+    ITEM_FLAG_DISABLE_CATCH = (1 << 19), ///< Prevents an item from being grabbed by Thoreau
     ITEM_FLAG_DISABLE_3D = (1 << 20),
     ITEM_FLAG_DISABLE_2D = (1 << 21),
-    ITEM_FLAG_HIT_WATER_SURFACE = (1 << 22), /* Slows down falling speed */
-    ITEM_FLAG_FREEZE = (1 << 23), /* Stops animating entirely, becomes uncollectable */
+    ITEM_FLAG_HIT_WATER_SURFACE = (1 << 22), ///< Slows down falling speed
+    ITEM_FLAG_FREEZE = (1 << 23), ///< Stops animating entirely, becomes uncollectable
     ITEM_FLAG_DISABLE_SHADOW = (1 << 24),
-    ITEM_FLAG_PAUSE_PHYSICS = (1 << 25), /* Can still animate, but physics will not update */
-    ITEM_FLAG_SHOP_DISPLAY = (1 << 26), /* Disables catch, collection, and searching */
-    ITEM_FLAG_SEARCH_HIGHLIGHT = (1 << 27), /* Controls red pulse effect when an item is highlighted with Tippi */
+    ITEM_FLAG_PAUSE_PHYSICS = (1 << 25), ///< Can still animate, but physics will not update
+    ITEM_FLAG_SHOP_DISPLAY = (1 << 26), ///< Disables catch, collection, and searching
+    ITEM_FLAG_SEARCH_HIGHLIGHT = (1 << 27), ///< Controls red pulse effect when an item is
+                                            ///< highlighted with Tippi
     ITEM_FLAG_GRAV_DOWN = (1 << 28),
     ITEM_FLAG_GRAV_UP = (1 << 29),
     ITEM_FLAG_GRAV_LEFT = (1 << 30),
@@ -95,7 +101,7 @@ enum ItemAction
 
 typedef struct
 {
-    /** [0x00] 
+    /** [0x00]
         See ItemFlag enum */
     u32 flags;
     char name[ITEM_NAME_MAX]; ///< [0x4]
@@ -107,7 +113,7 @@ typedef struct
     s32 animPoseId; ///< [0x28]
     EvtVar switchNumber; ///< [0x2C]
     EvtScriptCode * pickupScript; ///< [0x30]
-    /** [0x34] 
+    /** [0x34]
         See ItemAction enum */
     s16 action;
     s16 actionState; ///< [0x36]
@@ -135,10 +141,10 @@ typedef struct
     u8 pad_0x02[2]; ///< [0x2]
     Vec3 position; ///< [0x4]
     f32 fallSpeed; ///< [0x10]
-    /** [0x14] 
+    /** [0x14]
         Sparkle effect */
     EffEntry * eff;
-    /** [0x18] 
+    /** [0x18]
         Ptr to the coin itself */
     ItemEntry * item;
 } HappyCoinEntry;
@@ -148,11 +154,11 @@ typedef struct
 {
     bool active; ///< [0x0]
     u8 pad_0x01[3]; ///< [0x1]
-    /** [0x04] 
+    /** [0x04]
         Data is HappyCoinEntry * entries[num] */
     SmartAllocation * entries;
     s32 num; ///< [0x8]
-    /** [0x0C] 
+    /** [0x0C]
         AnimPose ID for the happy flower element overlaid onto Happy Coins */
     s32 flowerAnimPoseId;
     u64 time; ///< [0x10]
@@ -161,19 +167,19 @@ SIZE_ASSERT(CoinRainWork, 0x18)
 
 typedef struct
 {
-    /** [0x00] 
+    /** [0x00]
         0x100 */
     s32 num;
-    /** [0x04] 
+    /** [0x04]
         Array of num */
     ItemEntry * entries;
     EffEntry * itemGetEff; ///< [0x8]
     WinmgrSelect * invFullSelect; ///< [0xC]
     s32 winmgrEntryId; ///< [0x10]
-    /** [0x14] 
+    /** [0x14]
         All unused vars? */
     u8 unknown_0x14[0x20 - 0x14];
-    /** [0x20] 
+    /** [0x20]
         Updated when an item is collected, but never actually used */
     char marioPrevPoseName[64];
     s32 msgBoxPausewinId; ///< [0x60]
@@ -278,7 +284,8 @@ s32 itemCollectPouchItem(ItemEntry * entry);
 s32 itemCollect(s32 entryId, ItemEntry * entry);
 
 /*
-    Returns true if the item with the provided name exists & is in action id ITEM_ACTION_POUCH_ITEM_GET
+    Returns true if the item with the provided name exists & is in action id
+    ITEM_ACTION_POUCH_ITEM_GET
 */
 bool itemCheckCollected(const char * name);
 
@@ -301,7 +308,8 @@ bool itemCheckValidCollision(HitCheckQuery * hcp, HitObj * hitObj);
 /*
     Checks for certain collision interactions
 */
-HitObj * itemCheckWall(ItemEntry * entry, f32 * x, f32 * y, f32 * z, f32 * moveAngleOut, f32 p6, f32 p7, f32 moveAngleIn);
+HitObj * itemCheckWall(ItemEntry * entry, f32 * x, f32 * y, f32 * z, f32 * moveAngleOut, f32 p6,
+                       f32 p7, f32 moveAngleIn);
 HitObj * itemCheckFloor(ItemEntry * entry, f32 * x, f32 * y, f32 * z, f32 p5);
 HitObj * itemCheckCeiling(ItemEntry * entry, f32 * x, f32 * y, f32 * z, f32 p5);
 

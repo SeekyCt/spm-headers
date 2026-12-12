@@ -66,7 +66,7 @@ enum PluswinState
 
 struct _PausewinEntry;
 
-typedef void (PausewinFunc)(struct _PausewinEntry *);
+typedef void(PausewinFunc)(struct _PausewinEntry *);
 
 typedef struct _PausewinEntry
 {
@@ -99,7 +99,7 @@ typedef struct _PausewinEntry
 } PausewinEntry;
 SIZE_ASSERT(PausewinEntry, 0x78)
 
-typedef struct 
+typedef struct
 {
     u32 num; ///< [0x0]
     PausewinEntry * entries; ///< [0x4]
@@ -166,9 +166,9 @@ UNKNOWN_FUNCTION(pausewinCheckPressBack)
 void pausewinMain();
 UNKNOWN_FUNCTION(pausewinDisp)
 UNKNOWN_FUNCTION(pausewinEntryDisp)
-s32 pausewinEntry(f32 x, f32 y, f32 width, f32 height, bool boxOnly, s32 textureId,
-                  s32 priority, PausewinFunc * initFunc, PausewinFunc * mainFunc,
-                  PausewinFunc * dispFunc, PausewinFunc * lateDispFunc, PausewinFunc * deleteFunc);
+s32 pausewinEntry(f32 x, f32 y, f32 width, f32 height, bool boxOnly, s32 textureId, s32 priority,
+                  PausewinFunc * initFunc, PausewinFunc * mainFunc, PausewinFunc * dispFunc,
+                  PausewinFunc * lateDispFunc, PausewinFunc * deleteFunc);
 void pausewinMoveTo(s32 id, f32 x, f32 y);
 void pausewinAppear(s32 id);
 void pausewinDisappear(s32 id);
@@ -180,7 +180,7 @@ void _pausewinDelete(s32 id);
 void pausewinPauseGame();
 void pausewinUnpauseGame();
 void pausewinUpdate();
-const char *pausewinNumberToString(s32 value, s32 length);
+const char * pausewinNumberToString(s32 value, s32 length);
 UNKNOWN_FUNCTION(pausewinCheckHavePixls)
 UNKNOWN_FUNCTION(pausewinCheckHaveCards)
 UNKNOWN_FUNCTION(pausewinCheckHaveRecipes)

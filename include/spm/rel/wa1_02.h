@@ -4,7 +4,7 @@
 
 CPP_WRAPPER(spm::wa1_02)
 
-typedef struct 
+typedef struct
 {
     const char * mapName; ///< [0x0]
     u8 unknown_0x4[0x8 - 0x4]; ///< [0x4]
