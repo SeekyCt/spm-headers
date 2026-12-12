@@ -110,7 +110,7 @@ typedef struct
     s32 gw[32];  ///< [0x4] Global Work variables
     u32 gf[3];  ///< [0x84] Global Flag variables
     EvtEntry * entries;  ///< [0x90] Entry array
-/* 0x94 */ // Alignment padding 0x94-97
+    // Alignment padding 0x94-97
     OSTime time;  ///< [0xA0] Time evtmgrMain last ran
 } EvtWork;
 SIZE_ASSERT(EvtWork, 0xa0)

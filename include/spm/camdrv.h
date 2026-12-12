@@ -75,7 +75,7 @@ typedef struct _CamEntry
     f32 aspect; ///< [0x18C]
     f32 near; ///< [0x190]
     f32 far; ///< [0x194]
-/* 0x198 */ s32 isOrthoToggle; //overwrites isOrthro every frame, change this if you want to make the world look 3d, not isOrthro
+    s32 isOrthoToggle; ///< [0x198] overwrites isOrthro every frame, change this if you want to make the world look 3d, not isOrthro
     u8 unknown_0x19c[0x20c - 0x19c]; ///< [0x19C]
     Vec3 zoomStartPos; ///< [0x20C]
     Vec3 zoomStartTarget; ///< [0x218]

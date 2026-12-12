@@ -40,7 +40,7 @@ SIZE_ASSERT(SetupEnemyV6, 0x70)
 typedef struct
 {
     u16 version; ///< [0x0]
-/* 0x0002 */ // padding 0x2-3
+    // padding 0x2-3
     SetupEnemyV6 enemies[100]; ///< [0x4]
 } SetupFileV6;
 SIZE_ASSERT(SetupFileV6, 0x2bc4)

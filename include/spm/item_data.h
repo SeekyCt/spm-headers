@@ -14,7 +14,7 @@ typedef struct
 {
     const char * itemName; ///< [0x0]
     s16 iconId; ///< [0x4]
-/* 0x06 */ // padding 0x6-7
+    // padding 0x6-7
     const char * animPoseName;  ///< [0x8] Used for pixls and cards
     const char * animName;  ///< [0xC] Used for pixls and cards
     const char * nameMsg; ///< [0x10]

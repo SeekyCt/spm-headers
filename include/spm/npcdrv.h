@@ -557,7 +557,7 @@ typedef struct
     u8 unknown_0x14[0x18 - 0x14]; ///< [0x14]
     u8 maxHp; ///< [0x18]
     u8 partsCount; ///< [0x19]
-/* 0x1A */ // padding 0x1a-1b
+    // padding 0x1a-1b
     NPCPartDef * partsList;  ///< [0x1C] partsCount length
     const char * powBlockDeathSfx; ///< [0x20]
     const char * bowserFireDeathSfx; ///< [0x24]
