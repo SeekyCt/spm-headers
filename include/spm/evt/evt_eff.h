@@ -33,10 +33,10 @@ enum EffSpmExplosionType
 */
 EVT_DECLARE_USER_FUNC(evt_eff, 14)
 
-// evt_eff_softdelete(const char * name)
+/// evt_eff_softdelete(const char * name)
 EVT_DECLARE_USER_FUNC(evt_eff_softdelete, 1)
 
-// evt_eff_delete(const * char name)
+/// evt_eff_delete(const * char name)
 EVT_DECLARE_USER_FUNC(evt_eff_delete, 1)
 
 UNKNOWN_FUNCTION(func_800e617c)

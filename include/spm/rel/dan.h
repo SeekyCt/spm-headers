@@ -129,65 +129,65 @@ EVT_DECLARE(dan_start_shadoo_evt)
 /*
     Init work, decompress & read pitText
 */
-// evt_dan_read_data()
+/// evt_dan_read_data()
 EVT_DECLARE_USER_FUNC(evt_dan_read_data, 0)
 
 /*
     Enable & disable parts of the map based on this dungeon's <map> flags
 */
-// evt_dan_handle_map_parts(s32 no)
+/// evt_dan_handle_map_parts(s32 no)
 EVT_DECLARE_USER_FUNC(evt_dan_handle_map_parts, 1)
 
 /*
     Enable & disable parts of the map based on this dungeon's <map> flags
 */
-// evt_dan_handle_dokans(s32 no)
+/// evt_dan_handle_dokans(s32 no)
 EVT_DECLARE_USER_FUNC(evt_dan_handle_dokans, 1)
 
 /*
     Select which doors to use as the entrance and exit randomly based on this map's <door> entries
     Outputs the names of the enter & exit doors and the co-ordinates for the lock to spawn at
 */
-// evt_dan_handle_doors(s32 no, s32 room, &char * enterDoor, &char * exitDoor, &f32 lockX,
-//                      &f32 lockY, &f32 lockZ)
+/// evt_dan_handle_doors(s32 no, s32 room, &char * enterDoor, &char * exitDoor, &f32 lockX,
+///                      &f32 lockY, &f32 lockZ)
 EVT_DECLARE_USER_FUNC(evt_dan_handle_doors, 7)
 
 /*
     Get the enter and exit door names
 */
-// evt_dan_get_door_names(&char * enterName, &char * exitName)
+/// evt_dan_get_door_names(&char * enterName, &char * exitName)
 EVT_DECLARE_USER_FUNC(evt_dan_get_door_names, 2)
 
 /*
     Get the _l name for the exit door
 */
-// evt_dan_get_exit_door_name_l(&char * name)
+/// evt_dan_get_exit_door_name_l(&char * name)
 EVT_DECLARE_USER_FUNC(evt_dan_get_exit_door_name_l, 1)
 
 /*
     Get the template id and amount of the enemy to spawn for an index into this map's <enemy>
    entries
 */
-// evt_dan_get_enemy_info(s32 no, s32 enemyIdx, &s32 templateId, &s32 num)
+/// evt_dan_get_enemy_info(s32 no, s32 enemyIdx, &s32 templateId, &s32 num)
 EVT_DECLARE_USER_FUNC(evt_dan_get_enemy_info, 4)
 
 /*
     Makes this dungeon's spawn table based on enabled map parts
 */
-// evt_dan_make_spawn_table(s32 no)
+/// evt_dan_make_spawn_table(s32 no)
 EVT_DECLARE_USER_FUNC(evt_dan_make_spawn_table, 1)
 
 /*
     Returns the spawn coordinates for an enemy which is within the group at <enemyIdx>
     num is a counter of how many enemies have spawned before this one (in any group)
 */
-// evt_dan_get_enemy_spawn_pos(s32 num, s32 no, s32 enemyIdx, &f32 x, &f32 y, &f32 z)
+/// evt_dan_get_enemy_spawn_pos(s32 num, s32 no, s32 enemyIdx, &f32 x, &f32 y, &f32 z)
 EVT_DECLARE_USER_FUNC(evt_dan_get_enemy_spawn_pos, 6)
 
 /*
     Gives a key of the specified item id to a random enemy
 */
-// evt_dan_decide_key_enemy(s32 itemId)
+/// evt_dan_decide_key_enemy(s32 itemId)
 EVT_DECLARE_USER_FUNC(evt_dan_decide_key_enemy, 1)
 
 /*
@@ -198,7 +198,7 @@ void danCountdownDone();
 /*
     Starts the 5 minute countdown
 */
-// evt_dan_start_countdown()
+/// evt_dan_start_countdown()
 EVT_DECLARE_USER_FUNC(evt_dan_start_countdown, 0)
 
 /*
@@ -215,39 +215,39 @@ bool danCheckEnemyInMapBbox();
     user_func that runs endlessly in a parallel script to spawn the key at the door
     if it becomes impossible to obtain
 */
-// evt_dan_handle_key_failsafe()
+/// evt_dan_handle_key_failsafe()
 EVT_DECLARE_USER_FUNC(evt_dan_handle_key_failsafe, 0)
 
 /*
     Sets the entering door name, exit pipe destination and door destination for a chest room
 */
-// evt_dan_handle_chest_room_dokans_and_doors(s32 no)
+/// evt_dan_handle_chest_room_dokans_and_doors(s32 no)
 EVT_DECLARE_USER_FUNC(evt_dan_handle_chest_room_dokans_and_doors, 1)
 
 /*
     Returns the item that should be in the chest for the current chest room
 */
-// evt_dan_get_chest_room_item(s32 no, &s32 itemId)
+/// evt_dan_get_chest_room_item(s32 no, &s32 itemId)
 EVT_DECLARE_USER_FUNC(evt_dan_get_chest_room_item, 2)
 
 /*
     Sets the entering door name for a boss room
 */
-// evt_dan_boss_room_set_door_name()
+/// evt_dan_boss_room_set_door_name()
 EVT_DECLARE_USER_FUNC(evt_dan_boss_room_set_door_name, 0)
 
 void func_80c839cc(const char * param_1, bool param_2);
 void wracktailDispCb(void * param, s32 animGroupIdx, s32 param_3);
 
-// evt_dan_set_wracktail_disp_cb()
+/// evt_dan_set_wracktail_disp_cb()
 EVT_DECLARE_USER_FUNC(evt_dan_set_wracktail_disp_cb, 0)
 
-// func_80c83c48()
+/// func_80c83c48()
 EVT_DECLARE_USER_FUNC(func_80c83c48, 0)
 
 void screenBlinkDisp(s32 cameraId, void * param);
 
-// evt_dan_screen_blink()
+/// evt_dan_screen_blink()
 EVT_DECLARE_USER_FUNC(evt_dan_screen_blink, 0)
 
 const char * func_80c83f6c(const char * param_1);

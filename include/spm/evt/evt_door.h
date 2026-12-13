@@ -124,10 +124,10 @@ UNKNOWN_FUNCTION(evt_door_get_desc)
 UNKNOWN_FUNCTION(func_800e2500)
 UNKNOWN_FUNCTION(roomBottomlesssCb)
 
-// evt_door_set_door_descs(DoorDesc * descs, s32 count)
+/// evt_door_set_door_descs(DoorDesc * descs, s32 count)
 EVT_DECLARE_USER_FUNC(evt_door_set_door_descs, 1)
 
-// evt_door_enable_disable_door_desc(bool enableDisable, const char * doorName)
+/// evt_door_enable_disable_door_desc(bool enableDisable, const char * doorName)
 EVT_DECLARE_USER_FUNC(evt_door_enable_disable_door_desc, 2)
 
 UNKNOWN_FUNCTION(func_800e2b78)
@@ -136,10 +136,10 @@ UNKNOWN_FUNCTION(func_800e32a0)
 EVT_DECLARE_USER_FUNC(evt_door_set_dokan_exit_anim, 1)
 UNKNOWN_FUNCTION(func_800e34f0)
 
-// evt_door_set_dokan_descs(DokanDesc * descs, s32 count)
+/// evt_door_set_dokan_descs(DokanDesc * descs, s32 count)
 EVT_DECLARE_USER_FUNC(evt_door_set_dokan_descs, 2)
 
-// evt_door_enable_disable_dokan_desc(bool enabled, const char * name)
+/// evt_door_enable_disable_dokan_desc(bool enabled, const char * name)
 EVT_DECLARE_USER_FUNC(evt_door_enable_disable_dokan_desc, 2)
 
 UNKNOWN_FUNCTION(func_800e3ad4)
@@ -150,15 +150,15 @@ UNKNOWN_FUNCTION(func_800e3f74)
 UNKNOWN_FUNCTION(func_800e4014)
 UNKNOWN_FUNCTION(func_800e40e0)
 
-// evt_door_set_map_door_descs(MapDoorDesc * descs, s32 count)
+/// evt_door_set_map_door_descs(MapDoorDesc * descs, s32 count)
 EVT_DECLARE_USER_FUNC(evt_door_set_map_door_descs, 2)
 
-// evt_door_enable_disable_map_door_desc(bool enabled, const char * name)
+/// evt_door_enable_disable_map_door_desc(bool enabled, const char * name)
 EVT_DECLARE_USER_FUNC(evt_door_enable_disable_map_door_desc, 2)
 
 UNKNOWN_FUNCTION(evt_door_add_map_door_desc_to_unk_mask)
 
-// evt_door_set_event(char *door, int unknown, EvtScriptCode * script)
+/// evt_door_set_event(char *door, int unknown, EvtScriptCode * script)
 EVT_DECLARE_USER_FUNC(evt_door_set_event, 3)
 
 EVT_DECLARE_USER_FUNC(evt_door_openable_onoff, 1)

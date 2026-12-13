@@ -17,7 +17,7 @@ SIZE_ASSERT(ElvDesc, 0x2c)
 
 // ...
 
-// evt_machi_set_elv_descs(ElvDesc * descs, s32 count)
+/// evt_machi_set_elv_descs(ElvDesc * descs, s32 count)
 EVT_DECLARE_USER_FUNC(evt_machi_set_elv_descs, 2)
 
 // ...

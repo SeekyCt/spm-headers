@@ -62,7 +62,7 @@ UNKNOWN_FUNCTION(func_80025250)
 /*
     Frees wp->wp and sets it to null
 */
-// evt_item_event_free_work()
+/// evt_item_event_free_work()
 EVT_DECLARE_USER_FUNC(evt_item_event_free_work, 0)
 
 /*
@@ -128,7 +128,7 @@ UNKNOWN_FUNCTION(func_800293a8)
 /*
     Gives the map & door name that the return pipe should go to
 */
-// evt_itemdata_get_return_pipe_info(char * &mapNameOut, char * &doorNameOut)
+/// evt_itemdata_get_return_pipe_info(char * &mapNameOut, char * &doorNameOut)
 EVT_DECLARE_USER_FUNC(evt_itemdata_get_return_pipe_info, 2)
 
 EVT_DECLARE(default_item_use_evt)

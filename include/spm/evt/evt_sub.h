@@ -21,7 +21,7 @@ UNKNOWN_FUNCTION(evt_sub_get_sincos)
 UNKNOWN_FUNCTION(evt_sub_rumble_onoff)
 
 // Gives a random number from 0 to max (inclusive)
-// evt_sub_random(s32 max, s32& ret)
+/// evt_sub_random(s32 max, s32& ret)
 EVT_DECLARE_USER_FUNC(evt_sub_random, 2)
 
 UNKNOWN_FUNCTION(evt_sub_get_stopwatch)
@@ -37,23 +37,23 @@ UNKNOWN_FUNCTION(func_800d45ac)
 UNKNOWN_FUNCTION(func_800d45dc)
 UNKNOWN_FUNCTION(func_800d46a4)
 
-// evt_sub_set_game_speed(float newSpeed)
+/// evt_sub_set_game_speed(float newSpeed)
 EVT_DECLARE_USER_FUNC(evt_sub_set_game_speed, 1)
 
 EVT_DECLARE_USER_FUNC(evt_sub_get_mapname, -1)
 
 // Returns the door/bero name
-// evt_sub_get_entername(&char* ret)
+/// evt_sub_get_entername(&char* ret)
 EVT_DECLARE_USER_FUNC(evt_sub_get_entername, 1)
 
 // Sets the next bero, often used for cutscenes
-// evt_sub_set_entername(&char* ret)
+/// evt_sub_set_entername(&char* ret)
 EVT_DECLARE_USER_FUNC(evt_sub_set_entername, 1)
 
 UNKNOWN_FUNCTION(func_800d47e4)
 EVT_DECLARE_USER_FUNC(evt_sub_get_language, 1)
 
-// evt_sub_animgroup_async(const char * name)
+/// evt_sub_animgroup_async(const char * name)
 EVT_DECLARE_USER_FUNC(evt_sub_animgroup_async, 1)
 
 UNKNOWN_FUNCTION(evt_sub_file_async)
@@ -95,7 +95,7 @@ UNKNOWN_FUNCTION(func_800d7b9c)
 UNKNOWN_FUNCTION(func_800d7e70)
 UNKNOWN_FUNCTION(func_800d815c)
 
-// evt_sub_keypad(s32 flags, s32 numSlots, bool complete?, const char * input)
+/// evt_sub_keypad(s32 flags, s32 numSlots, bool complete?, const char * input)
 EVT_DECLARE_USER_FUNC(evt_sub_keypad, 4)
 
 EVT_DECLARE_USER_FUNC(func_800d8700, 1)

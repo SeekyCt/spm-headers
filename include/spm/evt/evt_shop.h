@@ -71,7 +71,7 @@ EVT_UNKNOWN_USER_FUNC(evt_shop_get_otoya_bgm)
 
 EVT_DECLARE(saffronCookingScript)
 
-// evt_shop_set_defs(EvtShopDef * defs, s32 count)
+/// evt_shop_set_defs(EvtShopDef * defs, s32 count)
 EVT_DECLARE_USER_FUNC(evt_shop_set_defs, 2)
 
 CPP_WRAPPER_END()

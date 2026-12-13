@@ -5,10 +5,10 @@
 
 CPP_WRAPPER(spm::evt_fade)
 
-// evt_fade_entry(s32 transitionType, s32 lengthMsec, char red, char blue, char green, char alpha)
+/// evt_fade_entry(s32 transitionType, s32 lengthMsec, char red, char blue, char green, char alpha)
 EVT_DECLARE_USER_FUNC(evt_fade_entry, 6)
 
-// evt_fade_end_wait(s32)
+/// evt_fade_end_wait(s32)
 EVT_DECLARE_USER_FUNC(evt_fade_end_wait, 1)
 
 EVT_DECLARE_USER_FUNC(evt_set_transition, 2)
