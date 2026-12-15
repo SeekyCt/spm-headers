@@ -3,7 +3,7 @@
 #include <common.h>
 #include <spm/evtmgr.h>
 #include <spm/filemgr.h>
-#include <spm/seqdrv.h>
+#include <spm/seq/seqdrv.h>
 #include <wii/gx.h>
 #include <wii/mtx.h>
 

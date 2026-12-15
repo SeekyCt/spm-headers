@@ -2,8 +2,8 @@
 
 #include <common.h>
 #include <evt_cmd.h>
-#include <spm/evt_door.h>
-#include <spm/evt_shop.h>
+#include <spm/evt/evt_door.h>
+#include <spm/evt/evt_shop.h>
 #include <spm/npcdrv.h>
 
 CPP_WRAPPER(spm::dan)

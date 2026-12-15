@@ -6,7 +6,7 @@
 
 #include <common.h>
 
-#include <spm/item_data_ids.h>
+#include <spm/item/item_data_ids.h>
 
 CPP_WRAPPER(spm::item_data)
 

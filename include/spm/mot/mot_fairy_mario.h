@@ -2,7 +2,7 @@
 
 #include <common.h>
 #include <spm/hitdrv.h>
-#include <spm/mario.h>
+#include <spm/mario/mario.h>
 
 CPP_WRAPPER(spm::mot_fairy_mario)
 

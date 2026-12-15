@@ -1,7 +1,7 @@
 #pragma once
 
 #include <common.h>
-#include <spm/seqdrv.h>
+#include <spm/seq/seqdrv.h>
 #include <wii/mem.h>
 
 #ifdef __cplusplus
