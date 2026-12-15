@@ -49,20 +49,7 @@ USING(wii::mem::MEMHeapHandle)
 
 enum Heap
 {
-#if MEMORY_C_VERSION >= 2
-    HEAP_MAIN,        ///< [0x0] MEM1
-    HEAP_MAP,         ///< [0x1] MEM1
-    HEAP_MEM1_UNUSED, ///< [0x2] MEM1
-    HEAP_EXT,         ///< [0x3] MEM2
-    HEAP_EFFECT,      ///< [0x4] MEM2
-    HEAP_WPAD,        ///< [0x5] MEM2
-    HEAP_SOUND,       ///< [0x6] MEM2
-    HEAP_SMART,       ///< [0x7] MEM2
-#if MEMORY_C_VERSION >= 3
-    HEAP_FONT         ///< [0x8] MEM2
-#endif
-    HEAP_MEM2_UNUSED  ///< [0x8 / 0x9] MEM2
-#else // == 1
+#if MEMORY_C_VERSION == 1
     HEAP_MAIN,        ///< [0x0] MEM1
     HEAP_MAP,         ///< [0x1] MEM1
     HEAP_EXT,         ///< [0x2] MEM1
@@ -72,6 +59,19 @@ enum Heap
     HEAP_SOUND,       ///< [0x6] MEM2
     HEAP_SMART,       ///< [0x7] MEM2
     HEAP_MEM2_UNUSED  ///< [0x8] MEM2
+#else // >= 2
+    HEAP_MAIN,        ///< [0x0] MEM1
+    HEAP_MAP,         ///< [0x1] MEM1
+    HEAP_MEM1_UNUSED, ///< [0x2] MEM1
+    HEAP_EXT,         ///< [0x3] MEM2
+    HEAP_EFFECT,      ///< [0x4] MEM2
+    HEAP_WPAD,        ///< [0x5] MEM2
+    HEAP_SOUND,       ///< [0x6] MEM2
+    HEAP_SMART,       ///< [0x7] MEM2
+#if MEMORY_C_VERSION >= 3
+    HEAP_FONT,        ///< [0x8] MEM2
+#endif
+    HEAP_MEM2_UNUSED  ///< [0x8 / 0x9] MEM2
 #endif
 };
 
