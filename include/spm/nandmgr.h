@@ -7,7 +7,7 @@
 #pragma once
 
 #include <common.h>
-#include <spm/mario_pouch.h>
+#include <spm/mario/mario_pouch.h>
 #include <spm/spmario.h>
 #include <wii/nand.h>
 

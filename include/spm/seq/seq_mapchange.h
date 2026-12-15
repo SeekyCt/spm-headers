@@ -6,7 +6,7 @@
 
 #include <common.h>
 #include <spm/evtmgr.h>
-#include <spm/seqdrv.h>
+#include <spm/seq/seqdrv.h>
 
 CPP_WRAPPER(spm::seq_mapchange)
 

@@ -3,7 +3,7 @@
 #include <common.h>
 #include <evt_cmd.h>
 #include <spm/evtmgr.h>
-#include <spm/mario.h>
+#include <spm/mario/mario.h>
 #include <spm/npcdrv.h>
 
 CPP_WRAPPER(spm::npc_ninja)

@@ -7,7 +7,7 @@
 #pragma once
 
 #include <common.h>
-#include <spm/seqdef.h>
+#include <spm/seq/seqdef.h>
 
 CPP_WRAPPER(spm::seqdrv)
 
