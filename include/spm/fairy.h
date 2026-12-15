@@ -17,8 +17,8 @@ USING(wii::mtx::Vec3)
 
 enum FairyExtraNo
 {
-    FAIRY_EXTRA_TAMARA, // Squirps
-    FAIRY_EXTRA_ANGEKO // Luvbi
+    FAIRY_EXTRA_TAMARA = 0, ///< [0x0] Squirps
+    FAIRY_EXTRA_ANGEKO = 1 ///< [0x1] Luvbi
 };
 
 struct _FairyEntry;

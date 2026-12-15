@@ -71,12 +71,12 @@ SIZE_ASSERT(EffWork, 0x134)
 
 enum EffTargetType
 {
-    TARGET_NULL,
-    TARGET_MARIO,
-    TARGET_NPC,
-    TARGET_COORD,
-    TARGET_FAIRY,
-    TARGET_GUIDE
+    TARGET_NULL = 0, ///< [0x0]
+    TARGET_MARIO = 1, ///< [0x1]
+    TARGET_NPC = 2, ///< [0x2]
+    TARGET_COORD = 3, ///< [0x3]
+    TARGET_FAIRY = 4, ///< [0x4]
+    TARGET_GUIDE = 5 ///< [0x5]
 };
 
 typedef struct

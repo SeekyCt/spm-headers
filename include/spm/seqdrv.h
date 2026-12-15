@@ -15,12 +15,12 @@ USING(spm::seqdef::SeqFunc)
 
 enum SeqdrvSeq
 {
-    SEQ_LOGO,
-    SEQ_TITLE,
-    SEQ_GAME,
-    SEQ_MAPCHANGE,
-    SEQ_GAMEOVER,
-    SEQ_LOAD
+    SEQ_LOGO = 0, ///< [0x0]
+    SEQ_TITLE = 1, ///< [0x1]
+    SEQ_GAME = 2, ///< [0x2]
+    SEQ_MAPCHANGE = 3, ///< [0x3]
+    SEQ_GAMEOVER = 4, ///< [0x4]
+    SEQ_LOAD = 5 ///< [0x5]
 };
 
 typedef struct _SeqWork

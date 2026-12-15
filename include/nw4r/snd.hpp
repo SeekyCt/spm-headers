@@ -6,8 +6,8 @@ CPP_WRAPPER(nw4r::snd)
 
 enum OffsetType
 {
-    OFFSET_TYPE_TICK,
-    OFFSET_TYPE_MILLISEC
+    OFFSET_TYPE_TICK = 0, ///< [0x0]
+    OFFSET_TYPE_MILLISEC = 1 ///< [0x1]
 };
 
 typedef struct /* Size is uncertain */

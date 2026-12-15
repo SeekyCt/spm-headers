@@ -9,10 +9,10 @@ CPP_WRAPPER(wii::ipc)
 */
 enum IosOpenMode
 {
-    IOS_OPEN_NONE = 0,
-    IOS_OPEN_READ = 1,
-    IOS_OPEN_WRITE = 2,
-    IOS_OPEN_READ_WRITE = IOS_OPEN_READ | IOS_OPEN_WRITE
+    IOS_OPEN_NONE = 0, ///< [0x0]
+    IOS_OPEN_READ = 1, ///< [0x1]
+    IOS_OPEN_WRITE = 2, ///< [0x2]
+    IOS_OPEN_READ_WRITE = IOS_OPEN_READ | IOS_OPEN_WRITE ///< [0x3]
 };
 
 /*
@@ -20,9 +20,9 @@ enum IosOpenMode
 */
 enum IosSeekMode
 {
-    IOS_SEEK_START,
-    IOS_SEEK_CURRENT,
-    IOS_SEEK_END
+    IOS_SEEK_START = 0, ///< [0x0]
+    IOS_SEEK_CURRENT = 1, ///< [0x1]
+    IOS_SEEK_END = 2 ///< [0x2]
 };
 
 typedef struct

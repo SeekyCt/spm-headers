@@ -42,61 +42,100 @@ USING(wii::mtx::Vec3)
 
 enum FLAG_ENUM ItemFlag
 {
-    ITEM_FLAG_ACTIVE = (1 << 0), ///< Slot used
+    /// [0x1]
+    /// Slot used
+    ITEM_FLAG_ACTIVE = (1 << 0), 
+    /// [0x2]
     ITEM_FLAG_UNCOLLECTABLE = (1 << 1),
-    ITEM_FLAG_DISPLAY_ANIMPOSE_COLLECTED = (1 << 2), ///< Changes animpose camid to backdrop when
-                                                     ///< pouch item collected
+    /// [0x4]
+    /// Changes animpose camid to backdrop when pouch item collected
+    ITEM_FLAG_DISPLAY_ANIMPOSE_COLLECTED = (1 << 2),
+    /// [0x8]
     ITEM_FLAG_COLLECT = (1 << 3),
-    ITEM_FLAG_BLK_STAY_STILL = (1 << 4), ///< Will not move & only spin after spawning from a block
-                                         ///< (e.g. Happy Flower)
-    ITEM_FLAG_SPAWNED_2D = (1 << 5), ///< Movement tends toward X axis (Not meaningful for some
-                                     ///< action types)
-    ITEM_FLAG_SPAWNED_3D = (1 << 6), ///< ^ but Z axis
+    /// [0x10]
+    /// Will not move & only spin after spawning from a block (e.g. Happy Flower)
+    ITEM_FLAG_BLK_STAY_STILL = (1 << 4),
+    /// [0x20]
+    /// Movement tends toward X axis (Not meaningful for  some action types)
+    ITEM_FLAG_SPAWNED_2D = (1 << 5),
+    /// [0x40]
+    /// ^ but Z axis
+    ITEM_FLAG_SPAWNED_3D = (1 << 6),
+    /// [0x80]
     ITEM_FLAG_BACKGROUND = (1 << 7),
+    /// [0x100]
     ITEM_FLAG_FLICKER = (1 << 8),
-    ITEM_FLAG_PERISHABLE = (1 << 9), ///< Can perish based on item->perishTime
-    ITEM_FLAG_LOW_PRIO = (1 << 10), ///< Can be despawned to free itementry space if there's an
-                                    ///< overflow
+    /// [0x200]
+    /// Can perish based on item->perishTime
+    ITEM_FLAG_PERISHABLE = (1 << 9),
+    /// [0x400]
+    /// Can be despawned to free itementry space if there's an overflow
+    ITEM_FLAG_LOW_PRIO = (1 << 10),
+    /// [0x800]
     ITEM_FLAG_INVISIBLE = (1 << 11),
+    /// [0x1000]
     ITEM_FLAG_SPIN = (1 << 12),
+    /// [0x2000]
     ITEM_FLAG_ASCENDING_FROM_BLK = (1 << 13),
+    /// [0x4000]
     ITEM_FLAG_HAPPY_COIN = (1 << 14),
+    /// [0x8000]
     ITEM_FLAG_NO_XP_GAIN = (1 << 15),
-    ITEM_FLAG_BLK_REVERSE_MOVE_DIR = (1 << 16), ///< Never assigned, trig flag
-    ITEM_FLAG_LEAP_UNCOLLECTABLE = (1 << 17), ///< Clears when a leaping pouchitem bounces on a
-                                              ///< floor or ceiling
-    ITEM_FLAG_CAUGHT = (1 << 18), ///< Caught by Thoreau
-    ITEM_FLAG_DISABLE_CATCH = (1 << 19), ///< Prevents an item from being grabbed by Thoreau
+    /// [0x10000]
+    /// Never assigned, trig flag
+    ITEM_FLAG_BLK_REVERSE_MOVE_DIR = (1 << 16),
+    /// [0x20000]
+    /// Clears when a leaping pouchitem bounces on a floor or ceiling
+    ITEM_FLAG_LEAP_UNCOLLECTABLE = (1 << 17),
+    /// [0x40000]
+    /// Caught by Thoreau
+    ITEM_FLAG_CAUGHT = (1 << 18),
+    /// [0x80000]
+    /// Prevents an item from being grabbed by Thoreau
+    ITEM_FLAG_DISABLE_CATCH = (1 << 19),
+    /// [0x100000]
     ITEM_FLAG_DISABLE_3D = (1 << 20),
+    /// [0x200000]
     ITEM_FLAG_DISABLE_2D = (1 << 21),
-    ITEM_FLAG_HIT_WATER_SURFACE = (1 << 22), ///< Slows down falling speed
-    ITEM_FLAG_FREEZE = (1 << 23), ///< Stops animating entirely, becomes uncollectable
+    /// [0x400000]
+    /// Slows down falling speed
+    ITEM_FLAG_HIT_WATER_SURFACE = (1 << 22),
+    /// [0x800000]
+    /// Stops animating entirely, becomes uncollectable
+    ITEM_FLAG_FREEZE = (1 << 23),
+    /// [0x1000000]
     ITEM_FLAG_DISABLE_SHADOW = (1 << 24),
-    ITEM_FLAG_PAUSE_PHYSICS = (1 << 25), ///< Can still animate, but physics will not update
-    ITEM_FLAG_SHOP_DISPLAY = (1 << 26), ///< Disables catch, collection, and searching
-    ITEM_FLAG_SEARCH_HIGHLIGHT = (1 << 27), ///< Controls red pulse effect when an item is
-                                            ///< highlighted with Tippi
+    /// [0x2000000] Can still animate, but physics will not update
+    ITEM_FLAG_PAUSE_PHYSICS = (1 << 25),
+    /// [0x4000000] Disables catch, collection, and searching
+    ITEM_FLAG_SHOP_DISPLAY = (1 << 26),
+    /// [0x8000000] Controls red pulse effect when an item is highlighted with Tippi
+    ITEM_FLAG_SEARCH_HIGHLIGHT = (1 << 27),
+    /// [0x10000000]
     ITEM_FLAG_GRAV_DOWN = (1 << 28),
+    /// [0x20000000]
     ITEM_FLAG_GRAV_UP = (1 << 29),
+    /// [0x40000000]
     ITEM_FLAG_GRAV_LEFT = (1 << 30),
+    /// [0x80000000]
     ITEM_FLAG_GRAV_RIGHT = (1 << 31)
 };
 
 enum ItemAction
 {
-    ITEM_ACTION_NULL,
-    ITEM_ACTION_FALL,
-    ITEM_ACTION_BLK_COIN_LEAP,
-    ITEM_ACTION_BLK_ITEM_MOVE,
-    ITEM_ACTION_MEGA_STAR_LEAP,
-    ITEM_ACTION_ITEM_LEAP,
-    ITEM_ACTION_GOLD_BAR_TOSS,
-    ITEM_ACTION_DELETE,
-    ITEM_ACTION_POUCH_ITEM_GET,
-    ITEM_ACTION_ITEM_GET,
-    ITEM_ACTION_CAUGHT,
-    ITEM_ACTION_DROP_FROM_CATCH,
-    ITEM_ACTION_SPACE_ITEM_TOSS
+    ITEM_ACTION_NULL            = 0,  ///< [0x0]
+    ITEM_ACTION_FALL            = 1,  ///< [0x1]
+    ITEM_ACTION_BLK_COIN_LEAP   = 2,  ///< [0x2]
+    ITEM_ACTION_BLK_ITEM_MOVE   = 3,  ///< [0x3]
+    ITEM_ACTION_MEGA_STAR_LEAP  = 4,  ///< [0x4]
+    ITEM_ACTION_ITEM_LEAP       = 5,  ///< [0x5]
+    ITEM_ACTION_GOLD_BAR_TOSS   = 6,  ///< [0x6]
+    ITEM_ACTION_DELETE          = 7,  ///< [0x7]
+    ITEM_ACTION_POUCH_ITEM_GET  = 8,  ///< [0x8]
+    ITEM_ACTION_ITEM_GET        = 9,  ///< [0x9]
+    ITEM_ACTION_CAUGHT          = 10, ///< [0xA]
+    ITEM_ACTION_DROP_FROM_CATCH = 11, ///< [0xB]
+    ITEM_ACTION_SPACE_ITEM_TOSS = 12  ///< [0xC]
 };
 
 typedef struct

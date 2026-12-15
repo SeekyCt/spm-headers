@@ -29,11 +29,11 @@ USING(spm::camdrv::CameraId)
 
 enum FrameType
 {
-    FRAME_TYPE_OFFSCREEN,
-    FRAME_TYPE_WIRE,
-    FRAME_TYPE_LINE,
-    FRAME_TYPE_EVT,
-    FRAME_TYPE_MAX
+    FRAME_TYPE_OFFSCREEN = 0, ///< [0x0]
+    FRAME_TYPE_WIRE = 1, ///< [0x1]
+    FRAME_TYPE_LINE = 2, ///< [0x2]
+    FRAME_TYPE_EVT = 3, ///< [0x3]
+    FRAME_TYPE_MAX = 4 ///< [0x4]
 };
 
 typedef struct

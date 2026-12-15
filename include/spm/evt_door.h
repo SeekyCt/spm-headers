@@ -10,10 +10,10 @@ USING(spm::evtmgr::EvtScriptCode)
 
 enum DokanScriptNum
 {
-    IN_DOWN,
-    IN_UP,
-    IN_LEFT,
-    IN_RIGHT
+    IN_DOWN = 0, ///< [0x0]
+    IN_UP = 1, ///< [0x1]
+    IN_LEFT = 2, ///< [0x2]
+    IN_RIGHT = 3 ///< [0x3]
 };
 
 typedef struct
