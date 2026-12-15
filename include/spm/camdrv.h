@@ -25,22 +25,22 @@ typedef void(CamDispFunc)(struct _CamEntry * entry);
 
 enum CameraId
 {
-    CAM_ID_0 = 0, ///< [0x0]
-    CAM_ID_1 = 1, ///< [0x1]
-    CAM_ID_2 = 2, ///< [0x2]
-    CAM_ID_3 = 3, ///< [0x3]
-    CAM_ID_4 = 4, ///< [0x4]
-    CAM_ID_3D = 5, ///< [0x5]
-    CAM_ID_6 = 6, ///< [0x6]
-    CAM_ID_7 = 7, ///< [0x7]
-    CAM_ID_8 = 8, ///< [0x8]
-    CAM_ID_9 = 9, ///< [0x9]
-    CAM_ID_10 = 10, ///< [0xA]
-    CAM_ID_2D = 11, ///< [0xB]
-    CAM_ID_12 = 12, ///< [0xC]
-    CAM_ID_DEBUG = 13, ///< [0xD]
+    CAM_ID_0        = 0,  ///< [0x0]
+    CAM_ID_1        = 1,  ///< [0x1]
+    CAM_ID_2        = 2,  ///< [0x2]
+    CAM_ID_3        = 3,  ///< [0x3]
+    CAM_ID_4        = 4,  ///< [0x4]
+    CAM_ID_3D       = 5,  ///< [0x5]
+    CAM_ID_6        = 6,  ///< [0x6]
+    CAM_ID_7        = 7,  ///< [0x7]
+    CAM_ID_8        = 8,  ///< [0x8]
+    CAM_ID_9        = 9,  ///< [0x9]
+    CAM_ID_10       = 10, ///< [0xA]
+    CAM_ID_2D       = 11, ///< [0xB]
+    CAM_ID_12       = 12, ///< [0xC]
+    CAM_ID_DEBUG    = 13, ///< [0xD]
     CAM_ID_DEBUG_3D = 14, ///< [0xE]
-    CAM_ID_MAX = 15 ///< [0xF]
+    CAM_ID_MAX      = 15  ///< [0xF]
 };
 
 typedef struct _CamEntry

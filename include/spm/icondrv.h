@@ -204,13 +204,13 @@ enum IconId
     ICON_HUD_COINS_FR, ///< [0xC3] Pie`ces
     ICON_HUD_COINS_SP, ///< [0xC4] Monedas
     ICON_HUD_COINS_IT, ///< [0xC5] Monete
-#else 
+#else
     ICON_HUD_HP,
     ICON_HUD_SCORE_JP,
     ICON_HUD_COINS_JP,
     ICON_HUD_SCORE_US,
     ICON_HUD_COINS_US,
-#endif 
+#endif
     ICON_UNK_WIDE_GRAY_BOX, ///< [0xC6]
     ICON_UNK_SMALL_GRAY_SQUARE, ///< [0xC7]
     ICON_UNK_SMALL_MAGENTA_SQUARE, ///< [0xC8]
@@ -435,7 +435,7 @@ enum IconId
     ICON_MG_LUIGI_LIVES, ///< [0x19D]
     ICON_MG_PEACH_LIVES, ///< [0x19E]
     ICON_MG_BOWSER_LIVES, ///< [0x19F]
-#if defined(SPM_US0) || defined(SPM_US1) || defined (SPM_US2)
+#if defined(SPM_US0) || defined(SPM_US1) || defined(SPM_US2)
     ICON_UNK_PINK_CIRCLE,
     ICON_UNK_BLUE_CIRCLE,
 #endif

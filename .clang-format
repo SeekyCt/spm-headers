@@ -4,6 +4,9 @@ BasedOnStyle: LLVM
 AlignEscapedNewlines: DontAlign
 AlignTrailingComments: Leave
 AllowShortFunctionsOnASingleLine: Empty
+AlignConsecutiveAssignments:
+  Enabled: false
+  EnumAssignments: true
 AlwaysBreakTemplateDeclarations: Yes
 BreakBeforeBraces: Custom
 BraceWrapping:

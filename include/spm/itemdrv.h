@@ -44,7 +44,7 @@ enum FLAG_ENUM ItemFlag
 {
     /// [0x1]
     /// Slot used
-    ITEM_FLAG_ACTIVE = (1 << 0), 
+    ITEM_FLAG_ACTIVE = (1 << 0),
     /// [0x2]
     ITEM_FLAG_UNCOLLECTABLE = (1 << 1),
     /// [0x4]

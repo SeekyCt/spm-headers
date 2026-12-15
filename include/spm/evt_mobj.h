@@ -42,38 +42,38 @@ enum MobjSuiType
 // evt_mobj_blk handles blocks
 enum MobjBlkType
 {
-    MOBJ_BLK_BRICK_BREAKABLE = 0,     ///< [0x0]
-    MOBJ_BLK_QUESTION = 1,            ///< [0x1]
-    MOBJ_BLK_BRICK_COIN = 2,          ///< [0x2]
-    MOBJ_BLK_BRICK_MULTICOIN = 3,     ///< [0x3]
-    MOBJ_BLK_USED = 4,                ///< [0x4]
-    MOBJ_BLK_LADDER = 5,              ///< [0x5]
-    MOBJ_BLK_BREAKABLE_TILE = 6,      ///< [0x6]
-    MOBJ_BLK_BRICK_RED = 7,           ///< [0x7]
-    MOBJ_BLK_BRICK_2D = 8,            ///< [0x8]
-    MOBJ_BLK_BRICK_3D = 9,            ///< [0x9]
-    MOBJ_BLK_QUESTION_2D = 10,        ///< [0xA]
-    MOBJ_BLK_QUESTION_3D = 11,        ///< [0xB]
-    MOBJ_BLK_SWITCH_BLUE_2D = 12,     ///< [0xC]
-    MOBJ_BLK_SWITCH_BLUE_3D = 13,     ///< [0xD]
-    MOBJ_BLK_SWITCH_RED_2D = 14,      ///< [0xE]
-    MOBJ_BLK_SWITCH_RED_3D = 15,      ///< [0xF]
-    MOBJ_BLK_FLIP_2D = 16,            ///< [0x10]
-    MOBJ_BLK_FLIP_3D = 17,            ///< [0x11]
-    MOBJ_BLK_SWITCH_RED_NO1 = 18,     ///< [0x12]
-    MOBJ_BLK_SWITCH_RED_NO2 = 19,     ///< [0x13]
-    MOBJ_BLK_SWITCH_RED_NO3 = 20,     ///< [0x14]
-    MOBJ_BLK_SWITCH_RED_NO4 = 21,     ///< [0x15]
-    MOBJ_BLK_THROWABLE = 22,          ///< [0x16]
-    MOBJ_BLK_COLOUR = 23,             ///< [0x17]
-    MOBJ_BLK_SWITCH_RED = 24,         ///< [0x18]
-    MOBJ_BLK_SWITCH_BLUE = 25,        ///< [0x19]
-    MOBJ_BLK_GRAVITY_VERTICAL = 26,   ///< [0x1A]
+    MOBJ_BLK_BRICK_BREAKABLE    = 0,  ///< [0x0]
+    MOBJ_BLK_QUESTION           = 1,  ///< [0x1]
+    MOBJ_BLK_BRICK_COIN         = 2,  ///< [0x2]
+    MOBJ_BLK_BRICK_MULTICOIN    = 3,  ///< [0x3]
+    MOBJ_BLK_USED               = 4,  ///< [0x4]
+    MOBJ_BLK_LADDER             = 5,  ///< [0x5]
+    MOBJ_BLK_BREAKABLE_TILE     = 6,  ///< [0x6]
+    MOBJ_BLK_BRICK_RED          = 7,  ///< [0x7]
+    MOBJ_BLK_BRICK_2D           = 8,  ///< [0x8]
+    MOBJ_BLK_BRICK_3D           = 9,  ///< [0x9]
+    MOBJ_BLK_QUESTION_2D        = 10, ///< [0xA]
+    MOBJ_BLK_QUESTION_3D        = 11, ///< [0xB]
+    MOBJ_BLK_SWITCH_BLUE_2D     = 12, ///< [0xC]
+    MOBJ_BLK_SWITCH_BLUE_3D     = 13, ///< [0xD]
+    MOBJ_BLK_SWITCH_RED_2D      = 14, ///< [0xE]
+    MOBJ_BLK_SWITCH_RED_3D      = 15, ///< [0xF]
+    MOBJ_BLK_FLIP_2D            = 16, ///< [0x10]
+    MOBJ_BLK_FLIP_3D            = 17, ///< [0x11]
+    MOBJ_BLK_SWITCH_RED_NO1     = 18, ///< [0x12]
+    MOBJ_BLK_SWITCH_RED_NO2     = 19, ///< [0x13]
+    MOBJ_BLK_SWITCH_RED_NO3     = 20, ///< [0x14]
+    MOBJ_BLK_SWITCH_RED_NO4     = 21, ///< [0x15]
+    MOBJ_BLK_THROWABLE          = 22, ///< [0x16]
+    MOBJ_BLK_COLOUR             = 23, ///< [0x17]
+    MOBJ_BLK_SWITCH_RED         = 24, ///< [0x18]
+    MOBJ_BLK_SWITCH_BLUE        = 25, ///< [0x19]
+    MOBJ_BLK_GRAVITY_VERTICAL   = 26, ///< [0x1A]
     MOBJ_BLK_GRAVITY_HORIZONTAL = 27, ///< [0x1B]
-    MOBJ_BLK_BLECK_SWITCH_1 = 28,     ///< [0x1C]
-    MOBJ_BLK_BLECK_SWITCH_2 = 29,     ///< [0x1D]
-    MOBJ_BLK_BLECK_SWITCH_3 = 30,     ///< [0x1E]
-    MOBJ_BLK_BLECK_SWITCH_4 = 31      ///< [0x1F]
+    MOBJ_BLK_BLECK_SWITCH_1     = 28, ///< [0x1C]
+    MOBJ_BLK_BLECK_SWITCH_2     = 29, ///< [0x1D]
+    MOBJ_BLK_BLECK_SWITCH_3     = 30, ///< [0x1E]
+    MOBJ_BLK_BLECK_SWITCH_4     = 31  ///< [0x1F]
 };
 
 // evt_mobj_hunmer_blk handles the Yellow Blocks that require Cudge to be broken
@@ -82,7 +82,8 @@ enum MobjHunmerBlkType
     MOBJ_HUNMER_BLK_SMALL = 0, ///< [0x0] Unused
     MOBJ_HUNMER_BLK       = 1, ///< [0x1]
     MOBJ_HUNMER_BLK_STG5  = 2, ///< [0x2] Big yellow block, front masked like Floro Caverns
-    MOBJ_HUNMER_BLK_MACHI = 3  ///< [0x3] Big yellow block, front masked like a brick in Flipside Outskirts
+    MOBJ_HUNMER_BLK_MACHI = 3  ///< [0x3] Big yellow block, front masked like a brick in Flipside
+                               ///<       Outskirts
 };
 
 // evt_mobj_thako handles chests

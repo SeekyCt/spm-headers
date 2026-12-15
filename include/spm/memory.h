@@ -78,7 +78,7 @@ enum Heap
 enum HeapSizeType
 {
     HEAPSIZE_PERCENT_REMAINING = 0, ///< [0x0]
-    HEAPSIZE_ABSOLUTE_KB = 1 ///< [0x1]
+    HEAPSIZE_ABSOLUTE_KB       = 1 ///< [0x1]
 };
 
 enum SmartAllocType

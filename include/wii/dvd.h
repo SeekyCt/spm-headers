@@ -12,10 +12,10 @@ USING(wii::os::OSThreadQueue)
 typedef enum
 {
     DVD_RESULT_COVER_CLOSED = -4,
-    DVD_RESULT_CANCELED = -3,
-    DVD_RESULT_M2 = -2,
-    DVD_RESULT_FATAL_ERROR = -1,
-    DVD_RESULT_OK = 0
+    DVD_RESULT_CANCELED     = -3,
+    DVD_RESULT_M2           = -2,
+    DVD_RESULT_FATAL_ERROR  = -1,
+    DVD_RESULT_OK           = 0
 } DVDResult;
 
 struct _DVDCommandBlock;

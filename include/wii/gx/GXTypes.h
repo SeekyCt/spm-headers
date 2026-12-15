@@ -153,7 +153,7 @@ typedef enum _GXBlendFactor
     GX_BL_DSTALPHA,
     GX_BL_INVDSTALPHA,
 
-    GX_BL_DSTCLR = GX_BL_SRCCLR,
+    GX_BL_DSTCLR    = GX_BL_SRCCLR,
     GX_BL_INVDSTCLR = GX_BL_INVSRCCLR
 } GXBlendFactor;
 
@@ -277,33 +277,33 @@ typedef enum _GXDiffuseFn
 
 typedef enum _GXDirtyFlag
 {
-    GX_DIRTY_SU_TEX = (1 << 0),
-    GX_DIRTY_BP_MASK = (1 << 1),
+    GX_DIRTY_SU_TEX   = (1 << 0),
+    GX_DIRTY_BP_MASK  = (1 << 1),
     GX_DIRTY_GEN_MODE = (1 << 2),
-    GX_DIRTY_VCD = (1 << 3),
-    GX_DIRTY_VAT = (1 << 4),
+    GX_DIRTY_VCD      = (1 << 3),
+    GX_DIRTY_VAT      = (1 << 4),
     // . . .
-    GX_DIRTY_AMB_COLOR0 = (1 << 8),
-    GX_DIRTY_AMB_COLOR1 = (1 << 9),
-    GX_DIRTY_MAT_COLOR0 = (1 << 10),
-    GX_DIRTY_MAT_COLOR1 = (1 << 11),
+    GX_DIRTY_AMB_COLOR0  = (1 << 8),
+    GX_DIRTY_AMB_COLOR1  = (1 << 9),
+    GX_DIRTY_MAT_COLOR0  = (1 << 10),
+    GX_DIRTY_MAT_COLOR1  = (1 << 11),
     GX_DIRTY_CHAN_COLOR0 = (1 << 12),
     GX_DIRTY_CHAN_COLOR1 = (1 << 13),
     GX_DIRTY_CHAN_ALPHA0 = (1 << 14),
     GX_DIRTY_CHAN_ALPHA1 = (1 << 15),
-    GX_DIRTY_TEX0 = (1 << 16),
-    GX_DIRTY_TEX1 = (1 << 17),
-    GX_DIRTY_TEX2 = (1 << 18),
-    GX_DIRTY_TEX3 = (1 << 19),
-    GX_DIRTY_TEX4 = (1 << 20),
-    GX_DIRTY_TEX5 = (1 << 21),
-    GX_DIRTY_TEX6 = (1 << 22),
-    GX_DIRTY_TEX7 = (1 << 23),
-    GX_DIRTY_NUM_COLORS = (1 << 24),
-    GX_DIRTY_NUM_TEX = (1 << 25),
-    GX_DIRTY_MTX_IDX = (1 << 26),
-    GX_DIRTY_PROJECTION = (1 << 27),
-    GX_DIRTY_VIEWPORT = (1 << 28),
+    GX_DIRTY_TEX0        = (1 << 16),
+    GX_DIRTY_TEX1        = (1 << 17),
+    GX_DIRTY_TEX2        = (1 << 18),
+    GX_DIRTY_TEX3        = (1 << 19),
+    GX_DIRTY_TEX4        = (1 << 20),
+    GX_DIRTY_TEX5        = (1 << 21),
+    GX_DIRTY_TEX6        = (1 << 22),
+    GX_DIRTY_TEX7        = (1 << 23),
+    GX_DIRTY_NUM_COLORS  = (1 << 24),
+    GX_DIRTY_NUM_TEX     = (1 << 25),
+    GX_DIRTY_MTX_IDX     = (1 << 26),
+    GX_DIRTY_PROJECTION  = (1 << 27),
+    GX_DIRTY_VIEWPORT    = (1 << 28),
 
     GX_AMB_MAT_MASK = GX_DIRTY_AMB_COLOR0 | GX_DIRTY_AMB_COLOR1 | GX_DIRTY_MAT_COLOR0 |
         GX_DIRTY_MAT_COLOR1,
@@ -326,17 +326,17 @@ typedef enum _GXFogType
 {
     GX_FOG_NONE,
 
-    GX_FOG_PERSP_LIN = 2,
-    GX_FOG_PERSP_EXP = 4,
-    GX_FOG_PERSP_EXP2 = 5,
-    GX_FOG_PERSP_REVEXP = 6,
+    GX_FOG_PERSP_LIN     = 2,
+    GX_FOG_PERSP_EXP     = 4,
+    GX_FOG_PERSP_EXP2    = 5,
+    GX_FOG_PERSP_REVEXP  = 6,
     GX_FOG_PERSP_REVEXP2 = 7,
 
     // Fourth bit is set to mark orthographic
-    GX_FOG_ORTHO_LIN = 1 << 3 | GX_FOG_PERSP_LIN,
-    GX_FOG_ORTHO_EXP = 1 << 3 | GX_FOG_PERSP_EXP,
-    GX_FOG_ORTHO_EXP2 = 1 << 3 | GX_FOG_PERSP_EXP2,
-    GX_FOG_ORTHO_REVEXP = 1 << 3 | GX_FOG_PERSP_REVEXP,
+    GX_FOG_ORTHO_LIN     = 1 << 3 | GX_FOG_PERSP_LIN,
+    GX_FOG_ORTHO_EXP     = 1 << 3 | GX_FOG_PERSP_EXP,
+    GX_FOG_ORTHO_EXP2    = 1 << 3 | GX_FOG_PERSP_EXP2,
+    GX_FOG_ORTHO_REVEXP  = 1 << 3 | GX_FOG_PERSP_REVEXP,
     GX_FOG_ORTHO_REVEXP2 = 1 << 3 | GX_FOG_PERSP_REVEXP2
 } GXFogType;
 
@@ -445,7 +445,7 @@ typedef enum _GXLightID
     GX_LIGHT6 = (1 << 6),
     GX_LIGHT7 = (1 << 7),
 
-    GX_MAX_LIGHT = (1 << 8),
+    GX_MAX_LIGHT  = (1 << 8),
     GX_LIGHT_NULL = 0
 } GXLightID;
 
@@ -509,13 +509,13 @@ typedef enum _GXPosNrmMtx
 
 typedef enum _GXPrimitive
 {
-    GX_POINTS = 0xB8,
-    GX_LINES = 0xA8,
-    GX_LINESTRIP = 0xB0,
-    GX_TRIANGLES = 0x90,
+    GX_POINTS        = 0xB8,
+    GX_LINES         = 0xA8,
+    GX_LINESTRIP     = 0xB0,
+    GX_TRIANGLES     = 0x90,
     GX_TRIANGLESTRIP = 0x98,
-    GX_TRIANGLEFAN = 0xA0,
-    GX_QUADS = 0x80
+    GX_TRIANGLEFAN   = 0xA0,
+    GX_QUADS         = 0x80
 } GXPrimitive;
 
 typedef enum _GXProjectionType
@@ -671,7 +671,7 @@ typedef enum _GXTevKAlphaSel
     GX_TEV_KASEL_2_8,
     GX_TEV_KASEL_1_8,
 
-    GX_TEV_KASEL_1 = 0,
+    GX_TEV_KASEL_1   = 0,
     GX_TEV_KASEL_3_4 = 2,
     GX_TEV_KASEL_1_2 = 4,
     GX_TEV_KASEL_1_4 = 6,
@@ -715,7 +715,7 @@ typedef enum _GXTevKColorSel
     GX_TEV_KCSEL_2_8,
     GX_TEV_KCSEL_1_8,
 
-    GX_TEV_KCSEL_1 = 0,
+    GX_TEV_KCSEL_1   = 0,
     GX_TEV_KCSEL_3_4 = 2,
     GX_TEV_KCSEL_1_2 = 4,
     GX_TEV_KCSEL_1_4 = 6,
@@ -795,24 +795,24 @@ typedef enum _GXTexFmt
     GX_TF_RGBA8,
     GX_TF_CMPR = 14,
 
-    GX_CTF_R4 = 32,
-    GX_CTF_RA4 = 34,
-    GX_CTF_RA8 = 35,
+    GX_CTF_R4    = 32,
+    GX_CTF_RA4   = 34,
+    GX_CTF_RA8   = 35,
     GX_CTF_YUVA8 = 38,
-    GX_CTF_A8 = 39,
-    GX_CTF_R8 = 40,
-    GX_CTF_G8 = 41,
-    GX_CTF_B8 = 42,
-    GX_CTF_RG8 = 43,
-    GX_CTF_GB8 = 44,
+    GX_CTF_A8    = 39,
+    GX_CTF_R8    = 40,
+    GX_CTF_G8    = 41,
+    GX_CTF_B8    = 42,
+    GX_CTF_RG8   = 43,
+    GX_CTF_GB8   = 44,
 
-    GX_TF_Z8 = 17,
-    GX_TF_Z16 = 19,
+    GX_TF_Z8    = 17,
+    GX_TF_Z16   = 19,
     GX_TF_Z24X8 = 22,
 
-    GX_CTF_Z4 = 48,
-    GX_CTF_Z8M = 57,
-    GX_CTF_Z8L = 58,
+    GX_CTF_Z4   = 48,
+    GX_CTF_Z8M  = 57,
+    GX_CTF_Z8L  = 58,
     GX_CTF_Z16L = 60,
 
     GX_TF_A8 = GX_CTF_YUVA8
@@ -878,16 +878,16 @@ typedef enum _GXTexMtx
 {
     // Any dimension (in standard XF matrix memory)
     // Enum represents base row of matrix
-    GX_TEXMTX0 = 30,
-    GX_TEXMTX1 = 33,
-    GX_TEXMTX2 = 36,
-    GX_TEXMTX3 = 39,
-    GX_TEXMTX4 = 42,
-    GX_TEXMTX5 = 45,
-    GX_TEXMTX6 = 48,
-    GX_TEXMTX7 = 51,
-    GX_TEXMTX8 = 54,
-    GX_TEXMTX9 = 57,
+    GX_TEXMTX0  = 30,
+    GX_TEXMTX1  = 33,
+    GX_TEXMTX2  = 36,
+    GX_TEXMTX3  = 39,
+    GX_TEXMTX4  = 42,
+    GX_TEXMTX5  = 45,
+    GX_TEXMTX6  = 48,
+    GX_TEXMTX7  = 51,
+    GX_TEXMTX8  = 54,
+    GX_TEXMTX9  = 57,
     GX_IDENTITY = 60
 } GXTexMtx;
 
@@ -897,16 +897,16 @@ typedef enum _GXPTTexMtx
 {
     // 3x4 matrices (in dual-tex / "post-matrix" XF matrix memory)
     // Enum represents base row of matrix
-    GX_PTTEXMTX0 = 64,
-    GX_PTTEXMTX1 = 67,
-    GX_PTTEXMTX2 = 70,
-    GX_PTTEXMTX3 = 73,
-    GX_PTTEXMTX4 = 76,
-    GX_PTTEXMTX5 = 79,
-    GX_PTTEXMTX6 = 82,
-    GX_PTTEXMTX7 = 85,
-    GX_PTTEXMTX8 = 88,
-    GX_PTTEXMTX9 = 91,
+    GX_PTTEXMTX0  = 64,
+    GX_PTTEXMTX1  = 67,
+    GX_PTTEXMTX2  = 70,
+    GX_PTTEXMTX3  = 73,
+    GX_PTTEXMTX4  = 76,
+    GX_PTTEXMTX5  = 79,
+    GX_PTTEXMTX6  = 82,
+    GX_PTTEXMTX7  = 85,
+    GX_PTTEXMTX8  = 88,
+    GX_PTTEXMTX9  = 91,
     GX_PTTEXMTX10 = 94,
     GX_PTTEXMTX11 = 97,
     GX_PTTEXMTX12 = 100,
@@ -965,16 +965,16 @@ typedef enum _GXTlutFmt
 
 typedef enum _GXTlutSize
 {
-    GX_TLUT_16 = 1,
-    GX_TLUT_32 = 2,
-    GX_TLUT_64 = 4,
+    GX_TLUT_16  = 1,
+    GX_TLUT_32  = 2,
+    GX_TLUT_64  = 4,
     GX_TLUT_128 = 8,
     GX_TLUT_256 = 16,
     GX_TLUT_512 = 32,
-    GX_TLUT_1K = 64,
-    GX_TLUT_2K = 128,
-    GX_TLUT_4K = 256,
-    GX_TLUT_8K = 512,
+    GX_TLUT_1K  = 64,
+    GX_TLUT_2K  = 128,
+    GX_TLUT_4K  = 256,
+    GX_TLUT_8K  = 512,
     GX_TLUT_16K = 1024
 } GXTlutSize;
 

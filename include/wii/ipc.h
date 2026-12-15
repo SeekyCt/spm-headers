@@ -21,9 +21,9 @@ enum FLAG_ENUM IosOpenMode
 */
 enum IosSeekMode
 {
-    IOS_SEEK_START = 0, ///< [0x0]
+    IOS_SEEK_START   = 0, ///< [0x0]
     IOS_SEEK_CURRENT = 1, ///< [0x1]
-    IOS_SEEK_END = 2 ///< [0x2]
+    IOS_SEEK_END     = 2  ///< [0x2]
 };
 
 typedef struct

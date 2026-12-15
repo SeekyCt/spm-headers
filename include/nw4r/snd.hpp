@@ -6,7 +6,7 @@ CPP_WRAPPER(nw4r::snd)
 
 enum OffsetType
 {
-    OFFSET_TYPE_TICK = 0, ///< [0x0]
+    OFFSET_TYPE_TICK     = 0, ///< [0x0]
     OFFSET_TYPE_MILLISEC = 1 ///< [0x1]
 };
 

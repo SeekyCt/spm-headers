@@ -26,10 +26,10 @@ typedef const char *(MarioAnimChangeHandler) (const char * newAnimName);
 
 enum PlayerCharacter
 {
-    PLAYER_MARIO = 0, ///< [0x0]
-    PLAYER_PEACH = 1, ///< [0x1]
+    PLAYER_MARIO  = 0, ///< [0x0]
+    PLAYER_PEACH  = 1, ///< [0x1]
     PLAYER_BOWSER = 2, ///< [0x2]
-    PLAYER_LUIGI = 3 ///< [0x3]
+    PLAYER_LUIGI  = 3  ///< [0x3]
 };
 
 typedef struct
@@ -126,11 +126,11 @@ SIZE_ASSERT(MarioStatus, 0x24)
 
 enum MarioGravityType
 {
-    MARIO_GRAVITY_DOWN = 0, ///< [0x0]
-    MARIO_GRAVITY_UP = 1, ///< [0x1]
-    MARIO_GRAVITY_LEFT = 2, ///< [0x2]
+    MARIO_GRAVITY_DOWN  = 0, ///< [0x0]
+    MARIO_GRAVITY_UP    = 1, ///< [0x1]
+    MARIO_GRAVITY_LEFT  = 2, ///< [0x2]
     MARIO_GRAVITY_RIGHT = 3, ///< [0x3]
-    MARIO_GRAVITY_MAX = 4 ///< [0x4]
+    MARIO_GRAVITY_MAX   = 4  ///< [0x4]
 };
 
 /*

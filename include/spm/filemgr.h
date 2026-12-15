@@ -25,16 +25,16 @@ USING(wii::tpl::TPLHeader)
 
 enum FileType
 {
-    FILETYPE_GENERIC  =  0, ///< [0x0] No relocations
-    FILETYPE_1        =  1, ///< [0x1]
-    FILETYPE_2        =  2, ///< [0x2]
-    FILETYPE_3        =  3, ///< [0x3]
-    FILETYPE_TPL      =  4, ///< [0x4] not used for bg tpls?
-    FILETYPE_ANIMPOSE =  5, ///< [0x5] a/%s (no dash)
-    FILETYPE_6        =  6, ///< [0x6]
-    FILETYPE_7        =  7, ///< [0x7]
-    FILETYPE_8        =  8, ///< [0x8]
-    FILETYPE_9        =  9, ///< [0x9]
+    FILETYPE_GENERIC  = 0,  ///< [0x0] No relocations
+    FILETYPE_1        = 1,  ///< [0x1]
+    FILETYPE_2        = 2,  ///< [0x2]
+    FILETYPE_3        = 3,  ///< [0x3]
+    FILETYPE_TPL      = 4,  ///< [0x4] not used for bg tpls?
+    FILETYPE_ANIMPOSE = 5,  ///< [0x5] a/%s (no dash)
+    FILETYPE_6        = 6,  ///< [0x6]
+    FILETYPE_7        = 7,  ///< [0x7]
+    FILETYPE_8        = 8,  ///< [0x8]
+    FILETYPE_9        = 9,  ///< [0x9]
     FILETYPE_10       = 10, ///< [0xA]
     FILETYPE_EFFDAT   = 11, ///< [0xB] eff/%s/%s.dat, eff/%seffdata.dat
     FILETYPE_12       = 12  ///< [0xC]
@@ -42,10 +42,10 @@ enum FileType
 
 enum FileState
 {
-    FILE_EMPTY = 0, ///< [0x0]
-    FILE_ALLOC_CALLED = 1, ///< [0x1]
+    FILE_EMPTY           = 0, ///< [0x0]
+    FILE_ALLOC_CALLED    = 1, ///< [0x1]
     FILE_WAITING_GARBAGE = 2, ///< [0x2]
-    FILE_ASYNC_CALLED = 3 ///< [0x3]
+    FILE_ASYNC_CALLED    = 3  ///< [0x3]
 };
 
 struct _FileEntry;
