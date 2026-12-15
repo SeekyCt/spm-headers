@@ -7,11 +7,12 @@ CPP_WRAPPER(wii::ipc)
 /*
     IOS_Open mode param
 */
-enum IosOpenMode
+enum FLAG_ENUM IosOpenMode
 {
-    IOS_OPEN_NONE = 0, ///< [0x0]
-    IOS_OPEN_READ = 1, ///< [0x1]
-    IOS_OPEN_WRITE = 2, ///< [0x2]
+    IOS_OPEN_NONE  = 0, ///< [0x0]
+    IOS_OPEN_READ  = 1 << 0, ///< [0x1]
+    IOS_OPEN_WRITE = 1 << 1, ///< [0x2]
+
     IOS_OPEN_READ_WRITE = IOS_OPEN_READ | IOS_OPEN_WRITE ///< [0x3]
 };
 
