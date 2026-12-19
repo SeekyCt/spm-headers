@@ -23,6 +23,7 @@ typedef struct
 } EffFire;
 SIZE_ASSERT(EffFire, 0x50)
 
+/// @ingroup eff_entry_func
 EffEntry * effFireEntry(f32 x, f32 y, f32 z, f32 scale, s32 type, s32 duration);
 
 // ...

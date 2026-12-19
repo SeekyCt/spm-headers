@@ -9,6 +9,7 @@ USING(spm::effdrv::EffEntry)
 
 // ...
 
+/// @ingroup eff_entry_func
 EffEntry * effKemuriTestEntry(f32, f32, f32, f32, u32);
 
 // ...

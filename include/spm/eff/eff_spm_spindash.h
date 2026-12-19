@@ -9,6 +9,7 @@ USING(spm::effdrv::EffEntry)
 
 // ...
 
+/// @ingroup eff_entry_func
 EffEntry * effSpmSpindashEntry(f32 x, f32 y, f32 z, f32 scale, s32 unused_p5);
 
 void effSpmSpindashUpdateUnkEff(EffEntry * eff);

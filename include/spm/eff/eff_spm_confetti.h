@@ -9,6 +9,7 @@ USING(spm::effdrv::EffEntry)
 
 // ...
 
+/// @ingroup eff_entry_func
 EffEntry * effSpmConfettiEntry(f32 x, f32 y, f32 z, s32 p4, s32 p5);
 
 // ...

@@ -9,6 +9,7 @@ USING(spm::effdrv::EffEntry)
 
 // ...
 
+/// @ingroup eff_entry_func
 EffEntry * effSmallStarEntry(f32 x, f32 y, f32 z, f32 p4, f32 p5, f32 p6, s32 p7, s32 p8);
 
 // ...

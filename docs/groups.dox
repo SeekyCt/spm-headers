@@ -1,3 +1,7 @@
 /**
  * @defgroup user_func evt user_funcs
  */
+
+/**
+ * @defgroup eff_entry_func Effect Creation Functions
+ */

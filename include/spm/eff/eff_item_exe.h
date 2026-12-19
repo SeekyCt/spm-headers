@@ -33,6 +33,7 @@ SIZE_ASSERT(EffItemExe, 0x60)
 
 // ...
 
+/// @ingroup eff_entry_func
 EffEntry * effItemExeEntry(s32 variant);
 void effItemExeSetTargetNPC(EffEntry * entry, s32 evtId, const char * name);
 

@@ -9,6 +9,7 @@ USING(spm::effdrv::EffEntry)
 
 // ...
 
+/// @ingroup eff_entry_func
 EffEntry * effMapBlockDelEntry(f32 x, f32 y, f32 z, f32 scale, s32 variant);
 
 // ...

@@ -11,6 +11,7 @@ USING(spm::effdrv::EffEntry)
 
 // ...
 
+/// @ingroup eff_entry_func
 EffEntry * effDdtasBlockEntry(f32 x, f32 y, f32 z, f32, f32, f32, f32 scaleUnused, s32 variant);
 
 // ...

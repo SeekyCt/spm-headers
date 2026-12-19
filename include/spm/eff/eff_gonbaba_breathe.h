@@ -20,6 +20,7 @@ typedef struct
 } EffGonbabaBreath;
 SIZE_ASSERT(EffGonbabaBreath, 0x58)
 
+/// @ingroup eff_entry_func
 EffEntry * effGonbabaBreathEntry(f32 x, f32 y, f32 z, f32 scale, s32 type, s32 duration);
 
 // ...
