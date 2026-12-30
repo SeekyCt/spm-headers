@@ -139,7 +139,7 @@
 800b3210:effItemExeEntry
 800b4468:func_800b426c
 800b5b34:effMapBlockDelEntry
-800bca24:damageEffect
+800bca24:effDamageStarEntry
 800c0358:effPansyKirakiraEntry
 800c1f5c:effSmallStarEntry
 800cc218:effNiceEntry
