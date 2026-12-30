@@ -199,8 +199,6 @@ void effRoboVacuumMain(EffEntry * entry);
 
 void effRoboVacuumDisp(CameraId id, EffEntry * entry);
 
-EffEntry * damageEffect(float x, float y, float z, int param_4, s32 damage);
-
 UNKNOWN_FUNCTION(func_80061c28)
 UNKNOWN_FUNCTION(func_80061cd0)
 s32 func_80061d78();
